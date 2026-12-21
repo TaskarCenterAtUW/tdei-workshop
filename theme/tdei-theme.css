@@ -118,6 +118,11 @@ google-codelab-step aside.warning {
   border-left: 4px solid var(--color-warning);
 }
 
+/* The codelab script always adds a "Report a mistake" button; the workshop doesn't use it */
+#codelab-feedback {
+  display: none !important;
+}
+
 /* ---------- Landing page ---------- */
 body.tdei-landing {
   margin: 0;

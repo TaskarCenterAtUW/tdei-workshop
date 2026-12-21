@@ -3,7 +3,6 @@ id: tdei-00-get-started
 categories: tdei, opensidewalks, getting-started
 environments: Web
 status: Draft
-feedback link: {{FEEDBACK_URL}}
 authors: TDEI Workshop Team
 
 # TDEI Workshop 0: Get Started
@@ -36,9 +35,6 @@ Welcome to the TDEI developer workshop. In this first module you set up everythi
 | 3. Retrieve | Search for datasets and check their quality |
 | 4. Apply | Combine sidewalks and crossings into one routable network |
 
-Positive
-: Each module ends with a milestone. Finish this one and you're ready for the rest.
-
 ## Why this workshop: routability
 Duration: 0:03
 
@@ -51,16 +47,10 @@ Over the workshop you will take two separate datasets, find out what each one is
 ## Create your TDEI account
 Duration: 0:05
 
-1. Open the TDEI Portal: {{PORTAL_URL}}
+1. Open the [TDEI Portal]({{PORTAL_URL}}).
 2. Select **Register** and fill in your details.
 3. Confirm your email address using the link TDEI sends you.
 4. Sign in to the portal.
-
-Negative
-: Use the portal link given by the workshop team. TDEI has separate environments (for example production and stage), and accounts in one do not work in another.
-
-Positive
-: **Congrats! You're now part of the community pushing accessibility forward.**
 
 ## Check your dashboard
 Duration: 0:03
@@ -82,9 +72,6 @@ Your API key works like a password. Anyone who has it can act as you in TDEI.
 - **Never** commit it to GitHub.
 - **Do** store it in Colab's **Secrets** panel, which keeps it out of the notebook itself. The next step shows how.
 
-Negative
-: If you think your key has been exposed, tell the workshop team so it can be replaced.
-
 ## Open the setup notebook and add your key
 Duration: 0:05
 
@@ -97,22 +84,16 @@ Duration: 0:05
 5. Copy your API key from the TDEI Dashboard and paste it into **Value**.
 6. Turn on **Notebook access** for this secret.
 
-Positive
-: The key now lives in your Colab account, not in the notebook. If you share the notebook, your key is not shared with it.
-
 ## Make your first API call
 Duration: 0:05
 
 In the notebook, run the cells in order (select a cell and press **Shift+Enter**).
 
-1. **Settings** chooses which TDEI environment to use.
-2. **Load your key** reads `TDEI_API_KEY` from Secrets. It never prints the key.
+1. **Install the workshop helpers** adds the small Python package the notebooks use.
+2. **Connect to TDEI** reads `TDEI_API_KEY` from Secrets. It never prints the key.
 3. **First call** asks TDEI for a list of datasets and shows how many it found, with a few names.
 
 When it works, you'll see a short table of datasets and a milestone message.
-
-Positive
-: **You just talked to TDEI from code.** Everything in the next modules builds on this call.
 
 ## Troubleshooting
 Duration: 0:02
@@ -120,7 +101,7 @@ Duration: 0:02
 | What you see | What to do |
 | --- | --- |
 | `TDEI_API_KEY not found` | Check the secret's name is exactly `TDEI_API_KEY` and that **Notebook access** is on. |
-| `401` or `403` | The key is wrong or belongs to another environment. Copy it again from the Dashboard of the portal you signed in to. |
+| `401` or `403` | The key is wrong or incomplete. Copy it again from the Dashboard of the [TDEI Portal]({{PORTAL_URL}}). |
 | Timeout or connection error | Run the cell again. If it keeps failing, tell a workshop helper. |
 | Anything else | Copy the error message (never your key) into the workshop chat. |
 
@@ -137,6 +118,7 @@ Next, in **Module 1: Select**, you'll choose the area you'll work with for the r
 
 ### Learn more
 
-- TDEI API documentation: {{API_DOCS_URL}}
-- OpenSidewalks schema: https://github.com/OpenSidewalks/OpenSidewalks-Schema
-- TCAT Wiki: https://taskarcenteratuw.github.io/tcat-wiki/
+- [TDEI user management API docs]({{USER_API_DOCS_URL}})
+- [TDEI data services API docs]({{DATA_API_DOCS_URL}})
+- [OpenSidewalks schema](https://github.com/OpenSidewalks/OpenSidewalks-Schema)
+- [TCAT Wiki](https://taskarcenteratuw.github.io/tcat-wiki/)

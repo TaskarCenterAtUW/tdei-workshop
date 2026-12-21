@@ -3,7 +3,6 @@ id: tdei-0N-short-name
 categories: tdei, opensidewalks
 environments: Web
 status: Draft
-feedback link: {{FEEDBACK_URL}}
 authors: TDEI Workshop Team
 
 # TDEI Workshop N: <Module name>
@@ -30,16 +29,7 @@ Duration: 0:05
 1. <Action 1>
 2. <Action 2>
 
-Positive
-: <What success looks like.>
-
-Negative
-: <A common mistake and how to avoid it.>
-
 ## You're done
 Duration: 0:01
-
-Positive
-: **<Milestone message.>**
 
 Next: **Module N+1: <name>**.

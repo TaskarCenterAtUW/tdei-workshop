@@ -14,7 +14,7 @@ Thanks for helping build the TDEI workshop. This guide keeps the modules consist
 - **One step, one idea.** Aim for 2–7 minutes per step. Set `Duration:` honestly.
 - **Codelab steps and notebook sections match** by name and order.
 - **The notebook is the source of truth for code.** The codelab explains and shows short snippets only.
-- **End every module with a milestone**: a `Positive` callout in the codelab and `milestone(...)` in the notebook.
+- **End every module with a milestone**: a short closing step in the codelab and `milestone(...)` in the notebook.
 - **Every API step has a fallback** that loads saved data from `data/`, so nobody gets stuck.
 - **Plain language.** Short sentences. Explain a term the first time it appears.
 
@@ -26,8 +26,8 @@ Thanks for helping build the TDEI workshop. This guide keeps the modules consist
 
 ## Values that change
 
-- Environment URLs, API paths and links live only in `tdei_helpers/config.yaml`.
-- In codelab text, use tokens: `{{PORTAL_URL}}`, `{{API_DOCS_URL}}`, `{{FEEDBACK_URL}}`, `{{COLAB_BASE}}`.
+- TDEI URLs, API paths and links live only in `tdei_helpers/config.yaml`.
+- In codelab text, use tokens: `{{PORTAL_URL}}`, `{{USER_API_DOCS_URL}}`, `{{DATA_API_DOCS_URL}}`, `{{COLAB_BASE}}`.
 - To change the GitHub org or freeze a release, run `scripts/release.py` (see README).
 
 ## Brand

@@ -4,7 +4,7 @@
 
 ## Logo
 
-Save the official TDEI logo here as `theme/tdei-logo.png`. The style guide lists it at:
+The official TDEI logo is saved here as `theme/tdei-logo.png`, downloaded from:
 
 https://portal.tdei.us/static/media/tdei-logo.699be3e7d0d3a228fa88.png
 
