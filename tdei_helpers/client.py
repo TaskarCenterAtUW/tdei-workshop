@@ -34,8 +34,8 @@ class TDEIClient:
         )
         if response.status_code in (401, 403):
             raise TDEIError(
-                f"TDEI refused the request ({response.status_code}). Check that your key comes from the "
-                f"same environment as {self.base_url} and that the secret has Notebook access."
+                f"TDEI refused the request ({response.status_code}). Copy your key again from the "
+                "Dashboard of the TDEI Portal and check that the secret has Notebook access."
             )
         if not response.ok:
             raise TDEIError(f"TDEI returned {response.status_code}: {response.text[:300]}")

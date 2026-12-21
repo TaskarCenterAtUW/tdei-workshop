@@ -16,7 +16,7 @@ theme/               tdei-theme.css, applied to every page
 site/                landing page template
 data/                saved sample data for fallbacks
 scripts/             build.py, check_notebooks.py, release.py
-.github/             workflows, CODEOWNERS, feedback issue form
+.github/             workflows, CODEOWNERS
 ```
 
 ## One-time setup
@@ -49,10 +49,9 @@ Then edit `.github/CODEOWNERS` with real GitHub usernames, commit and push.
 
 Open `tdei_helpers/config.yaml` and replace every value marked `TODO`, using the TDEI Swagger docs and the workshop team:
 
-- API base URL for each environment
-- the API-key header name
-- the dataset-list path
-- the API docs link
+- the GitHub org in `github_org` (set to `TaskarCenterAtUW`)
+
+The workshop uses TDEI production only; its portal, API and docs addresses are already set.
 
 ### 4. Turn on GitHub Pages
 

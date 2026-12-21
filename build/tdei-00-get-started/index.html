@@ -27,7 +27,7 @@
                   id="tdei-00-get-started"
                   title="TDEI Workshop 0: Get Started"
                   environment="web"
-                  feedback-link="https://github.com/&lt;GITHUB_ORG&gt;/tdei-workshop/issues/new?template=feedback.yml">
+                  feedback-link="">
     
       <google-codelab-step label="Overview" duration="1">
         <p>Welcome to the TDEI developer workshop. In this first module you set up everything the later modules need.</p>
@@ -65,7 +65,6 @@
 </td><td colspan="1" rowspan="1"><p>Combine sidewalks and crossings into one routable network</p>
 </td></tr>
 </table>
-<p>Positive : Each module ends with a milestone. Finish this one and you&#39;re ready for the rest.</p>
 
 
       </google-codelab-step>
@@ -79,14 +78,24 @@
       </google-codelab-step>
     
       <google-codelab-step label="Create your TDEI account" duration="1">
-        <ol type="1">
-<li>Open the TDEI Portal: https://portal-stage.tdei.us</li>
-<li>Select <strong>Register</strong> and fill in your details.</li>
-<li>Confirm your email address using the link TDEI sends you.</li>
-<li>Sign in to the portal.</li>
+        <h2 is-upgraded>Register</h2>
+<ol type="1">
+<li>Open the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a> and select <strong>Register Now</strong>.</li>
 </ol>
-<p>Negative : Use the portal link given by the workshop team. TDEI has separate environments (for example production and stage), and accounts in one do not work in another.</p>
-<p>Positive : <strong>Congrats! You&#39;re now part of the community pushing accessibility forward.</strong></p>
+<p class="image-container"><img alt="TDEI Portal welcome page with the TDEI Login button and the Register Now link" src="img/56f3712e15052985.png"></p>
+<ol type="1" start="2">
+<li>Fill in your details, agree to the terms and conditions, and select <strong>Create Account</strong>.</li>
+</ol>
+<p class="image-container"><img alt="TDEI Portal registration form with name, email, phone number and password fields" src="img/b1fce7250fa82143.png"></p>
+<ol type="1" start="3">
+<li>Confirm your email address using the link TDEI sends you.</li>
+</ol>
+<h2 is-upgraded>Sign in</h2>
+<ol type="1">
+<li>Go back to the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a> and select <strong>TDEI Login</strong>. This opens the TDEI single sign-on (SSO) page.</li>
+<li>Enter your username or email and your password, then select <strong>Sign In</strong>.</li>
+</ol>
+<p class="image-container"><img alt="TDEI single sign-on page with username or email and password fields and a Sign In button" src="img/b11f480967533a8d.png"></p>
 
 
       </google-codelab-step>
@@ -98,6 +107,7 @@
 <li><strong>Role</strong>: what you are allowed to do in that project group.</li>
 <li><strong>API Key</strong>: the key your code uses to talk to TDEI.</li>
 </ul>
+<p class="image-container"><img alt="TDEI Portal Dashboard showing the project group, roles, project ID and hidden API key" src="img/e8241178bad786f7.png"></p>
 <p>If you were added to the workshop project group, you&#39;ll see it here. If you see no project group, tell a workshop helper in the chat.</p>
 
 
@@ -110,13 +120,12 @@
 <li><strong>Never</strong> commit it to GitHub.</li>
 <li><strong>Do</strong> store it in Colab&#39;s <strong>Secrets</strong> panel, which keeps it out of the notebook itself. The next step shows how.</li>
 </ul>
-<p>Negative : If you think your key has been exposed, tell the workshop team so it can be replaced.</p>
 
 
       </google-codelab-step>
     
       <google-codelab-step label="Open the setup notebook and add your key" duration="1">
-        <p><a href="https://colab.research.google.com/github/%3CGITHUB_ORG%3E/tdei-workshop/blob/main/notebooks/00_setup.ipynb" target="_blank"><paper-button class="colored" raised>Open the setup notebook in Colab</paper-button></a></p>
+        <p><a href="https://colab.research.google.com/github/TaskarCenterAtUW/tdei-workshop/blob/main/notebooks/00_setup.ipynb" target="_blank"><paper-button class="colored" raised>Open the setup notebook in Colab</paper-button></a></p>
 <ol type="1">
 <li>Select <strong>File &gt; Save a copy in Drive</strong> so your changes are saved.</li>
 <li>In the left sidebar, select the <strong>key icon</strong> (Secrets).</li>
@@ -125,7 +134,6 @@
 <li>Copy your API key from the TDEI Dashboard and paste it into <strong>Value</strong>.</li>
 <li>Turn on <strong>Notebook access</strong> for this secret.</li>
 </ol>
-<p>Positive : The key now lives in your Colab account, not in the notebook. If you share the notebook, your key is not shared with it.</p>
 
 
       </google-codelab-step>
@@ -133,12 +141,11 @@
       <google-codelab-step label="Make your first API call" duration="1">
         <p>In the notebook, run the cells in order (select a cell and press <strong>Shift+Enter</strong>).</p>
 <ol type="1">
-<li><strong>Settings</strong> chooses which TDEI environment to use.</li>
-<li><strong>Load your key</strong> reads <code>TDEI_API_KEY</code> from Secrets. It never prints the key.</li>
+<li><strong>Install the workshop helpers</strong> adds the small Python package the notebooks use.</li>
+<li><strong>Connect to TDEI</strong> reads <code>TDEI_API_KEY</code> from Secrets. It never prints the key.</li>
 <li><strong>First call</strong> asks TDEI for a list of datasets and shows how many it found, with a few names.</li>
 </ol>
 <p>When it works, you&#39;ll see a short table of datasets and a milestone message.</p>
-<p>Positive : <strong>You just talked to TDEI from code.</strong> Everything in the next modules builds on this call.</p>
 
 
       </google-codelab-step>
@@ -152,7 +159,7 @@
 </td><td colspan="1" rowspan="1"><p>Check the secret&#39;s name is exactly <code>TDEI_API_KEY</code> and that <strong>Notebook access</strong> is on.</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p><code>401</code> or <code>403</code></p>
-</td><td colspan="1" rowspan="1"><p>The key is wrong or belongs to another environment. Copy it again from the Dashboard of the portal you signed in to.</p>
+</td><td colspan="1" rowspan="1"><p>The key is wrong or incomplete. Copy it again from the Dashboard of the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a>.</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p>Timeout or connection error</p>
 </td><td colspan="1" rowspan="1"><p>Run the cell again. If it keeps failing, tell a workshop helper.</p>
@@ -175,9 +182,10 @@
 <p>Next, in <strong>Module 1: Select</strong>, you&#39;ll choose the area you&#39;ll work with for the rest of the workshop.</p>
 <h2 is-upgraded>Learn more</h2>
 <ul>
-<li>TDEI API documentation: &lt;API_DOCS_URL&gt;</li>
-<li>OpenSidewalks schema: https://github.com/OpenSidewalks/OpenSidewalks-Schema</li>
-<li>TCAT Wiki: https://taskarcenteratuw.github.io/tcat-wiki/</li>
+<li><a href="https://portal-api.tdei.us/api-docs/" target="_blank">TDEI user management API docs</a></li>
+<li><a href="https://api-doc.tdei.us/" target="_blank">TDEI data services API docs</a></li>
+<li><a href="https://github.com/OpenSidewalks/OpenSidewalks-Schema" target="_blank">OpenSidewalks schema</a></li>
+<li><a href="https://taskarcenteratuw.github.io/tcat-wiki/" target="_blank">TCAT Wiki</a></li>
 </ul>
 
 

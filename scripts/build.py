@@ -33,8 +33,8 @@ def load_tokens():
     tokens = {
         "PORTAL_URL": env["portal_url"],
         "API_BASE_URL": env["api_base_url"],
-        "API_DOCS_URL": cfg["links"]["api_docs_url"],
-        "FEEDBACK_URL": cfg["links"]["feedback_url"],
+        "USER_API_DOCS_URL": cfg["links"]["user_api_docs_url"],
+        "DATA_API_DOCS_URL": cfg["links"]["data_api_docs_url"],
         "COLAB_BASE": colab_base,
         "GITHUB_ORG": cfg["github_org"],
         "REPO": cfg["repo"],
@@ -101,6 +101,11 @@ def main():
                 sys.exit(f"{src}: missing 'id:' in the metadata header")
             filled = Path(tmp) / src.name
             filled.write_text(text)
+            # claat resolves image paths relative to the Markdown file it reads
+            images = Path(tmp) / "img"
+            shutil.rmtree(images, ignore_errors=True)
+            if (src.parent / "img").is_dir():
+                shutil.copytree(src.parent / "img", images)
             subprocess.run([args.claat, "export", "-o", str(out), str(filled)], check=True)
             index = out / cid / "index.html"
             if not index.exists():
