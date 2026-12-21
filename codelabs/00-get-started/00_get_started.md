@@ -47,10 +47,24 @@ Over the workshop you will take two separate datasets, find out what each one is
 ## Create your TDEI account
 Duration: 0:05
 
-1. Open the [TDEI Portal]({{PORTAL_URL}}).
-2. Select **Register** and fill in your details.
+### Register
+
+1. Open the [TDEI Portal]({{PORTAL_URL}}) and select **Register Now**.
+
+![TDEI Portal welcome page with the TDEI Login button and the Register Now link](img/03-portal-sign-in.png)
+
+2. Fill in your details, agree to the terms and conditions, and select **Create Account**.
+
+![TDEI Portal registration form with name, email, phone number and password fields](img/03-register-form.png)
+
 3. Confirm your email address using the link TDEI sends you.
-4. Sign in to the portal.
+
+### Sign in
+
+1. Go back to the [TDEI Portal]({{PORTAL_URL}}) and select **TDEI Login**. This opens the TDEI single sign-on (SSO) page.
+2. Enter your username or email and your password, then select **Sign In**.
+
+![TDEI single sign-on page with username or email and password fields and a Sign In button](img/03-portal-sso-sign-in.png)
 
 ## Check your dashboard
 Duration: 0:03
@@ -60,6 +74,8 @@ After you sign in, you land on the **Dashboard**. It shows:
 - **Project Group**: the team your datasets belong to. Datasets you upload are visible only to members of your project group until they are released.
 - **Role**: what you are allowed to do in that project group.
 - **API Key**: the key your code uses to talk to TDEI.
+
+![TDEI Portal Dashboard showing the project group, roles, project ID and hidden API key](img/04-dashboard.png)
 
 If you were added to the workshop project group, you'll see it here. If you see no project group, tell a workshop helper in the chat.
 

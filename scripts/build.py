@@ -101,6 +101,11 @@ def main():
                 sys.exit(f"{src}: missing 'id:' in the metadata header")
             filled = Path(tmp) / src.name
             filled.write_text(text)
+            # claat resolves image paths relative to the Markdown file it reads
+            images = Path(tmp) / "img"
+            shutil.rmtree(images, ignore_errors=True)
+            if (src.parent / "img").is_dir():
+                shutil.copytree(src.parent / "img", images)
             subprocess.run([args.claat, "export", "-o", str(out), str(filled)], check=True)
             index = out / cid / "index.html"
             if not index.exists():
