@@ -1,0 +1,36 @@
+# One place for every value that changes between environments or releases.
+# The build script replaces {{KEY}} in codelab Markdown with these values.
+# Values marked TODO must be confirmed before the workshop.
+
+github_org: <GITHUB_ORG>            # TODO: the GitHub org or user that owns this repo
+repo: tdei-workshop
+
+# Which git ref the "Open in Colab" buttons point to.
+# Use "main" while building. Set to the release tag (e.g. workshop-2027-01) for the live workshop.
+colab_ref: main
+
+# Which TDEI environment the workshop uses: production, stage or dev
+tdei_env: stage
+
+environments:
+  production:
+    portal_url: <PRODUCTION_PORTAL_URL>     # TODO
+    api_base_url: <PRODUCTION_API_BASE_URL> # TODO
+  stage:
+    portal_url: https://portal-stage.tdei.us
+    api_base_url: <STAGE_API_BASE_URL>      # TODO
+  dev:
+    portal_url: https://portal-dev.tdei.us
+    api_base_url: https://api-dev.tdei.us/api/v1   # TODO: confirm
+
+api:
+  key_header: x-api-key      # TODO: confirm the header name TDEI expects for API keys
+  datasets_path: /datasets   # TODO: confirm in the Swagger docs
+
+links:
+  api_docs_url: <API_DOCS_URL>       # TODO: TDEI Swagger / API docs
+  feedback_url: https://github.com/<GITHUB_ORG>/tdei-workshop/issues/new?template=feedback.yml   # TODO: replace <GITHUB_ORG>, or use a form URL
+
+site:
+  title: TDEI Developer Workshop
+  tagline: Build with active transportation data

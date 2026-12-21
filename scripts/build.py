@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Build the codelab site.
+
+For every codelabs/<module>/<file>.md (folders starting with "_" are skipped):
+  1. replace {{KEY}} tokens with values from tdei_helpers/config.yaml
+  2. run `claat export` to turn it into HTML
+  3. add the TDEI theme stylesheet to the page
+Then copy the theme folder and write a landing page listing all modules.
+
+Usage:  python scripts/build.py [--out build] [--claat claat]
+"""
+import argparse
+import html
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def load_tokens():
+    cfg = yaml.safe_load((ROOT / "tdei_helpers" / "config.yaml").read_text())
+    env = cfg["environments"][cfg["tdei_env"]]
+    colab_base = (
+        f"https://colab.research.google.com/github/"
+        f"{cfg['github_org']}/{cfg['repo']}/blob/{cfg['colab_ref']}"
+    )
+    tokens = {
+        "PORTAL_URL": env["portal_url"],
+        "API_BASE_URL": env["api_base_url"],
+        "API_DOCS_URL": cfg["links"]["api_docs_url"],
+        "FEEDBACK_URL": cfg["links"]["feedback_url"],
+        "COLAB_BASE": colab_base,
+        "GITHUB_ORG": cfg["github_org"],
+        "REPO": cfg["repo"],
+        "TDEI_ENV": cfg["tdei_env"],
+    }
+    return cfg, tokens
+
+
+def fill(text, tokens, source):
+    def sub(m):
+        key = m.group(1)
+        if key not in tokens:
+            sys.exit(f"{source}: unknown token {{{{{key}}}}}")
+        return str(tokens[key])
+    return re.sub(r"\{\{(\w+)\}\}", sub, text)
+
+
+def read_meta(md_text):
+    """Read the claat metadata header (key: value lines before the first # title)."""
+    meta, title = {}, ""
+    for line in md_text.splitlines():
+        if line.startswith("# "):
+            title = line[2:].strip()
+            break
+        if ":" in line:
+            k, v = line.split(":", 1)
+            meta[k.strip().lower()] = v.strip()
+    return meta, title
+
+
+def inject_theme(index_html: Path):
+    page = index_html.read_text()
+    link = '<link rel="stylesheet" href="../theme/tdei-theme.css">'
+    if link not in page:
+        page = page.replace("</head>", f"  {link}\n</head>", 1)
+        index_html.write_text(page)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="build")
+    ap.add_argument("--claat", default="claat")
+    args = ap.parse_args()
+
+    cfg, tokens = load_tokens()
+    out = (ROOT / args.out).resolve()
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+
+    sources = sorted(
+        p for p in (ROOT / "codelabs").glob("*/*.md") if not p.parent.name.startswith("_")
+    )
+    if not sources:
+        sys.exit("No codelabs found.")
+
+    modules = []
+    with tempfile.TemporaryDirectory() as tmp:
+        for src in sources:
+            text = fill(src.read_text(), tokens, src)
+            meta, title = read_meta(text)
+            cid = meta.get("id")
+            if not cid:
+                sys.exit(f"{src}: missing 'id:' in the metadata header")
+            filled = Path(tmp) / src.name
+            filled.write_text(text)
+            subprocess.run([args.claat, "export", "-o", str(out), str(filled)], check=True)
+            index = out / cid / "index.html"
+            if not index.exists():
+                sys.exit(f"claat did not produce {index}")
+            inject_theme(index)
+            modules.append({"id": cid, "title": title, "summary": meta.get("summary", "")})
+            print(f"built {cid}")
+
+    shutil.copytree(ROOT / "theme", out / "theme")
+    if not (ROOT / "theme" / "tdei-logo.png").exists():
+        print("WARNING: theme/tdei-logo.png is missing; the landing page header will show alt text. "
+              "See theme/README.md.")
+
+    template = (ROOT / "site" / "index.template.html").read_text()
+    cards = "\n".join(
+        f'      <li class="module"><a href="{html.escape(m["id"])}/">'
+        f'<span class="module-title">{html.escape(m["title"])}</span>'
+        f'<span class="module-summary">{html.escape(m["summary"])}</span></a></li>'
+        for m in modules
+    )
+    page = (
+        template.replace("{{SITE_TITLE}}", html.escape(cfg["site"]["title"]))
+        .replace("{{SITE_TAGLINE}}", html.escape(cfg["site"]["tagline"]))
+        .replace("{{MODULES}}", cards)
+    )
+    (out / "index.html").write_text(page)
+    (out / ".nojekyll").write_text("")
+    print(f"site written to {out}")
+
+
+if __name__ == "__main__":
+    main()

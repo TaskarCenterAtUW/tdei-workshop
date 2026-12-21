@@ -1,0 +1,195 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>TDEI Workshop 0: Get Started</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+  </style>
+  <link rel="stylesheet" href="../theme/tdei-theme.css">
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  codelab-ga4id=""
+                  id="tdei-00-get-started"
+                  title="TDEI Workshop 0: Get Started"
+                  environment="web"
+                  feedback-link="https://github.com/&lt;GITHUB_ORG&gt;/tdei-workshop/issues/new?template=feedback.yml">
+    
+      <google-codelab-step label="Overview" duration="1">
+        <p>Welcome to the TDEI developer workshop. In this first module you set up everything the later modules need.</p>
+<h2 is-upgraded>What you&#39;ll do</h2>
+<ul>
+<li>Create a TDEI account and see your project group and role</li>
+<li>Find your TDEI API key</li>
+<li>Store the key safely in Google Colab, outside your notebook</li>
+<li>Make your first call to the TDEI API</li>
+</ul>
+<h2 is-upgraded>What you need</h2>
+<ul>
+<li>A web browser</li>
+<li>A Google account, to use Google Colab</li>
+<li>An email address for your TDEI account</li>
+</ul>
+<h2 is-upgraded>The modules in this workshop</h2>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Module</p>
+</td><td colspan="1" rowspan="1"><p>What you do</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>0. Get started (this one)</p>
+</td><td colspan="1" rowspan="1"><p>Account, API key, first API call</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>1. Select</p>
+</td><td colspan="1" rowspan="1"><p>Pick an area to work with</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>2. Prepare</p>
+</td><td colspan="1" rowspan="1"><p>Convert, validate and upload data to TDEI</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>3. Retrieve</p>
+</td><td colspan="1" rowspan="1"><p>Search for datasets and check their quality</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>4. Apply</p>
+</td><td colspan="1" rowspan="1"><p>Combine sidewalks and crossings into one routable network</p>
+</td></tr>
+</table>
+<p>Positive : Each module ends with a milestone. Finish this one and you&#39;re ready for the rest.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Why this workshop: routability" duration="1">
+        <p>Many cities publish <strong>sidewalks</strong> and <strong>crossings</strong> as two separate datasets. On their own, neither can be used to plan a walking route: a routing app can&#39;t tell which sidewalk connects to which crossing.</p>
+<p>TDEI (Transportation Data Exchange Initiative) helps fix that. It stores pedestrian data in one standard format, <strong>OpenSidewalks (OSW)</strong>, and runs jobs that convert, validate and combine data.</p>
+<p>Over the workshop you will take two separate datasets, find out what each one is missing, and combine them into a single network that can be routed on. That is what makes access analysis possible for people with different mobility needs.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Create your TDEI account" duration="1">
+        <ol type="1">
+<li>Open the TDEI Portal: https://portal-stage.tdei.us</li>
+<li>Select <strong>Register</strong> and fill in your details.</li>
+<li>Confirm your email address using the link TDEI sends you.</li>
+<li>Sign in to the portal.</li>
+</ol>
+<p>Negative : Use the portal link given by the workshop team. TDEI has separate environments (for example production and stage), and accounts in one do not work in another.</p>
+<p>Positive : <strong>Congrats! You&#39;re now part of the community pushing accessibility forward.</strong></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Check your dashboard" duration="1">
+        <p>After you sign in, you land on the <strong>Dashboard</strong>. It shows:</p>
+<ul>
+<li><strong>Project Group</strong>: the team your datasets belong to. Datasets you upload are visible only to members of your project group until they are released.</li>
+<li><strong>Role</strong>: what you are allowed to do in that project group.</li>
+<li><strong>API Key</strong>: the key your code uses to talk to TDEI.</li>
+</ul>
+<p>If you were added to the workshop project group, you&#39;ll see it here. If you see no project group, tell a workshop helper in the chat.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Keep your API key safe" duration="1">
+        <p>Your API key works like a password. Anyone who has it can act as you in TDEI.</p>
+<ul>
+<li><strong>Never</strong> paste it into a notebook cell, a code file or a chat message.</li>
+<li><strong>Never</strong> commit it to GitHub.</li>
+<li><strong>Do</strong> store it in Colab&#39;s <strong>Secrets</strong> panel, which keeps it out of the notebook itself. The next step shows how.</li>
+</ul>
+<p>Negative : If you think your key has been exposed, tell the workshop team so it can be replaced.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Open the setup notebook and add your key" duration="1">
+        <p><a href="https://colab.research.google.com/github/%3CGITHUB_ORG%3E/tdei-workshop/blob/main/notebooks/00_setup.ipynb" target="_blank"><paper-button class="colored" raised>Open the setup notebook in Colab</paper-button></a></p>
+<ol type="1">
+<li>Select <strong>File &gt; Save a copy in Drive</strong> so your changes are saved.</li>
+<li>In the left sidebar, select the <strong>key icon</strong> (Secrets).</li>
+<li>Select <strong>Add new secret</strong>.</li>
+<li>Set <strong>Name</strong> to <code>TDEI_API_KEY</code>.</li>
+<li>Copy your API key from the TDEI Dashboard and paste it into <strong>Value</strong>.</li>
+<li>Turn on <strong>Notebook access</strong> for this secret.</li>
+</ol>
+<p>Positive : The key now lives in your Colab account, not in the notebook. If you share the notebook, your key is not shared with it.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Make your first API call" duration="1">
+        <p>In the notebook, run the cells in order (select a cell and press <strong>Shift+Enter</strong>).</p>
+<ol type="1">
+<li><strong>Settings</strong> chooses which TDEI environment to use.</li>
+<li><strong>Load your key</strong> reads <code>TDEI_API_KEY</code> from Secrets. It never prints the key.</li>
+<li><strong>First call</strong> asks TDEI for a list of datasets and shows how many it found, with a few names.</li>
+</ol>
+<p>When it works, you&#39;ll see a short table of datasets and a milestone message.</p>
+<p>Positive : <strong>You just talked to TDEI from code.</strong> Everything in the next modules builds on this call.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Troubleshooting" duration="1">
+        <table>
+<tr><td colspan="1" rowspan="1"><p>What you see</p>
+</td><td colspan="1" rowspan="1"><p>What to do</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>TDEI_API_KEY not found</code></p>
+</td><td colspan="1" rowspan="1"><p>Check the secret&#39;s name is exactly <code>TDEI_API_KEY</code> and that <strong>Notebook access</strong> is on.</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>401</code> or <code>403</code></p>
+</td><td colspan="1" rowspan="1"><p>The key is wrong or belongs to another environment. Copy it again from the Dashboard of the portal you signed in to.</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Timeout or connection error</p>
+</td><td colspan="1" rowspan="1"><p>Run the cell again. If it keeps failing, tell a workshop helper.</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Anything else</p>
+</td><td colspan="1" rowspan="1"><p>Copy the error message (never your key) into the workshop chat.</p>
+</td></tr>
+</table>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="You&#39;re ready" duration="1">
+        <p>You have:</p>
+<ul>
+<li>A TDEI account and a project group</li>
+<li>An API key stored safely in Colab</li>
+<li>A working connection to the TDEI API</li>
+</ul>
+<p>Next, in <strong>Module 1: Select</strong>, you&#39;ll choose the area you&#39;ll work with for the rest of the workshop.</p>
+<h2 is-upgraded>Learn more</h2>
+<ul>
+<li>TDEI API documentation: &lt;API_DOCS_URL&gt;</li>
+<li>OpenSidewalks schema: https://github.com/OpenSidewalks/OpenSidewalks-Schema</li>
+<li>TCAT Wiki: https://taskarcenteratuw.github.io/tcat-wiki/</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+</body>
+</html>

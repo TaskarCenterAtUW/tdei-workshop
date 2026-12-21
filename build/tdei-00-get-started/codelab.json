@@ -1,0 +1,27 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-12-21T14:51:17+05:30",
+  "id": "tdei-00-get-started",
+  "duration": 9,
+  "title": "TDEI Workshop 0: Get Started",
+  "authors": "TDEI Workshop Team",
+  "summary": "Set up your TDEI account, find your API key, store it safely in Google Colab, and make your first TDEI API call.",
+  "source": "/var/folders/vg/pwn81ycj2j5gt3p0d1mxjk480000gn/T/tmpti5gd6d2/00_get_started.md",
+  "theme": "",
+  "status": [
+    "draft"
+  ],
+  "category": [
+    "tdei",
+    "opensidewalks",
+    "getting-started"
+  ],
+  "tags": [
+    "web"
+  ],
+  "feedback": "https://github.com/\u003cGITHUB_ORG\u003e/tdei-workshop/issues/new?template=feedback.yml",
+  "url": "tdei-00-get-started"
+}

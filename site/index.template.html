@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{SITE_TITLE}}</title>
+  <link rel="stylesheet" href="theme/tdei-theme.css">
+</head>
+<body class="tdei-landing">
+  <header class="tdei-header">
+    <div class="header-logo">
+      <img src="theme/tdei-logo.png" alt="TDEI logo">
+    </div>
+    <span class="header-title-text">{{SITE_TITLE}}</span>
+  </header>
+  <section class="tdei-hero">
+    <div class="tdei-hero-inner">
+      <h1 class="page-header-title">{{SITE_TITLE}}</h1>
+      <p class="page-header-subtitle">{{SITE_TAGLINE}}</p>
+    </div>
+  </section>
+  <main>
+    <h2 class="section-title">Modules</h2>
+    <p class="section-description">Work through the modules in order. Each one opens a Google Colab notebook for the hands-on part.</p>
+    <ol class="modules">
+{{MODULES}}
+    </ol>
+  </main>
+  <footer class="tdei-footer">
+    <p>Organized by the UW Taskar Center for Accessible Technology.</p>
+  </footer>
+</body>
+</html>

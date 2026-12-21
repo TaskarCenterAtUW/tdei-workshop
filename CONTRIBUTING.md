@@ -1,0 +1,46 @@
+# Contributing
+
+Thanks for helping build the TDEI workshop. This guide keeps the modules consistent.
+
+## Add a new module
+
+1. Copy `codelabs/_template/module.md` to `codelabs/0N-short-name/0N_short_name.md`.
+2. Copy `notebooks/_template.ipynb` to `notebooks/0N_short_name.ipynb`.
+3. Give the codelab a unique `id:` (for example `tdei-03-retrieve`). The id becomes the page address.
+4. Open a pull request. Checks run automatically.
+
+## Writing rules
+
+- **One step, one idea.** Aim for 2–7 minutes per step. Set `Duration:` honestly.
+- **Codelab steps and notebook sections match** by name and order.
+- **The notebook is the source of truth for code.** The codelab explains and shows short snippets only.
+- **End every module with a milestone**: a `Positive` callout in the codelab and `milestone(...)` in the notebook.
+- **Every API step has a fallback** that loads saved data from `data/`, so nobody gets stuck.
+- **Plain language.** Short sentences. Explain a term the first time it appears.
+
+## Secrets
+
+- Never write a key, password or token in a notebook, codelab or commit.
+- Notebooks get the key only through `connect()` / `load_api_key()`, which read Colab Secrets.
+- Clear all outputs before committing (Colab: **Edit > Clear all outputs**). The PR check fails otherwise.
+
+## Values that change
+
+- Environment URLs, API paths and links live only in `tdei_helpers/config.yaml`.
+- In codelab text, use tokens: `{{PORTAL_URL}}`, `{{API_DOCS_URL}}`, `{{FEEDBACK_URL}}`, `{{COLAB_BASE}}`.
+- To change the GitHub org or freeze a release, run `scripts/release.py` (see README).
+
+## Brand
+
+Follow the TDEI Brand Guidelines (summary in `theme/README.md`): brand colors through the CSS variables in `theme/tdei-theme.css`, Montserrat for titles, Open Sans for body text, no gradients, no emojis in headings or buttons.
+
+## Accessibility
+
+- Every screenshot has alt text describing what it shows.
+- Do not rely on color alone; say "the green box" only if the box also has a label.
+- Theme changes must keep text contrast at WCAG AA (4.5:1).
+- Link text says where it goes ("TDEI API docs"), not "click here".
+
+## Helper library
+
+Shared code goes in `tdei_helpers/`, not copied between notebooks. Bump `__version__` and the `version` in `pyproject.toml` when you change behaviour.

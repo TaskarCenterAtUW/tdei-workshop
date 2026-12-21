@@ -1,0 +1,209 @@
+/*
+  TDEI theme for the codelab pages and the landing page.
+  Follows the TDEI Brand Guidelines & Developer Style Guide (v1.0):
+  - Montserrat for titles and headers, Open Sans for body text, JetBrains Mono for code
+  - flat brand colors, no gradients; SVG icons, no emojis
+  - WCAG AA contrast and a visible keyboard focus ring
+
+  Contrast notes (checked against white):
+  - Brand Primary #32006e 15.4:1, Secondary Grey #5f647a 5.9:1, TDEI Blue #586ab5 5.1:1: fine for text.
+  - TDEI Green #479fa1 (3.1:1) and Cyan #59c3c8 (2.1:1) fail for body text:
+    use them only for borders and decoration, never for text.
+
+  The codelab selectors target claat's page structure. If a claat update changes it,
+  inspect a built page in the browser and adjust the selectors. Keep changes to colors,
+  fonts and the header; do not restyle the step navigation.
+*/
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap");
+
+:root {
+  /* Fonts */
+  --primary-font-family: "Open Sans", sans-serif;
+  --secondary-font-family: "Montserrat", sans-serif;
+  --code-font-family: "JetBrains Mono", monospace;
+
+  /* Brand colors */
+  --brand-primary: #32006e;
+  --brand-accent: #4b2e83;
+  --primary-color: var(--brand-primary);
+  --tdei-blue: #586ab5;
+  --tdei-green: #479fa1;   /* decoration only */
+  --tdei-cyan: #59c3c8;    /* decoration only */
+
+  /* Purple surfaces */
+  --purple-background-light: #f4f0fb;
+  --purple-background-medium: #ebe4f6;
+  --purple-background-dark: #ddd2ee;
+  --purple-border-soft: #d8d1e9;
+
+  /* Neutrals and text */
+  --navy-text: #162848;
+  --body-text: #374151;
+  --secondary-color: #5f647a;
+  --border-color: #dee2e6;
+  --card-border: #eeeeee;
+  --bg-light: #f8f8f8;
+  --white: #ffffff;
+
+  /* Status */
+  --color-success: #008000;
+  --color-success-bg: #e6f4ea;
+  --color-warning: #c65d03;
+  --color-danger: #dc3545;
+  --color-focus-ring: #2684ff;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---------- Codelab pages (claat output) ---------- */
+google-codelab {
+  font-family: var(--primary-font-family);
+  color: var(--body-text);
+}
+google-codelab #codelab-title {
+  background: var(--brand-primary);
+  color: var(--white);
+}
+google-codelab #codelab-title h1,
+google-codelab #codelab-title .title,
+google-codelab #codelab-title a,
+google-codelab #codelab-title #time-remaining {
+  color: var(--white);
+  font-family: var(--secondary-font-family);
+}
+google-codelab-step h2,
+google-codelab-step h3 {
+  font-family: var(--secondary-font-family);
+  color: var(--navy-text);
+}
+google-codelab-step .instructions {
+  font-family: var(--primary-font-family);
+  color: var(--body-text);
+}
+google-codelab-step a {
+  color: var(--brand-primary);
+  font-weight: 600;
+}
+google-codelab-step a:hover {
+  color: var(--brand-accent);
+}
+google-codelab-step code,
+google-codelab-step pre {
+  font-family: var(--code-font-family);
+}
+/* "Open in Colab" buttons: TDEI primary button */
+google-codelab-step paper-button,
+google-codelab-step .button {
+  background-color: var(--brand-primary);
+  color: var(--white);
+  border-radius: 4px;
+  font-weight: 600;
+}
+google-codelab-step paper-button:hover,
+google-codelab-step .button:hover {
+  background-color: var(--brand-accent);
+}
+/* "Positive" callouts carry the milestone messages */
+google-codelab-step aside.special {
+  background: var(--color-success-bg);
+  border-left: 4px solid var(--color-success);
+  color: var(--navy-text);
+}
+/* "Negative" callouts: warnings */
+google-codelab-step aside.warning {
+  border-left: 4px solid var(--color-warning);
+}
+
+/* ---------- Landing page ---------- */
+body.tdei-landing {
+  margin: 0;
+  font-family: var(--primary-font-family);
+  color: var(--body-text);
+  background: var(--bg-light);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.tdei-header {
+  background-color: var(--brand-primary);
+  color: var(--white);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.header-logo {
+  background-color: var(--white);
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  height: 38px;
+}
+.header-logo img { height: 30px; width: auto; display: block; }
+.header-title-text {
+  font-family: var(--secondary-font-family);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--white);
+}
+.tdei-hero {
+  background: var(--white);
+  border-bottom: 1px solid var(--card-border);
+}
+.tdei-hero-inner, body.tdei-landing main, .tdei-footer {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 24px;
+}
+.page-header-title {
+  font-family: var(--secondary-font-family);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--navy-text);
+  margin: 0 0 4px;
+}
+.page-header-subtitle {
+  font-family: var(--secondary-font-family);
+  font-size: 14px;
+  color: var(--secondary-color);
+  margin: 0;
+}
+.section-title {
+  font-family: var(--secondary-font-family);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--brand-primary);
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 10px;
+  margin: 8px 0 8px;
+}
+.section-description { font-size: 14px; color: var(--secondary-color); margin: 0 0 20px; }
+.modules { list-style: none; padding: 0; margin: 0; }
+.module { margin: 0 0 12px; }
+.module a {
+  display: block;
+  padding: 16px 20px;
+  background: var(--white);
+  border: 1px solid var(--card-border);
+  border-left: 8px solid var(--tdei-blue);
+  border-radius: 5px;
+  box-shadow: 0 1px 6px #33333314;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease;
+}
+.module a:hover { border-left-color: var(--brand-primary); }
+.module-title {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy-text);
+}
+.module-summary { display: block; font-size: 14px; color: var(--secondary-color); margin-top: 4px; }
+.tdei-footer { color: var(--secondary-color); font-size: 13px; }
+.tdei-footer a { color: var(--brand-primary); font-weight: 600; }
