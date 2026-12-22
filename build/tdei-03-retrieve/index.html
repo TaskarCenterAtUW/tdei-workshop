@@ -33,7 +33,6 @@
         <p>TDEI holds data from many places. In this module you learn to find datasets and check how good they are.</p>
 <h2 is-upgraded>What you&#39;ll do</h2>
 <ul>
-<li>See how much data TDEI has</li>
 <li>Search by name, by dataset ID and by area</li>
 <li>Compare versions and metadata</li>
 <li>Generate a quality report for a dataset and read it</li>
@@ -47,17 +46,9 @@
 
       </google-codelab-step>
     
-      <google-codelab-step label="See how much data TDEI has" duration="2">
-        <p><a href="https://colab.research.google.com/github/TaskarCenterAtUW/tdei-workshop/blob/main/notebooks/03_retrieve.ipynb" target="_blank"><paper-button class="colored" raised>Open the Retrieve notebook in Colab</paper-button></a></p>
-<p>The first cells ask TDEI for an overview of the data it holds.</p>
-<p>API: <code>GET /data-metrics</code> (<a href="https://api-doc.tdei.us/" target="_blank">data services API docs</a>)</p>
-<p><strong>TODO (workshop team):</strong> confirm what <code>/data-metrics</code> returns and which numbers are worth showing.</p>
-
-
-      </google-codelab-step>
-    
       <google-codelab-step label="Search for datasets" duration="5">
-        <p>You can search in several ways. Text searches match part of a value, so <code>seattle</code> also finds <code>Seattle Sidewalks 2024</code>.</p>
+        <p><a href="https://colab.research.google.com/github/TaskarCenterAtUW/tdei-workshop/blob/main/notebooks/03_retrieve.ipynb" target="_blank"><paper-button class="colored" raised>Open the Retrieve notebook in Colab</paper-button></a></p>
+<p>You can search in several ways. Text searches match part of a value, so <code>seattle</code> also finds <code>Seattle Sidewalks 2024</code>.</p>
 <table>
 <tr><td colspan="1" rowspan="1"><p>Search by</p>
 </td><td colspan="1" rowspan="1"><p>Parameter</p>
@@ -81,7 +72,7 @@
 </td></tr>
 </table>
 <p>You see every <strong>released</strong> dataset, plus pre-release datasets in your own project group.</p>
-<p>API: <code>GET /datasets</code></p>
+<p>API: <code>GET /datasets</code> (<a href="https://api-doc.tdei.us/" target="_blank">data services API docs</a>)</p>
 <p><strong>TODO (workshop team):</strong> confirm the <code>bbox</code> format and add a bounding box for the workshop city.</p>
 
 

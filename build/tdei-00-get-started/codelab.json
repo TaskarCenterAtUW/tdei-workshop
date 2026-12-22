@@ -3,13 +3,13 @@
   "format": "html",
   "prefix": "https://storage.googleapis.com",
   "mainga": "UA-49880327-14",
-  "updated": "2026-12-22T12:13:28+05:30",
+  "updated": "2026-12-22T13:25:15+05:30",
   "id": "tdei-00-get-started",
   "duration": 29,
   "title": "TDEI Workshop 0: Get Started",
   "authors": "TDEI Workshop Team",
   "summary": "Set up your TDEI account, find your API key, store it safely in Google Colab, and make your first TDEI API call.",
-  "source": "/var/folders/vg/pwn81ycj2j5gt3p0d1mxjk480000gn/T/tmpj518bm2n/00_get_started.md",
+  "source": "/var/folders/vg/pwn81ycj2j5gt3p0d1mxjk480000gn/T/tmp2iw2wfgn/00_get_started.md",
   "theme": "",
   "status": [
     "draft"

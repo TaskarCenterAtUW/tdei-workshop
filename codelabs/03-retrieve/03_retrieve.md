@@ -14,7 +14,6 @@ TDEI holds data from many places. In this module you learn to find datasets and 
 
 ### What you'll do
 
-- See how much data TDEI has
 - Search by name, by dataset ID and by area
 - Compare versions and metadata
 - Generate a quality report for a dataset and read it
@@ -24,19 +23,10 @@ TDEI holds data from many places. In this module you learn to find datasets and 
 - Module 0 completed (TDEI account and API key in Colab Secrets)
 - Optional: the dataset you uploaded in Module 2
 
-## See how much data TDEI has
-Duration: 2:00
-
-<button>[Open the Retrieve notebook in Colab]({{COLAB_BASE}}/notebooks/03_retrieve.ipynb)</button>
-
-The first cells ask TDEI for an overview of the data it holds.
-
-API: `GET /data-metrics` ([data services API docs]({{DATA_API_DOCS_URL}}))
-
-**TODO (workshop team):** confirm what `/data-metrics` returns and which numbers are worth showing.
-
 ## Search for datasets
 Duration: 5:00
+
+<button>[Open the Retrieve notebook in Colab]({{COLAB_BASE}}/notebooks/03_retrieve.ipynb)</button>
 
 You can search in several ways. Text searches match part of a value, so `seattle` also finds `Seattle Sidewalks 2024`.
 
@@ -49,7 +39,7 @@ You can search in several ways. Text searches match part of a value, so `seattle
 
 You see every **released** dataset, plus pre-release datasets in your own project group.
 
-API: `GET /datasets`
+API: `GET /datasets` ([data services API docs]({{DATA_API_DOCS_URL}}))
 
 **TODO (workshop team):** confirm the `bbox` format and add a bounding box for the workshop city.
 
