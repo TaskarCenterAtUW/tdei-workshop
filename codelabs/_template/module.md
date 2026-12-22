@@ -8,7 +8,7 @@ authors: TDEI Workshop Team
 # TDEI Workshop N: <Module name>
 
 ## Overview
-Duration: 0:02
+Duration: 2:00
 
 ### What you'll do
 
@@ -20,7 +20,7 @@ Duration: 0:02
 - Module 0 completed (TDEI account and API key in Colab Secrets)
 
 ## <Step name: matches a notebook section>
-Duration: 0:05
+Duration: 5:00
 
 <Explain what this step does and why, in two or three short sentences.>
 
@@ -30,6 +30,6 @@ Duration: 0:05
 2. <Action 2>
 
 ## You're done
-Duration: 0:01
+Duration: 1:00
 
 Next: **Module N+1: <name>**.

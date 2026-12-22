@@ -1,0 +1,26 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-12-22T12:13:28+05:30",
+  "id": "tdei-04-apply",
+  "duration": 32,
+  "title": "TDEI Workshop 4: Apply",
+  "authors": "TDEI Workshop Team",
+  "summary": "Get sidewalks and crossings for an area, combine them into one network you can route on, and measure the difference.",
+  "source": "/var/folders/vg/pwn81ycj2j5gt3p0d1mxjk480000gn/T/tmpj518bm2n/04_apply.md",
+  "theme": "",
+  "status": [
+    "draft"
+  ],
+  "category": [
+    "tdei",
+    "opensidewalks",
+    "routability"
+  ],
+  "tags": [
+    "web"
+  ],
+  "url": "tdei-04-apply"
+}

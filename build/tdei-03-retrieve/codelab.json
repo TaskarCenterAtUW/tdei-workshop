@@ -1,0 +1,25 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-12-22T12:13:28+05:30",
+  "id": "tdei-03-retrieve",
+  "duration": 23,
+  "title": "TDEI Workshop 3: Retrieve",
+  "authors": "TDEI Workshop Team",
+  "summary": "Search TDEI for datasets, compare versions, and generate a quality report to decide which dataset to use.",
+  "source": "/var/folders/vg/pwn81ycj2j5gt3p0d1mxjk480000gn/T/tmpj518bm2n/03_retrieve.md",
+  "theme": "",
+  "status": [
+    "draft"
+  ],
+  "category": [
+    "tdei",
+    "opensidewalks"
+  ],
+  "tags": [
+    "web"
+  ],
+  "url": "tdei-03-retrieve"
+}

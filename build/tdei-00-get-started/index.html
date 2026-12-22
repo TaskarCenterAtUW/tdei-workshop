@@ -29,7 +29,7 @@
                   environment="web"
                   feedback-link="">
     
-      <google-codelab-step label="Overview" duration="1">
+      <google-codelab-step label="Overview" duration="3">
         <p>Welcome to the TDEI developer workshop. In this first module you set up everything the later modules need.</p>
 <h2 is-upgraded>What you&#39;ll do</h2>
 <ul>
@@ -53,23 +53,26 @@
 </td><td colspan="1" rowspan="1"><p>Account, API key, first API call</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p>1. Select</p>
-</td><td colspan="1" rowspan="1"><p>Pick an area to work with</p>
+</td><td colspan="1" rowspan="1"><p>Bring your own data, explore one of ours, or pick an area from OSM</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p>2. Prepare</p>
 </td><td colspan="1" rowspan="1"><p>Convert, validate and upload data to TDEI</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p>3. Retrieve</p>
-</td><td colspan="1" rowspan="1"><p>Search for datasets and check their quality</p>
+</td><td colspan="1" rowspan="1"><p>Search for datasets and generate a quality report</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p>4. Apply</p>
-</td><td colspan="1" rowspan="1"><p>Combine sidewalks and crossings into one routable network</p>
+</td><td colspan="1" rowspan="1"><p>Get sidewalks and crossings for an area and combine them into one routable network</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>5. Workspaces</p>
+</td><td colspan="1" rowspan="1"><p>Make mapping changes to a dataset in the browser</p>
 </td></tr>
 </table>
 
 
       </google-codelab-step>
     
-      <google-codelab-step label="Why this workshop: routability" duration="1">
+      <google-codelab-step label="Why this workshop: routability" duration="3">
         <p>Many cities publish <strong>sidewalks</strong> and <strong>crossings</strong> as two separate datasets. On their own, neither can be used to plan a walking route: a routing app can&#39;t tell which sidewalk connects to which crossing.</p>
 <p>TDEI (Transportation Data Exchange Initiative) helps fix that. It stores pedestrian data in one standard format, <strong>OpenSidewalks (OSW)</strong>, and runs jobs that convert, validate and combine data.</p>
 <p>Over the workshop you will take two separate datasets, find out what each one is missing, and combine them into a single network that can be routed on. That is what makes access analysis possible for people with different mobility needs.</p>
@@ -77,7 +80,7 @@
 
       </google-codelab-step>
     
-      <google-codelab-step label="Create your TDEI account" duration="1">
+      <google-codelab-step label="Create your TDEI account" duration="5">
         <h2 is-upgraded>Register</h2>
 <ol type="1">
 <li>Open the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a> and select <strong>Register Now</strong>.</li>
@@ -100,7 +103,7 @@
 
       </google-codelab-step>
     
-      <google-codelab-step label="Check your dashboard" duration="1">
+      <google-codelab-step label="Check your dashboard" duration="3">
         <p>After you sign in, you land on the <strong>Dashboard</strong>. It shows:</p>
 <ul>
 <li><strong>Project Group</strong>: the team your datasets belong to. Datasets you upload are visible only to members of your project group until they are released.</li>
@@ -113,7 +116,7 @@
 
       </google-codelab-step>
     
-      <google-codelab-step label="Keep your API key safe" duration="1">
+      <google-codelab-step label="Keep your API key safe" duration="2">
         <p>Your API key works like a password. Anyone who has it can act as you in TDEI.</p>
 <ul>
 <li><strong>Never</strong> paste it into a notebook cell, a code file or a chat message.</li>
@@ -124,7 +127,7 @@
 
       </google-codelab-step>
     
-      <google-codelab-step label="Open the setup notebook and add your key" duration="1">
+      <google-codelab-step label="Open the setup notebook and add your key" duration="5">
         <p><a href="https://colab.research.google.com/github/TaskarCenterAtUW/tdei-workshop/blob/main/notebooks/00_setup.ipynb" target="_blank"><paper-button class="colored" raised>Open the setup notebook in Colab</paper-button></a></p>
 <ol type="1">
 <li>Select <strong>File &gt; Save a copy in Drive</strong> so your changes are saved.</li>
@@ -138,7 +141,7 @@
 
       </google-codelab-step>
     
-      <google-codelab-step label="Make your first API call" duration="1">
+      <google-codelab-step label="Make your first API call" duration="5">
         <p>In the notebook, run the cells in order (select a cell and press <strong>Shift+Enter</strong>).</p>
 <ol type="1">
 <li><strong>Install the workshop helpers</strong> adds the small Python package the notebooks use.</li>
@@ -150,7 +153,7 @@
 
       </google-codelab-step>
     
-      <google-codelab-step label="Troubleshooting" duration="1">
+      <google-codelab-step label="Troubleshooting" duration="2">
         <table>
 <tr><td colspan="1" rowspan="1"><p>What you see</p>
 </td><td colspan="1" rowspan="1"><p>What to do</p>
@@ -179,7 +182,7 @@
 <li>An API key stored safely in Colab</li>
 <li>A working connection to the TDEI API</li>
 </ul>
-<p>Next, in <strong>Module 1: Select</strong>, you&#39;ll choose the area you&#39;ll work with for the rest of the workshop.</p>
+<p>Next, in <strong>Module 1: Select</strong>, you&#39;ll choose the data you&#39;ll work with.</p>
 <h2 is-upgraded>Learn more</h2>
 <ul>
 <li><a href="https://portal-api.tdei.us/api-docs/" target="_blank">TDEI user management API docs</a></li>

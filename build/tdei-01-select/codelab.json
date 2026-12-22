@@ -1,0 +1,25 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-12-22T12:13:28+05:30",
+  "id": "tdei-01-select",
+  "duration": 21,
+  "title": "TDEI Workshop 1: Select",
+  "authors": "TDEI Workshop Team",
+  "summary": "Choose the data you will work with: bring your own, explore one of ours, or pick an area from OpenStreetMap.",
+  "source": "/var/folders/vg/pwn81ycj2j5gt3p0d1mxjk480000gn/T/tmpj518bm2n/01_select.md",
+  "theme": "",
+  "status": [
+    "draft"
+  ],
+  "category": [
+    "tdei",
+    "opensidewalks"
+  ],
+  "tags": [
+    "web"
+  ],
+  "url": "tdei-01-select"
+}

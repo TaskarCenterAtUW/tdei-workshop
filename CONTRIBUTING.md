@@ -11,7 +11,7 @@ Thanks for helping build the TDEI workshop. This guide keeps the modules consist
 
 ## Writing rules
 
-- **One step, one idea.** Aim for 2–7 minutes per step. Set `Duration:` honestly.
+- **One step, one idea.** Aim for 2–7 minutes per step. Set `Duration:` honestly, as minutes:seconds (for example `5:00`).
 - **Codelab steps and notebook sections match** by name and order.
 - **The notebook is the source of truth for code.** The codelab explains and shows short snippets only.
 - **End every module with a milestone**: a short closing step in the codelab and `milestone(...)` in the notebook.

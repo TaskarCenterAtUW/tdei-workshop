@@ -1,0 +1,148 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>TDEI Workshop 3: Retrieve</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+  </style>
+  <link rel="stylesheet" href="../theme/tdei-theme.css">
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  codelab-ga4id=""
+                  id="tdei-03-retrieve"
+                  title="TDEI Workshop 3: Retrieve"
+                  environment="web"
+                  feedback-link="">
+    
+      <google-codelab-step label="Overview" duration="2">
+        <p>TDEI holds data from many places. In this module you learn to find datasets and check how good they are.</p>
+<h2 is-upgraded>What you&#39;ll do</h2>
+<ul>
+<li>See how much data TDEI has</li>
+<li>Search by name, by dataset ID and by area</li>
+<li>Compare versions and metadata</li>
+<li>Generate a quality report for a dataset and read it</li>
+</ul>
+<h2 is-upgraded>What you need</h2>
+<ul>
+<li>Module 0 completed (TDEI account and API key in Colab Secrets)</li>
+<li>Optional: the dataset you uploaded in Module 2</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="See how much data TDEI has" duration="2">
+        <p><a href="https://colab.research.google.com/github/TaskarCenterAtUW/tdei-workshop/blob/main/notebooks/03_retrieve.ipynb" target="_blank"><paper-button class="colored" raised>Open the Retrieve notebook in Colab</paper-button></a></p>
+<p>The first cells ask TDEI for an overview of the data it holds.</p>
+<p>API: <code>GET /data-metrics</code> (<a href="https://api-doc.tdei.us/" target="_blank">data services API docs</a>)</p>
+<p><strong>TODO (workshop team):</strong> confirm what <code>/data-metrics</code> returns and which numbers are worth showing.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Search for datasets" duration="5">
+        <p>You can search in several ways. Text searches match part of a value, so <code>seattle</code> also finds <code>Seattle Sidewalks 2024</code>.</p>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Search by</p>
+</td><td colspan="1" rowspan="1"><p>Parameter</p>
+</td><td colspan="1" rowspan="1"><p>Example</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Name</p>
+</td><td colspan="1" rowspan="1"><p><code>name</code></p>
+</td><td colspan="1" rowspan="1"><p><code>sidewalks</code></p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Dataset ID</p>
+</td><td colspan="1" rowspan="1"><p><code>tdei_dataset_id</code></p>
+</td><td colspan="1" rowspan="1"><p>the ID from your upload</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Area</p>
+</td><td colspan="1" rowspan="1"><p><code>bbox</code></p>
+</td><td colspan="1" rowspan="1"><p>a box around your city</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Data type</p>
+</td><td colspan="1" rowspan="1"><p><code>data_type</code></p>
+</td><td colspan="1" rowspan="1"><p><code>osw</code></p>
+</td></tr>
+</table>
+<p>You see every <strong>released</strong> dataset, plus pre-release datasets in your own project group.</p>
+<p>API: <code>GET /datasets</code></p>
+<p><strong>TODO (workshop team):</strong> confirm the <code>bbox</code> format and add a bounding box for the workshop city.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Pick the right version" duration="3">
+        <p>A dataset can have several <strong>versions</strong>. Usually the latest one is the best, but check its metadata first:</p>
+<ul>
+<li><code>version</code>: which version this is</li>
+<li><code>collection_date</code>: when the data was collected</li>
+<li><code>last_updated</code>: when the dataset last changed</li>
+<li><code>status</code>: pre-release or released</li>
+</ul>
+<p><strong>TODO (workshop team):</strong> find a dataset with more than one version to use as an example.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Generate a quality report" duration="5">
+        <p>The <strong>quality report</strong> job checks a dataset and summarizes how complete and usable it is. It can also look at how well the network reaches places people need to get to, such as transit stops, healthcare and schools.</p>
+<ol type="1">
+<li>Choose a dataset ID from your search.</li>
+<li>Choose the kinds of places to include, or leave the list empty to include all of them.</li>
+<li>Submit the job and wait for it to finish.</li>
+</ol>
+<p>You can run one quality report at a time.</p>
+<p>API: <code>POST /osw/quality-report/{tdei_dataset_id}</code>, with optional <code>poi_types</code> such as <code>transit</code>, <code>healthcare</code> and <code>education</code></p>
+<p><strong>TODO (workshop team):</strong></p>
+<ul>
+<li>Run the report on a workshop dataset and note how long it takes</li>
+<li>Confirm how to download the finished report</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Read the quality report" duration="5">
+        <p>Use the report to decide whether a dataset is good enough for what you need.</p>
+<p><strong>TODO (workshop team):</strong></p>
+<ul>
+<li>Explain the main sections of the report, with a screenshot</li>
+<li>Give one example of choosing between two datasets based on their reports</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="You&#39;re done" duration="1">
+        <p><strong>You found the right data.</strong> You can now search TDEI and judge which dataset to trust.</p>
+<p>Next, in <strong>Module 4: Apply</strong>, you&#39;ll get sidewalks and crossings for an area and combine them into one network you can route on.</p>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+</body>
+</html>

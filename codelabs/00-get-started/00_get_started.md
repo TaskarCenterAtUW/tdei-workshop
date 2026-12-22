@@ -8,7 +8,7 @@ authors: TDEI Workshop Team
 # TDEI Workshop 0: Get Started
 
 ## Overview
-Duration: 0:03
+Duration: 3:00
 
 Welcome to the TDEI developer workshop. In this first module you set up everything the later modules need.
 
@@ -30,13 +30,14 @@ Welcome to the TDEI developer workshop. In this first module you set up everythi
 | Module | What you do |
 | --- | --- |
 | 0. Get started (this one) | Account, API key, first API call |
-| 1. Select | Pick an area to work with |
+| 1. Select | Bring your own data, explore one of ours, or pick an area from OSM |
 | 2. Prepare | Convert, validate and upload data to TDEI |
-| 3. Retrieve | Search for datasets and check their quality |
-| 4. Apply | Combine sidewalks and crossings into one routable network |
+| 3. Retrieve | Search for datasets and generate a quality report |
+| 4. Apply | Get sidewalks and crossings for an area and combine them into one routable network |
+| 5. Workspaces | Make mapping changes to a dataset in the browser |
 
 ## Why this workshop: routability
-Duration: 0:03
+Duration: 3:00
 
 Many cities publish **sidewalks** and **crossings** as two separate datasets. On their own, neither can be used to plan a walking route: a routing app can't tell which sidewalk connects to which crossing.
 
@@ -45,7 +46,7 @@ TDEI (Transportation Data Exchange Initiative) helps fix that. It stores pedestr
 Over the workshop you will take two separate datasets, find out what each one is missing, and combine them into a single network that can be routed on. That is what makes access analysis possible for people with different mobility needs.
 
 ## Create your TDEI account
-Duration: 0:05
+Duration: 5:00
 
 ### Register
 
@@ -67,7 +68,7 @@ Duration: 0:05
 ![TDEI single sign-on page with username or email and password fields and a Sign In button](img/03-portal-sso-sign-in.png)
 
 ## Check your dashboard
-Duration: 0:03
+Duration: 3:00
 
 After you sign in, you land on the **Dashboard**. It shows:
 
@@ -80,7 +81,7 @@ After you sign in, you land on the **Dashboard**. It shows:
 If you were added to the workshop project group, you'll see it here. If you see no project group, tell a workshop helper in the chat.
 
 ## Keep your API key safe
-Duration: 0:02
+Duration: 2:00
 
 Your API key works like a password. Anyone who has it can act as you in TDEI.
 
@@ -89,7 +90,7 @@ Your API key works like a password. Anyone who has it can act as you in TDEI.
 - **Do** store it in Colab's **Secrets** panel, which keeps it out of the notebook itself. The next step shows how.
 
 ## Open the setup notebook and add your key
-Duration: 0:05
+Duration: 5:00
 
 <button>[Open the setup notebook in Colab]({{COLAB_BASE}}/notebooks/00_setup.ipynb)</button>
 
@@ -101,7 +102,7 @@ Duration: 0:05
 6. Turn on **Notebook access** for this secret.
 
 ## Make your first API call
-Duration: 0:05
+Duration: 5:00
 
 In the notebook, run the cells in order (select a cell and press **Shift+Enter**).
 
@@ -112,7 +113,7 @@ In the notebook, run the cells in order (select a cell and press **Shift+Enter**
 When it works, you'll see a short table of datasets and a milestone message.
 
 ## Troubleshooting
-Duration: 0:02
+Duration: 2:00
 
 | What you see | What to do |
 | --- | --- |
@@ -122,7 +123,7 @@ Duration: 0:02
 | Anything else | Copy the error message (never your key) into the workshop chat. |
 
 ## You're ready
-Duration: 0:01
+Duration: 1:00
 
 You have:
 
@@ -130,7 +131,7 @@ You have:
 - An API key stored safely in Colab
 - A working connection to the TDEI API
 
-Next, in **Module 1: Select**, you'll choose the area you'll work with for the rest of the workshop.
+Next, in **Module 1: Select**, you'll choose the data you'll work with.
 
 ### Learn more
 

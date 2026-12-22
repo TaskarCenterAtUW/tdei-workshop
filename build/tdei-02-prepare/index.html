@@ -1,0 +1,136 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>TDEI Workshop 2: Prepare</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+  </style>
+  <link rel="stylesheet" href="../theme/tdei-theme.css">
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  codelab-ga4id=""
+                  id="tdei-02-prepare"
+                  title="TDEI Workshop 2: Prepare"
+                  environment="web"
+                  feedback-link="">
+    
+      <google-codelab-step label="Overview" duration="2">
+        <p>TDEI stores pedestrian data in one format: <strong>OpenSidewalks (OSW)</strong>. In this module you get your data into that format and into TDEI.</p>
+<h2 is-upgraded>What you&#39;ll do</h2>
+<ul>
+<li>Learn how TDEI jobs work</li>
+<li>Convert OSM data to OSW</li>
+<li>Check the OSW data with the validator</li>
+<li>Upload it to TDEI</li>
+</ul>
+<h2 is-upgraded>What you need</h2>
+<ul>
+<li>Module 1 completed (you have data for one area)</li>
+</ul>
+<p><strong>TODO (workshop team):</strong> confirm with TCAT whether Module 3: Retrieve should come before this module.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="How TDEI jobs work" duration="3">
+        <p>Converting, validating and uploading can take a while, so TDEI runs them as <strong>jobs</strong> in the background:</p>
+<ol type="1">
+<li><strong>Submit</strong> the job. TDEI replies straight away with a <code>job_id</code>.</li>
+<li><strong>Wait</strong>. Ask TDEI about the job every few seconds until it says it is finished.</li>
+<li><strong>Get the result</strong>, for example by downloading the output file.</li>
+</ol>
+<p>The notebook does the waiting for you and prints the status as it goes.</p>
+<p>Your API key stays in Colab Secrets the whole time. Never paste a key or password into a notebook cell.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Convert OSM to OSW" duration="5">
+        <p><a href="https://colab.research.google.com/github/TaskarCenterAtUW/tdei-workshop/blob/main/notebooks/02_prepare.ipynb" target="_blank"><paper-button class="colored" raised>Open the Prepare notebook in Colab</paper-button></a></p>
+<p>If your data is already OSW, skip this step.</p>
+<p>The notebook sends your OSM file to the convert job, with OSM as the source format and OSW as the target.</p>
+<p>API: <code>POST /osw/convert</code> (<a href="https://api-doc.tdei.us/" target="_blank">data services API docs</a>)</p>
+<p><strong>TODO (workshop team):</strong></p>
+<ul>
+<li>Confirm the exact <code>source_format</code> and <code>target_format</code> values</li>
+<li>Confirm which OSM file types the convert job accepts</li>
+<li>Test with the workshop datasets and note how long it takes</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Download the result" duration="2">
+        <p>When the job is finished, the notebook downloads the OSW file. It is a zip file with <code>nodes</code>, <code>edges</code> and <code>points</code> files inside.</p>
+<p>API: <code>GET /job/download/{job_id}</code></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Check your data with the validator" duration="5">
+        <p>The validator checks that a dataset follows the OSW rules.</p>
+<p>Data that came from the convert job should pass with no problems. If you bring your own OSW data, running the validator first is the quickest way to find what needs fixing.</p>
+<p>API: <code>POST /osw/validate</code></p>
+<p><strong>TODO (workshop team):</strong> show what a failed validation looks like, using a small broken example file.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Upload your data to TDEI" duration="5">
+        <p>Uploading needs three things:</p>
+<ul>
+<li>The OSW zip file</li>
+<li>A <strong>metadata</strong> file that describes the data: who collected it, when and how</li>
+<li>Your <strong>project group</strong> and <strong>service</strong>, which say where the data belongs</li>
+</ul>
+<p>API: <code>POST /osw/upload/{tdei_project_group_id}/{tdei_service_id}</code></p>
+<p><strong>TODO (workshop team):</strong></p>
+<ul>
+<li>Set up a workshop project group and service, and give participants a role that can upload</li>
+<li>Prepare a ready-to-use metadata file for each workshop dataset</li>
+<li>Add a screenshot of the uploaded dataset in the portal</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Who can see your data" duration="2">
+        <p>A new upload is <strong>pre-release</strong>. Only members of your project group can see it.</p>
+<p>Publishing a dataset makes it visible to everyone who uses TDEI. You won&#39;t publish anything in this workshop.</p>
+<p><strong>TODO (workshop team):</strong> decide how to show the data viewer. Participants work on production, so a published dataset is visible to all TDEI users. One option is to demo the viewer with one dataset the team publishes.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="You&#39;re done" duration="1">
+        <p><strong>Your data is in TDEI.</strong> You converted it, checked it and uploaded it, which is the same path real data providers follow.</p>
+<p>Next, in <strong>Module 3: Retrieve</strong>, you&#39;ll search TDEI&#39;s data and decide which datasets to use.</p>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+</body>
+</html>

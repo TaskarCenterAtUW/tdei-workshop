@@ -1,0 +1,145 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>TDEI Workshop 1: Select</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+  </style>
+  <link rel="stylesheet" href="../theme/tdei-theme.css">
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  codelab-ga4id=""
+                  id="tdei-01-select"
+                  title="TDEI Workshop 1: Select"
+                  environment="web"
+                  feedback-link="">
+    
+      <google-codelab-step label="Overview" duration="2">
+        <p>In this module you choose the data you will work with in the next modules.</p>
+<h2 is-upgraded>What you&#39;ll do</h2>
+<ul>
+<li>Pick one of three options</li>
+<li>Get the data for your option</li>
+<li>Look at the data on a map</li>
+</ul>
+<h2 is-upgraded>What you need</h2>
+<ul>
+<li>Module 0 completed (TDEI account and API key in Colab Secrets)</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Choose your option" duration="3">
+        <p>Everyone ends this module with a dataset for one area. How you get it depends on what you bring.</p>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Option</p>
+</td><td colspan="1" rowspan="1"><p>Choose it if</p>
+</td><td colspan="1" rowspan="1"><p>What you do</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>A. Bring your own dataset</p>
+</td><td colspan="1" rowspan="1"><p>You have your own sidewalk or pedestrian data</p>
+</td><td colspan="1" rowspan="1"><p>Use the copy the workshop team prepared from your files</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>B. Explore one of ours</p>
+</td><td colspan="1" rowspan="1"><p>You want to start straight away</p>
+</td><td colspan="1" rowspan="1"><p>Use a dataset the workshop team prepared</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>C. Pick an area from OSM</p>
+</td><td colspan="1" rowspan="1"><p>You have a place in mind, but no data</p>
+</td><td colspan="1" rowspan="1"><p>Get pedestrian data for it from OpenStreetMap (OSM)</p>
+</td></tr>
+</table>
+<p>If you&#39;re not sure, choose <strong>B</strong>. You can try the others after the workshop.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Option A: Bring your own dataset" duration="3">
+        <p>Before the workshop, you sent your data to the workshop team. They prepared a copy you can use in the next modules and shared it back with you.</p>
+<ol type="1">
+<li>Find the link the workshop team sent you.</li>
+<li>In the notebook, set <code>OPTION = "A"</code> and paste the link into <code>MY_DATA_URL</code>.</li>
+</ol>
+<p><strong>TODO (workshop team):</strong></p>
+<ul>
+<li>How and by when participants send their data</li>
+<li>Where the prepared copies are shared</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Option B: Explore one of ours" duration="2">
+        <p>The workshop team prepared datasets you can use without bringing anything.</p>
+<ol type="1">
+<li>In the notebook, set <code>OPTION = "B"</code>.</li>
+<li>Choose a dataset from the list in the notebook.</li>
+</ol>
+<p><strong>TODO (workshop team):</strong></p>
+<ul>
+<li>Choose the city (candidates: Bellingham; see the OpenSidewalks datasets investigation)</li>
+<li>Prepare each dataset in both OSM and OSW format, and save them in the repository&#39;s <code>data/</code> folder</li>
+<li>List them here with the city, area and source</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Option C: Pick an area from OSM" duration="5">
+        <ol type="1">
+<li>Find your area on a map and draw a box around it.</li>
+<li>Download the pedestrian data (sidewalks, crossings and footpaths) from OpenStreetMap for that box.</li>
+<li>In the notebook, set <code>OPTION = "C"</code> and put the file link in <code>AREA_DATA_URL</code>.</li>
+</ol>
+<p>Keep the area small, about a few neighborhoods, so the jobs in later modules finish quickly.</p>
+<p><strong>TODO (workshop team):</strong></p>
+<ul>
+<li>Choose and test the OSM extraction tool (slice.openstreetmap.us was not working when last checked)</li>
+<li>Add a screenshot of the tool</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Look at your data on a map" duration="5">
+        <p><a href="https://colab.research.google.com/github/TaskarCenterAtUW/tdei-workshop/blob/main/notebooks/01_select.ipynb" target="_blank"><paper-button class="colored" raised>Open the Select notebook in Colab</paper-button></a></p>
+<p>Run the cells in order. The last one shows your data on a map. Zoom in and look at what is there: sidewalks, crossings, footpaths and roads.</p>
+<p>When your data is converted to <strong>OpenSidewalks (OSW)</strong> in the next module, the map will look the same. OSW is a different format for the same data.</p>
+<p><strong>TODO (workshop team):</strong> add a screenshot of the map.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="You&#39;re done" duration="1">
+        <p><strong>You picked your data.</strong> You now have the data you&#39;ll work with in the next modules.</p>
+<p>Next, in <strong>Module 2: Prepare</strong>, you&#39;ll convert your data to OSW, check it and upload it to TDEI.</p>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+</body>
+</html>

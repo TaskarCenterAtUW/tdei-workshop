@@ -1,0 +1,26 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-12-22T12:13:28+05:30",
+  "id": "tdei-05-workspaces",
+  "duration": 27,
+  "title": "TDEI Workshop 5: Workspaces",
+  "authors": "TDEI Workshop Team",
+  "summary": "Get to know TDEI Workspaces and make mapping changes to a dataset in the browser.",
+  "source": "/var/folders/vg/pwn81ycj2j5gt3p0d1mxjk480000gn/T/tmpj518bm2n/05_workspaces.md",
+  "theme": "",
+  "status": [
+    "draft"
+  ],
+  "category": [
+    "tdei",
+    "opensidewalks",
+    "workspaces"
+  ],
+  "tags": [
+    "web"
+  ],
+  "url": "tdei-05-workspaces"
+}
