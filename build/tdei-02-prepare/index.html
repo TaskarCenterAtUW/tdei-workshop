@@ -83,7 +83,8 @@
 </ol>
 <p>Note the job ID the notebook prints. You need it in the next step.</p>
 <p>API: <code>POST /osw/convert</code> (<a href="https://api-doc.tdei.us/" target="_blank">data services API docs</a>)</p>
-<p><strong>TODO (workshop team):</strong> test with the workshop datasets and note how long it takes.</p>
+<p>This usually takes about 3 minutes.</p>
+<p><strong>TODO (workshop team):</strong> test with the workshop datasets.</p>
 
 
       </google-codelab-step>
@@ -91,11 +92,13 @@
       <google-codelab-step label="See your job in the portal" duration="3">
         <ol type="1">
 <li>In the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a>, select <strong>Jobs</strong> in the left menu.</li>
-<li>Find the job ID from your notebook.</li>
+<li>Check that the workshop project group is selected at the top right.</li>
+<li>Type the job ID from your notebook into <strong>Search Job Id</strong>, or set <strong>Job Type</strong> to <strong>Dataset Reformat</strong>. That is the portal&#39;s name for a conversion.</li>
 </ol>
-<p class="image-container"><img alt="Jobs page of the TDEI Portal listing the conversion job started from the notebook" src="img/b7a9f5e1be82c4a5.png"></p>
-<p>You started this job from code, and the portal shows it too. You can also start a conversion here, which is handy when you only have one file and don&#39;t want to write code.</p>
-<p><strong>TODO (workshop team):</strong> add the screenshot and the exact steps for starting a conversion in the portal.</p>
+<p class="image-container"><img alt="Jobs page of the TDEI Portal filtered to Dataset Reformat jobs, each with a job ID, status and Download Result link" src="img/4147dc0cd8f6d6b9.png"></p>
+<p>You started this job from code, and the portal shows it too. When it is <strong>Completed</strong>, you can also get the output here with <strong>Download Result</strong>.</p>
+<p>You can start jobs in the portal as well, with <strong>Create Job</strong> at the top right. That is handy when you only have one file and don&#39;t want to write code.</p>
+<p><strong>TODO (workshop team):</strong> add the steps for starting a conversion with <strong>Create Job</strong>.</p>
 
 
       </google-codelab-step>
@@ -117,30 +120,72 @@
 
       </google-codelab-step>
     
-      <google-codelab-step label="Upload your data in the portal" duration="7">
-        <p>Uploading needs three things:</p>
-<ul>
-<li>The OSW zip file</li>
-<li><strong>Metadata</strong> that describes the data: who collected it, when and how</li>
-<li>A <strong>service</strong> in your project group, which says where the data belongs</li>
-</ul>
-<ol type="1">
-<li>In the notebook, run the cell under <strong>Upload your data in the portal</strong> to save the OSW file to your computer.</li>
-<li>In the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a>, select <strong>Datasets</strong> in the left menu and start a new upload.</li>
-<li>Choose the workshop service.</li>
-<li>Add the OSW file and the metadata, then submit.</li>
-</ol>
-<p class="image-container"><img alt="Upload page of the TDEI Portal with the service, OSW file and metadata filled in" src="img/aa9c3f0b54b2886e.png"></p>
-<p>Uploading is a job too. Watch it on the <strong>Jobs</strong> page. When it finishes, your dataset appears under <strong>Datasets</strong>.</p>
-<p class="image-container"><img alt="Datasets page of the TDEI Portal showing the newly uploaded pre-release dataset" src="img/88130b988e783c1e.png"></p>
-<p>To upload from code instead, use the optional cell in the notebook. Choose one way, or you&#39;ll upload the data twice.</p>
-<p>API: <code>POST /osw/upload/{tdei_project_group_id}/{tdei_service_id}</code></p>
+      <google-codelab-step label="Upload your data in the portal" duration="4">
+        <p>In the notebook, run the cell under <strong>Upload your data in the portal</strong> to save the OSW file to your computer. Then upload it in the portal, which takes you through four screens: service, data file, metadata and changeset.</p>
+<h2 is-upgraded>Start the upload</h2>
+<p>In the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a>, select <strong>Datasets</strong> in the left menu, then <strong>Upload Dataset</strong>.</p>
+<p class="image-container"><img alt="Datasets page of the TDEI Portal with the Upload Dataset button at the top right" src="img/c15c6a36c52d1612.png"></p>
+<h2 is-upgraded>Choose the service</h2>
+<p>A <strong>service</strong> says where in your project group the data belongs. Select the workshop service and check that its type is <strong>OSW</strong>, then select <strong>Next</strong>.</p>
+<p class="image-container"><img alt="Select Service screen listing services with their type, with an OSW service selected" src="img/5452bdd4f22d98d8.png"></p>
+<h2 is-upgraded>Attach the data file</h2>
+<p>Add your OSW <code>.zip</code> file under <strong>Attach data file</strong>. Leave <strong>Derived from dataset Id</strong> empty, then select <strong>Next</strong>.</p>
+<p class="image-container"><img alt="Data File screen with an optional dataset ID field and an area to attach a zip file" src="img/c869ab88c609fb53.png"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Describe your data" duration="5">
+        <p><strong>Metadata</strong> tells others who collected the data, when and how. You can attach a <code>.json</code> metadata file or fill in the form.</p>
+<p>To use the form, fill in the fields marked with a red asterisk. On <strong>Dataset Details</strong>:</p>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Field</p>
+</td><td colspan="1" rowspan="1"><p>What to enter</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Dataset Name</p>
+</td><td colspan="1" rowspan="1"><p>A name you will recognize when you search for it in Module 3</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Dataset Version</p>
+</td><td colspan="1" rowspan="1"><p>A number such as <code>1.0</code></p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Schema Version</p>
+</td><td colspan="1" rowspan="1"><p>The OSW version of your file</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Collected By</p>
+</td><td colspan="1" rowspan="1"><p>Who collected the data</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Collection Date</p>
+</td><td colspan="1" rowspan="1"><p>When it was collected</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Data Source</p>
+</td><td colspan="1" rowspan="1"><p>Where it came from</p>
+</td></tr>
+</table>
+<p class="image-container"><img alt="Metadata File screen showing the Dataset Details form" src="img/1c7eef8df41a16be.png"></p>
+<p>Then open <strong>Data Provenance</strong> and enter the <strong>Full Dataset Name</strong>.</p>
+<p class="image-container"><img alt="Metadata File screen showing the Data Provenance form with the Full Dataset Name field" src="img/503884087c6a442a.png"></p>
+<p>You can leave the other tabs empty. Select <strong>Next</strong>.</p>
 <p><strong>TODO (workshop team):</strong></p>
 <ul>
-<li>Create the workshop project group and service, and give participants the <code>data_generator</code> role before the workshop</li>
-<li>Prepare ready-to-use metadata for each workshop dataset</li>
-<li>Check these steps against the portal and add the screenshots</li>
+<li>Say which <strong>Schema Version</strong> and <strong>Data Source</strong> to choose for the workshop data</li>
+<li>Prepare a ready-to-use metadata file for each workshop dataset</li>
 </ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Submit and check the job" duration="5">
+        <p>A <strong>changeset</strong> records edits made to a dataset. You don&#39;t have one, so leave it empty and select <strong>Submit</strong>.</p>
+<p class="image-container"><img alt="Changeset screen with an area to attach a file and the Submit button" src="img/46c6646939e191f.png"></p>
+<p>TDEI confirms that it accepted the upload. The upload isn&#39;t finished yet: it runs as a job, like the conversion did.</p>
+<p class="image-container"><img alt="Success message saying the dataset upload job has been accepted, with a Go to Jobs page button" src="img/74dd121b1126f9cd.png"></p>
+<p>Select <strong>Go to Jobs page</strong> and find your <strong>Dataset-Upload</strong> job. Use the refresh button at the top right to update the status.</p>
+<p class="image-container"><img alt="Jobs page of the TDEI Portal filtered to completed Dataset Upload jobs" src="img/c69f0f7de5a668b.png"></p>
+<p>Uploads often take about 3 minutes, but some take much longer. You can go on to the next step while you wait. When the job is <strong>Completed</strong>, your dataset appears under <strong>Datasets</strong>, on the <strong>My Project Datasets</strong> tab.</p>
+<h2 is-upgraded>Upload from code instead</h2>
+<p>The notebook has an optional cell that does the same through the API. Choose one way, or you&#39;ll upload the data twice.</p>
+<p>API: <code>POST /osw/upload/{tdei_project_group_id}/{tdei_service_id}</code></p>
+<p><strong>TODO (workshop team):</strong> create the workshop project group and service, and give participants the <code>data_generator</code> role before the workshop.</p>
 
 
       </google-codelab-step>

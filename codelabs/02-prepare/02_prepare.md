@@ -64,19 +64,24 @@ Note the job ID the notebook prints. You need it in the next step.
 
 API: `POST /osw/convert` ([data services API docs]({{DATA_API_DOCS_URL}}))
 
-**TODO (workshop team):** test with the workshop datasets and note how long it takes.
+This usually takes about 3 minutes.
+
+**TODO (workshop team):** test with the workshop datasets.
 
 ## See your job in the portal
 Duration: 3:00
 
 1. In the [TDEI Portal]({{PORTAL_URL}}), select **Jobs** in the left menu.
-2. Find the job ID from your notebook.
+2. Check that the workshop project group is selected at the top right.
+3. Type the job ID from your notebook into **Search Job Id**, or set **Job Type** to **Dataset Reformat**. That is the portal's name for a conversion.
 
-![Jobs page of the TDEI Portal listing the conversion job started from the notebook](img/05-portal-jobs.png)
+![Jobs page of the TDEI Portal filtered to Dataset Reformat jobs, each with a job ID, status and Download Result link](img/05-portal-jobs.png)
 
-You started this job from code, and the portal shows it too. You can also start a conversion here, which is handy when you only have one file and don't want to write code.
+You started this job from code, and the portal shows it too. When it is **Completed**, you can also get the output here with **Download Result**.
 
-**TODO (workshop team):** add the screenshot and the exact steps for starting a conversion in the portal.
+You can start jobs in the portal as well, with **Create Job** at the top right. That is handy when you only have one file and don't want to write code.
+
+**TODO (workshop team):** add the steps for starting a conversion with **Create Job**.
 
 ## Download the result
 Duration: 2:00
@@ -99,33 +104,80 @@ API: `POST /osw/validate`
 **TODO (workshop team):** show what a failed validation looks like, using a small broken example file.
 
 ## Upload your data in the portal
-Duration: 7:00
+Duration: 4:00
 
-Uploading needs three things:
+In the notebook, run the cell under **Upload your data in the portal** to save the OSW file to your computer. Then upload it in the portal, which takes you through four screens: service, data file, metadata and changeset.
 
-- The OSW zip file
-- **Metadata** that describes the data: who collected it, when and how
-- A **service** in your project group, which says where the data belongs
+### Start the upload
 
-1. In the notebook, run the cell under **Upload your data in the portal** to save the OSW file to your computer.
-2. In the [TDEI Portal]({{PORTAL_URL}}), select **Datasets** in the left menu and start a new upload.
-3. Choose the workshop service.
-4. Add the OSW file and the metadata, then submit.
+In the [TDEI Portal]({{PORTAL_URL}}), select **Datasets** in the left menu, then **Upload Dataset**.
 
-![Upload page of the TDEI Portal with the service, OSW file and metadata filled in](img/08-portal-upload.png)
+![Datasets page of the TDEI Portal with the Upload Dataset button at the top right](img/08-datasets-page.png)
 
-Uploading is a job too. Watch it on the **Jobs** page. When it finishes, your dataset appears under **Datasets**.
+### Choose the service
 
-![Datasets page of the TDEI Portal showing the newly uploaded pre-release dataset](img/08-portal-uploaded-dataset.png)
+A **service** says where in your project group the data belongs. Select the workshop service and check that its type is **OSW**, then select **Next**.
 
-To upload from code instead, use the optional cell in the notebook. Choose one way, or you'll upload the data twice.
+![Select Service screen listing services with their type, with an OSW service selected](img/08-select-service.png)
+
+### Attach the data file
+
+Add your OSW `.zip` file under **Attach data file**. Leave **Derived from dataset Id** empty, then select **Next**.
+
+![Data File screen with an optional dataset ID field and an area to attach a zip file](img/08-data-file.png)
+
+## Describe your data
+Duration: 5:00
+
+**Metadata** tells others who collected the data, when and how. You can attach a `.json` metadata file or fill in the form.
+
+To use the form, fill in the fields marked with a red asterisk. On **Dataset Details**:
+
+| Field | What to enter |
+| --- | --- |
+| Dataset Name | A name you will recognize when you search for it in Module 3 |
+| Dataset Version | A number such as `1.0` |
+| Schema Version | The OSW version of your file |
+| Collected By | Who collected the data |
+| Collection Date | When it was collected |
+| Data Source | Where it came from |
+
+![Metadata File screen showing the Dataset Details form](img/09-metadata-details.png)
+
+Then open **Data Provenance** and enter the **Full Dataset Name**.
+
+![Metadata File screen showing the Data Provenance form with the Full Dataset Name field](img/09-metadata-provenance.png)
+
+You can leave the other tabs empty. Select **Next**.
+
+**TODO (workshop team):**
+- Say which **Schema Version** and **Data Source** to choose for the workshop data
+- Prepare a ready-to-use metadata file for each workshop dataset
+
+## Submit and check the job
+Duration: 5:00
+
+A **changeset** records edits made to a dataset. You don't have one, so leave it empty and select **Submit**.
+
+![Changeset screen with an area to attach a file and the Submit button](img/10-changeset.png)
+
+TDEI confirms that it accepted the upload. The upload isn't finished yet: it runs as a job, like the conversion did.
+
+![Success message saying the dataset upload job has been accepted, with a Go to Jobs page button](img/10-upload-accepted.png)
+
+Select **Go to Jobs page** and find your **Dataset-Upload** job. Use the refresh button at the top right to update the status.
+
+![Jobs page of the TDEI Portal filtered to completed Dataset Upload jobs](img/10-upload-job.png)
+
+Uploads often take about 3 minutes, but some take much longer. You can go on to the next step while you wait. When the job is **Completed**, your dataset appears under **Datasets**, on the **My Project Datasets** tab.
+
+### Upload from code instead
+
+The notebook has an optional cell that does the same through the API. Choose one way, or you'll upload the data twice.
 
 API: `POST /osw/upload/{tdei_project_group_id}/{tdei_service_id}`
 
-**TODO (workshop team):**
-- Create the workshop project group and service, and give participants the `data_generator` role before the workshop
-- Prepare ready-to-use metadata for each workshop dataset
-- Check these steps against the portal and add the screenshots
+**TODO (workshop team):** create the workshop project group and service, and give participants the `data_generator` role before the workshop.
 
 ## Who can see your data
 Duration: 2:00
