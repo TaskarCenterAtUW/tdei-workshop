@@ -1,4 +1,4 @@
-summary: Get sidewalks and crossings for an area, combine them into one network you can route on, and measure the difference.
+summary: Split an area into sidewalks and crossings, join them into one network you can route on, and measure the difference.
 id: tdei-04-apply
 categories: tdei, opensidewalks, routability
 environments: Web
@@ -10,102 +10,118 @@ authors: TDEI Workshop Team
 ## Overview
 Duration: 2:00
 
-This is the main part of the workshop. You combine separate sidewalks and crossings so a routing app can use them.
+This is the main part of the workshop. You take sidewalks and crossings that don't connect and join them into one network a routing app can use.
 
 ### What you'll do
 
-- See why separate sidewalks and crossings can't be routed on
-- Get sidewalks and crossings for one area
-- Run the union job to combine them
-- Compare the network before and after
+- Split your area into sidewalks and crossings
+- See why they can't be routed on separately
+- Join them with a TDEI union job
+- Measure the difference
 
 ### What you need
 
-- Module 3 completed (you can search TDEI for datasets)
-
-**TODO (workshop team):** this module is still being designed, especially how participants get sidewalks and crossings for an area.
+- `my_area_osw.zip`, the OSW file you made in Module 2
+- The `data_generator` role in the workshop project group
 
 ## Why separate datasets can't be routed on
 Duration: 3:00
 
-Many cities publish **sidewalks** and **crossings** as two separate datasets. A routing app finds a path by moving along lines that are **connected**. When a crossing ends near a sidewalk but doesn't join it, the crossing leads nowhere.
+Many cities keep **sidewalks** and **crossings** in two separate datasets. A routing app finds a path by moving along lines that are **connected**. If a crossing doesn't join the sidewalk, the path stops at the curb.
 
-So you can't plan a walking route, and you can't check whether an area is accessible for someone using a wheelchair or a cane.
+So you can't plan a walking route, and you can't check whether an area works for someone using a wheelchair or a cane.
 
-## Get sidewalks and crossings for your area
-Duration: 5:00
+In this module you recreate that problem with your own data, then fix it.
+
+## Open the notebook in Colab
+Duration: 3:00
 
 <button>[Open the Apply notebook in Colab]({{COLAB_BASE}}/notebooks/04_apply.ipynb)</button>
 
-In the notebook's **Setup** section, paste the **Project Id** from your TDEI Portal Dashboard into `PROJECT_GROUP_ID`. TDEI needs it to show you the status of your jobs.
+1. Select **File > Save a copy in Drive** so your changes are saved.
+2. Paste the **Project Id** from your TDEI Portal Dashboard into `PROJECT_GROUP_ID`, inside quotation marks.
+3. Run the cells under **Setup**. If Colab asks for access to `TDEI_API_KEY`, select **Grant access**.
+4. Open the **Files** panel on the left and upload `my_area_osw.zip`.
 
-1. Choose a box around your area, as `BBOX` in the notebook.
-2. Get the **sidewalks** inside that box.
-3. Get the **crossings** inside the same box.
-
-The **dataset bbox** job cuts out the part of a dataset that falls inside a box.
-
-API: `POST /osw/dataset-bbox` ([data services API docs]({{DATA_API_DOCS_URL}}))
-
-**TODO (workshop team):**
-- Decide where the sidewalks and crossings come from (which datasets, or how they are prepared)
-- Choose the area and its bounding box
-- Test the dataset bbox job and note how long it takes
-
-## See both on one map
+## Split your data into sidewalks and crossings
 Duration: 3:00
 
-The notebook shows sidewalks and crossings as two layers. Zoom in where a crossing meets a sidewalk to see the gap.
+OSW labels every line, so you can pick out each kind by its tags:
 
-**TODO (workshop team):** pick one corner to zoom to.
-
-## What the union job does
-Duration: 5:00
-
-The **union** job combines two OSW datasets into one new dataset. Its settings control four things:
-
-| Setting | What it does |
+| Kind | Tags |
 | --- | --- |
-| `snap` | Joins nodes from the two datasets that are at, or very near, the same spot |
-| `dedup` | Removes lines that appear in both datasets |
-| `connect` | Adds short links between kinds of line, for example from a crossing to a sidewalk |
-| `extensions` | Merges extra features, such as zones and points |
+| Sidewalk | `highway=footway` and `footway=sidewalk` |
+| Crossing | `highway=footway` and `footway=crossing` |
 
-The union only joins what its settings ask for. Without settings it just puts the two datasets side by side, so the notebook gives you settings to use.
+Run the cell. It makes two new OSW files, `sidewalks.zip` and `crossings.zip`.
 
-API: `POST /osw/union`
+If it finds no sidewalks or no crossings, your area doesn't have them as separate lines. Go back to Module 1 and pick another area.
+
+## See the gaps
+Duration: 3:00
+
+Run the cell to see sidewalks in purple and crossings in orange. Use the layer control at the top right to turn each one off and on.
+
+With crossings turned off, every block is an island. The notebook counts these **separate pieces**. In a 1 km area of downtown Bellingham there are 71 pieces of sidewalk and 202 pieces of crossing.
+
+On the map, the lines may look as if they touch. They still aren't connected, because each dataset has its own copy of the point where they meet.
+
+## Upload both parts to TDEI
+Duration: 7:00
+
+The union job works on datasets that are already in TDEI, so both parts need to be uploaded. In Module 2 you did this in the portal. This time you do it from code.
+
+1. In the [TDEI Portal]({{PORTAL_URL}}), select **Services** and copy the ID of the workshop's OSW service.
+2. Paste it into `SERVICE_ID` and run the cell.
+3. Run the next cell. It writes the metadata, uploads both files at the same time, and finds their new dataset IDs.
+
+This often takes about 3 minutes, but can take longer. If the workshop team gave you two dataset IDs, paste them into `SIDEWALKS_ID` and `CROSSINGS_ID` instead, and the upload is skipped.
 
 **TODO (workshop team):**
-- Agree on the settings everyone uses, so results don't vary
-- Test them on the workshop area and note how long the job takes
+- Upload the workshop area's sidewalks and crossings in advance, and list their dataset IDs here as a backup
+- Confirm that `v0.3` is the right schema version for these files
 
 ## Run the union
 Duration: 5:00
 
-The notebook submits the union job with your sidewalks and crossings and the agreed settings, waits for it to finish, and downloads the result.
+The **union** job combines two OSW datasets into one. Its settings say what to join:
+
+| Setting | What it does |
+| --- | --- |
+| `snap` | Joins points from the two datasets that are at, or very near, the same spot |
+| `dedup` | Removes lines that are in both datasets |
+| `connect` | Adds short links across small gaps, for example from a crossing to a sidewalk |
+
+The union only joins what you ask for. Without settings, it puts the two datasets side by side and joins nothing. The notebook uses TDEI's default rules, which work within half a meter.
+
+Run the cell. It starts the job, waits for it to finish, and downloads the result as `combined_osw.zip`.
+
+API: `POST /osw/union` ([data services API docs]({{DATA_API_DOCS_URL}}))
 
 ## See the combined network
 Duration: 3:00
 
-The map now shows the combined network. Zoom back to the same corner: the crossing should now join the sidewalk.
+Run the cell. The largest connected piece is green, and anything still separate is red.
 
-**TODO (workshop team):** decide between one map with three layers or a separate before-and-after map.
+Follow the green line from block to block. You can now cross the street.
 
 ## Measure the improvement
-Duration: 5:00
+Duration: 4:00
 
-A map shows the change. Numbers prove it. The notebook counts the separate pieces of each network, called **sub-networks**:
+A map shows the change. Numbers prove it. The last table compares sidewalks alone, crossings alone and the combined network:
 
-- Before: many small pieces that don't connect
-- After: far fewer, larger pieces
+- **Separate pieces:** fewer is better. One piece means you can get from any line to any other.
+- **Share in largest piece:** higher is better. This is how much of the network you can reach from one place.
 
-Fewer pieces means more places you can walk between.
+**TODO (workshop team):** add a screenshot of the table from the workshop area.
 
-**TODO (workshop team):** decide whether TDEI should offer a sub-network job for this, or keep counting in the notebook.
+### Real data is harder
+
+Your two parts came from the same map, so they fit together exactly. Data from two different sources rarely does: lines are a little off, and some gaps are too wide to join automatically. You can change the distances and rules in `UNION_CONFIG` for that.
 
 ## You're done
 Duration: 1:00
 
 **You built a routable network.** Sidewalks and crossings that couldn't be routed on are now one network that can.
 
-A few gaps may remain where the data was too far apart to join. Next, in **Module 5: Workspaces**, you'll learn how to fix them by hand.
+Some gaps can't be closed automatically. Next, in **Module 5: Workspaces**, you'll learn how to fix them by hand.

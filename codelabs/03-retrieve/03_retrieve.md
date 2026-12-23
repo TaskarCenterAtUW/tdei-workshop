@@ -88,4 +88,4 @@ Duration: 1:00
 
 **You found the right data.** You can now search TDEI and judge which dataset to trust.
 
-Next, in **Module 4: Apply**, you'll get sidewalks and crossings for an area and combine them into one network you can route on.
+Next, in **Module 4: Apply**, you'll split an area into sidewalks and crossings, then join them into one network you can route on.

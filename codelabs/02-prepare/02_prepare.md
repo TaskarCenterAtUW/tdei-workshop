@@ -106,7 +106,7 @@ API: `POST /osw/validate`
 ## Upload your data in the portal
 Duration: 4:00
 
-In the notebook, run the cell under **Upload your data in the portal** to save the OSW file to your computer. Then upload it in the portal, which takes you through four screens: service, data file, metadata and changeset.
+In the notebook, run the cell under **Upload your data in the portal** to save the OSW file, `my_area_osw.zip`, to your computer. Keep it: you use it again in Module 4. Then upload it in the portal, which takes you through four screens: service, data file, metadata and changeset.
 
 ### Start the upload
 

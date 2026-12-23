@@ -30,115 +30,133 @@
                   feedback-link="">
     
       <google-codelab-step label="Overview" duration="2">
-        <p>This is the main part of the workshop. You combine separate sidewalks and crossings so a routing app can use them.</p>
+        <p>This is the main part of the workshop. You take sidewalks and crossings that don&#39;t connect and join them into one network a routing app can use.</p>
 <h2 is-upgraded>What you&#39;ll do</h2>
 <ul>
-<li>See why separate sidewalks and crossings can&#39;t be routed on</li>
-<li>Get sidewalks and crossings for one area</li>
-<li>Run the union job to combine them</li>
-<li>Compare the network before and after</li>
+<li>Split your area into sidewalks and crossings</li>
+<li>See why they can&#39;t be routed on separately</li>
+<li>Join them with a TDEI union job</li>
+<li>Measure the difference</li>
 </ul>
 <h2 is-upgraded>What you need</h2>
 <ul>
-<li>Module 3 completed (you can search TDEI for datasets)</li>
+<li><code>my_area_osw.zip</code>, the OSW file you made in Module 2</li>
+<li>The <code>data_generator</code> role in the workshop project group</li>
 </ul>
-<p><strong>TODO (workshop team):</strong> this module is still being designed, especially how participants get sidewalks and crossings for an area.</p>
 
 
       </google-codelab-step>
     
       <google-codelab-step label="Why separate datasets can&#39;t be routed on" duration="3">
-        <p>Many cities publish <strong>sidewalks</strong> and <strong>crossings</strong> as two separate datasets. A routing app finds a path by moving along lines that are <strong>connected</strong>. When a crossing ends near a sidewalk but doesn&#39;t join it, the crossing leads nowhere.</p>
-<p>So you can&#39;t plan a walking route, and you can&#39;t check whether an area is accessible for someone using a wheelchair or a cane.</p>
+        <p>Many cities keep <strong>sidewalks</strong> and <strong>crossings</strong> in two separate datasets. A routing app finds a path by moving along lines that are <strong>connected</strong>. If a crossing doesn&#39;t join the sidewalk, the path stops at the curb.</p>
+<p>So you can&#39;t plan a walking route, and you can&#39;t check whether an area works for someone using a wheelchair or a cane.</p>
+<p>In this module you recreate that problem with your own data, then fix it.</p>
 
 
       </google-codelab-step>
     
-      <google-codelab-step label="Get sidewalks and crossings for your area" duration="5">
+      <google-codelab-step label="Open the notebook in Colab" duration="3">
         <p><a href="https://colab.research.google.com/github/TaskarCenterAtUW/tdei-workshop/blob/main/notebooks/04_apply.ipynb" target="_blank"><paper-button class="colored" raised>Open the Apply notebook in Colab</paper-button></a></p>
-<p>In the notebook&#39;s <strong>Setup</strong> section, paste the <strong>Project Id</strong> from your TDEI Portal Dashboard into <code>PROJECT_GROUP_ID</code>. TDEI needs it to show you the status of your jobs.</p>
 <ol type="1">
-<li>Choose a box around your area, as <code>BBOX</code> in the notebook.</li>
-<li>Get the <strong>sidewalks</strong> inside that box.</li>
-<li>Get the <strong>crossings</strong> inside the same box.</li>
+<li>Select <strong>File &gt; Save a copy in Drive</strong> so your changes are saved.</li>
+<li>Paste the <strong>Project Id</strong> from your TDEI Portal Dashboard into <code>PROJECT_GROUP_ID</code>, inside quotation marks.</li>
+<li>Run the cells under <strong>Setup</strong>. If Colab asks for access to <code>TDEI_API_KEY</code>, select <strong>Grant access</strong>.</li>
+<li>Open the <strong>Files</strong> panel on the left and upload <code>my_area_osw.zip</code>.</li>
 </ol>
-<p>The <strong>dataset bbox</strong> job cuts out the part of a dataset that falls inside a box.</p>
-<p>API: <code>POST /osw/dataset-bbox</code> (<a href="https://api-doc.tdei.us/" target="_blank">data services API docs</a>)</p>
-<p><strong>TODO (workshop team):</strong></p>
-<ul>
-<li>Decide where the sidewalks and crossings come from (which datasets, or how they are prepared)</li>
-<li>Choose the area and its bounding box</li>
-<li>Test the dataset bbox job and note how long it takes</li>
-</ul>
 
 
       </google-codelab-step>
     
-      <google-codelab-step label="See both on one map" duration="3">
-        <p>The notebook shows sidewalks and crossings as two layers. Zoom in where a crossing meets a sidewalk to see the gap.</p>
-<p><strong>TODO (workshop team):</strong> pick one corner to zoom to.</p>
-
-
-      </google-codelab-step>
-    
-      <google-codelab-step label="What the union job does" duration="5">
-        <p>The <strong>union</strong> job combines two OSW datasets into one new dataset. Its settings control four things:</p>
+      <google-codelab-step label="Split your data into sidewalks and crossings" duration="3">
+        <p>OSW labels every line, so you can pick out each kind by its tags:</p>
 <table>
-<tr><td colspan="1" rowspan="1"><p>Setting</p>
-</td><td colspan="1" rowspan="1"><p>What it does</p>
+<tr><td colspan="1" rowspan="1"><p>Kind</p>
+</td><td colspan="1" rowspan="1"><p>Tags</p>
 </td></tr>
-<tr><td colspan="1" rowspan="1"><p><code>snap</code></p>
-</td><td colspan="1" rowspan="1"><p>Joins nodes from the two datasets that are at, or very near, the same spot</p>
+<tr><td colspan="1" rowspan="1"><p>Sidewalk</p>
+</td><td colspan="1" rowspan="1"><p><code>highway=footway</code> and <code>footway=sidewalk</code></p>
 </td></tr>
-<tr><td colspan="1" rowspan="1"><p><code>dedup</code></p>
-</td><td colspan="1" rowspan="1"><p>Removes lines that appear in both datasets</p>
-</td></tr>
-<tr><td colspan="1" rowspan="1"><p><code>connect</code></p>
-</td><td colspan="1" rowspan="1"><p>Adds short links between kinds of line, for example from a crossing to a sidewalk</p>
-</td></tr>
-<tr><td colspan="1" rowspan="1"><p><code>extensions</code></p>
-</td><td colspan="1" rowspan="1"><p>Merges extra features, such as zones and points</p>
+<tr><td colspan="1" rowspan="1"><p>Crossing</p>
+</td><td colspan="1" rowspan="1"><p><code>highway=footway</code> and <code>footway=crossing</code></p>
 </td></tr>
 </table>
-<p>The union only joins what its settings ask for. Without settings it just puts the two datasets side by side, so the notebook gives you settings to use.</p>
-<p>API: <code>POST /osw/union</code></p>
+<p>Run the cell. It makes two new OSW files, <code>sidewalks.zip</code> and <code>crossings.zip</code>.</p>
+<p>If it finds no sidewalks or no crossings, your area doesn&#39;t have them as separate lines. Go back to Module 1 and pick another area.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="See the gaps" duration="3">
+        <p>Run the cell to see sidewalks in purple and crossings in orange. Use the layer control at the top right to turn each one off and on.</p>
+<p>With crossings turned off, every block is an island. The notebook counts these <strong>separate pieces</strong>. In a 1 km area of downtown Bellingham there are 71 pieces of sidewalk and 202 pieces of crossing.</p>
+<p>On the map, the lines may look as if they touch. They still aren&#39;t connected, because each dataset has its own copy of the point where they meet.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Upload both parts to TDEI" duration="7">
+        <p>The union job works on datasets that are already in TDEI, so both parts need to be uploaded. In Module 2 you did this in the portal. This time you do it from code.</p>
+<ol type="1">
+<li>In the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a>, select <strong>Services</strong> and copy the ID of the workshop&#39;s OSW service.</li>
+<li>Paste it into <code>SERVICE_ID</code> and run the cell.</li>
+<li>Run the next cell. It writes the metadata, uploads both files at the same time, and finds their new dataset IDs.</li>
+</ol>
+<p>This often takes about 3 minutes, but can take longer. If the workshop team gave you two dataset IDs, paste them into <code>SIDEWALKS_ID</code> and <code>CROSSINGS_ID</code> instead, and the upload is skipped.</p>
 <p><strong>TODO (workshop team):</strong></p>
 <ul>
-<li>Agree on the settings everyone uses, so results don&#39;t vary</li>
-<li>Test them on the workshop area and note how long the job takes</li>
+<li>Upload the workshop area&#39;s sidewalks and crossings in advance, and list their dataset IDs here as a backup</li>
+<li>Confirm that <code>v0.3</code> is the right schema version for these files</li>
 </ul>
 
 
       </google-codelab-step>
     
       <google-codelab-step label="Run the union" duration="5">
-        <p>The notebook submits the union job with your sidewalks and crossings and the agreed settings, waits for it to finish, and downloads the result.</p>
+        <p>The <strong>union</strong> job combines two OSW datasets into one. Its settings say what to join:</p>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Setting</p>
+</td><td colspan="1" rowspan="1"><p>What it does</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>snap</code></p>
+</td><td colspan="1" rowspan="1"><p>Joins points from the two datasets that are at, or very near, the same spot</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>dedup</code></p>
+</td><td colspan="1" rowspan="1"><p>Removes lines that are in both datasets</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>connect</code></p>
+</td><td colspan="1" rowspan="1"><p>Adds short links across small gaps, for example from a crossing to a sidewalk</p>
+</td></tr>
+</table>
+<p>The union only joins what you ask for. Without settings, it puts the two datasets side by side and joins nothing. The notebook uses TDEI&#39;s default rules, which work within half a meter.</p>
+<p>Run the cell. It starts the job, waits for it to finish, and downloads the result as <code>combined_osw.zip</code>.</p>
+<p>API: <code>POST /osw/union</code> (<a href="https://api-doc.tdei.us/" target="_blank">data services API docs</a>)</p>
 
 
       </google-codelab-step>
     
       <google-codelab-step label="See the combined network" duration="3">
-        <p>The map now shows the combined network. Zoom back to the same corner: the crossing should now join the sidewalk.</p>
-<p><strong>TODO (workshop team):</strong> decide between one map with three layers or a separate before-and-after map.</p>
+        <p>Run the cell. The largest connected piece is green, and anything still separate is red.</p>
+<p>Follow the green line from block to block. You can now cross the street.</p>
 
 
       </google-codelab-step>
     
-      <google-codelab-step label="Measure the improvement" duration="5">
-        <p>A map shows the change. Numbers prove it. The notebook counts the separate pieces of each network, called <strong>sub-networks</strong>:</p>
+      <google-codelab-step label="Measure the improvement" duration="4">
+        <p>A map shows the change. Numbers prove it. The last table compares sidewalks alone, crossings alone and the combined network:</p>
 <ul>
-<li>Before: many small pieces that don&#39;t connect</li>
-<li>After: far fewer, larger pieces</li>
+<li><strong>Separate pieces:</strong> fewer is better. One piece means you can get from any line to any other.</li>
+<li><strong>Share in largest piece:</strong> higher is better. This is how much of the network you can reach from one place.</li>
 </ul>
-<p>Fewer pieces means more places you can walk between.</p>
-<p><strong>TODO (workshop team):</strong> decide whether TDEI should offer a sub-network job for this, or keep counting in the notebook.</p>
+<p><strong>TODO (workshop team):</strong> add a screenshot of the table from the workshop area.</p>
+<h2 is-upgraded>Real data is harder</h2>
+<p>Your two parts came from the same map, so they fit together exactly. Data from two different sources rarely does: lines are a little off, and some gaps are too wide to join automatically. You can change the distances and rules in <code>UNION_CONFIG</code> for that.</p>
 
 
       </google-codelab-step>
     
       <google-codelab-step label="You&#39;re done" duration="1">
         <p><strong>You built a routable network.</strong> Sidewalks and crossings that couldn&#39;t be routed on are now one network that can.</p>
-<p>A few gaps may remain where the data was too far apart to join. Next, in <strong>Module 5: Workspaces</strong>, you&#39;ll learn how to fix them by hand.</p>
+<p>Some gaps can&#39;t be closed automatically. Next, in <strong>Module 5: Workspaces</strong>, you&#39;ll learn how to fix them by hand.</p>
 
 
       </google-codelab-step>

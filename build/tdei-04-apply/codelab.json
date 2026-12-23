@@ -3,13 +3,13 @@
   "format": "html",
   "prefix": "https://storage.googleapis.com",
   "mainga": "UA-49880327-14",
-  "updated": "2026-12-23T14:01:13+05:30",
+  "updated": "2026-12-23T14:12:29+05:30",
   "id": "tdei-04-apply",
-  "duration": 32,
+  "duration": 34,
   "title": "TDEI Workshop 4: Apply",
   "authors": "TDEI Workshop Team",
-  "summary": "Get sidewalks and crossings for an area, combine them into one network you can route on, and measure the difference.",
-  "source": "/var/folders/vg/pwn81ycj2j5gt3p0d1mxjk480000gn/T/tmpqkdqvevq/04_apply.md",
+  "summary": "Split an area into sidewalks and crossings, join them into one network you can route on, and measure the difference.",
+  "source": "/var/folders/vg/pwn81ycj2j5gt3p0d1mxjk480000gn/T/tmp20rroh0q/04_apply.md",
   "theme": "",
   "status": [
     "draft"

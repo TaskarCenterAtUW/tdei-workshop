@@ -33,7 +33,7 @@ Welcome to the TDEI developer workshop. In this first module you set up everythi
 | 1. Select | Bring your own data, explore one of ours, or pick an area from OSM |
 | 2. Prepare | Convert, validate and upload data to TDEI |
 | 3. Retrieve | Search for datasets and generate a quality report |
-| 4. Apply | Get sidewalks and crossings for an area and combine them into one routable network |
+| 4. Apply | Split an area into sidewalks and crossings, then join them into one routable network |
 | 5. Workspaces | Make mapping changes to a dataset in the browser |
 
 ## Why this workshop: routability

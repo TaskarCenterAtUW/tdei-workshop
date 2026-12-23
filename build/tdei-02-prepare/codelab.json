@@ -3,13 +3,13 @@
   "format": "html",
   "prefix": "https://storage.googleapis.com",
   "mainga": "UA-49880327-14",
-  "updated": "2026-12-23T14:01:13+05:30",
+  "updated": "2026-12-23T14:12:29+05:30",
   "id": "tdei-02-prepare",
   "duration": 40,
   "title": "TDEI Workshop 2: Prepare",
   "authors": "TDEI Workshop Team",
   "summary": "Convert your data to OpenSidewalks, check it with the validator, and upload it to TDEI.",
-  "source": "/var/folders/vg/pwn81ycj2j5gt3p0d1mxjk480000gn/T/tmpqkdqvevq/02_prepare.md",
+  "source": "/var/folders/vg/pwn81ycj2j5gt3p0d1mxjk480000gn/T/tmp20rroh0q/02_prepare.md",
   "theme": "",
   "status": [
     "draft"
