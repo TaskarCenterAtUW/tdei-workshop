@@ -31,16 +31,18 @@
     
       <google-codelab-step label="Overview" duration="2">
         <p>TDEI stores pedestrian data in one format: <strong>OpenSidewalks (OSW)</strong>. In this module you get your data into that format and into TDEI.</p>
+<p>You use both ways of working with TDEI: a <strong>notebook</strong>, which calls the API, and the <strong>TDEI Portal</strong> in your browser. They use the same system, so work you start in one shows up in the other.</p>
 <h2 is-upgraded>What you&#39;ll do</h2>
 <ul>
-<li>Learn how TDEI jobs work</li>
-<li>Convert OSM data to OSW</li>
+<li>Convert OSM data to OSW in the notebook</li>
+<li>Find that same job in the portal</li>
 <li>Check the OSW data with the validator</li>
-<li>Upload it to TDEI</li>
+<li>Upload it to TDEI in the portal</li>
 </ul>
 <h2 is-upgraded>What you need</h2>
 <ul>
 <li>Module 1 completed (you have data for one area)</li>
+<li>The <code>data_generator</code> role in the workshop project group, which lets you upload. Check <strong>Roles</strong> on your Dashboard in the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a>. If it isn&#39;t there, tell a workshop helper.</li>
 </ul>
 <p><strong>TODO (workshop team):</strong> confirm with TCAT whether Module 3: Retrieve should come before this module.</p>
 
@@ -50,40 +52,64 @@
       <google-codelab-step label="How TDEI jobs work" duration="3">
         <p>Converting, validating and uploading can take a while, so TDEI runs them as <strong>jobs</strong> in the background:</p>
 <ol type="1">
-<li><strong>Submit</strong> the job. TDEI replies straight away with a <code>job_id</code>.</li>
-<li><strong>Wait</strong>. Ask TDEI about the job every few seconds until it says it is finished.</li>
+<li><strong>Submit</strong> the job. TDEI replies straight away with a job ID.</li>
+<li><strong>Wait</strong>. Check on the job until it says it is finished.</li>
 <li><strong>Get the result</strong>, for example by downloading the output file.</li>
 </ol>
-<p>The notebook does the waiting for you and prints the status as it goes.</p>
-<p>Your API key stays in Colab Secrets the whole time. Never paste a key or password into a notebook cell.</p>
+<p>You can do this in the notebook or in the portal. The notebook does the waiting for you and prints the status as it goes.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Open the notebook in Colab" duration="3">
+        <p><a href="https://colab.research.google.com/github/TaskarCenterAtUW/tdei-workshop/blob/main/notebooks/02_prepare.ipynb" target="_blank"><paper-button class="colored" raised>Open the Prepare notebook in Colab</paper-button></a></p>
+<ol type="1">
+<li>Select <strong>File &gt; Save a copy in Drive</strong> so your changes are saved.</li>
+<li>In the TDEI Portal, make sure the workshop project group is selected at the top right, then copy the <strong>Project Id</strong> from the Dashboard.</li>
+<li>In the notebook, paste it into <code>PROJECT_GROUP_ID</code>, inside quotation marks.</li>
+<li>Run the cells under <strong>Setup</strong>. If Colab asks for access to <code>TDEI_API_KEY</code>, select <strong>Grant access</strong>.</li>
+</ol>
+<p>The Project Id is not a secret. Your API key is, so it stays in Colab Secrets. Never paste a key or password into a notebook cell.</p>
 
 
       </google-codelab-step>
     
       <google-codelab-step label="Convert OSM to OSW" duration="5">
-        <p><a href="https://colab.research.google.com/github/TaskarCenterAtUW/tdei-workshop/blob/main/notebooks/02_prepare.ipynb" target="_blank"><paper-button class="colored" raised>Open the Prepare notebook in Colab</paper-button></a></p>
-<p>If your data is already OSW, skip this step.</p>
-<p>The notebook sends your OSM file to the convert job, with OSM as the source format and OSW as the target.</p>
+        <p>If your data is already OSW, skip to <strong>Download the result</strong>.</p>
+<ol type="1">
+<li>In Colab, open the <strong>Files</strong> panel on the left and upload your OSM file (<code>.osm</code>, <code>.pbf</code> or <code>.xml</code>).</li>
+<li>Put the file name in <code>OSM_FILE</code>.</li>
+<li>Run the cell and wait for the status <code>COMPLETED</code>.</li>
+</ol>
+<p>Note the job ID the notebook prints. You need it in the next step.</p>
 <p>API: <code>POST /osw/convert</code> (<a href="https://api-doc.tdei.us/" target="_blank">data services API docs</a>)</p>
-<p><strong>TODO (workshop team):</strong></p>
-<ul>
-<li>Confirm the exact <code>source_format</code> and <code>target_format</code> values</li>
-<li>Confirm which OSM file types the convert job accepts</li>
-<li>Test with the workshop datasets and note how long it takes</li>
-</ul>
+<p><strong>TODO (workshop team):</strong> test with the workshop datasets and note how long it takes.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="See your job in the portal" duration="3">
+        <ol type="1">
+<li>In the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a>, select <strong>Jobs</strong> in the left menu.</li>
+<li>Find the job ID from your notebook.</li>
+</ol>
+<p class="image-container"><img alt="Jobs page of the TDEI Portal listing the conversion job started from the notebook" src="img/b7a9f5e1be82c4a5.png"></p>
+<p>You started this job from code, and the portal shows it too. You can also start a conversion here, which is handy when you only have one file and don&#39;t want to write code.</p>
+<p><strong>TODO (workshop team):</strong> add the screenshot and the exact steps for starting a conversion in the portal.</p>
 
 
       </google-codelab-step>
     
       <google-codelab-step label="Download the result" duration="2">
-        <p>When the job is finished, the notebook downloads the OSW file. It is a zip file with <code>nodes</code>, <code>edges</code> and <code>points</code> files inside.</p>
+        <p>Run the next cell to download the OSW file into Colab. It is a zip file with <code>nodes</code>, <code>edges</code> and <code>points</code> files inside.</p>
+<p>If your data was already OSW, upload it in the <strong>Files</strong> panel and put its name in <code>OSW_ZIP</code> first.</p>
 <p>API: <code>GET /job/download/{job_id}</code></p>
 
 
       </google-codelab-step>
     
       <google-codelab-step label="Check your data with the validator" duration="5">
-        <p>The validator checks that a dataset follows the OSW rules.</p>
+        <p>The validator checks that a dataset follows the OSW rules. Run the validator cell in the notebook.</p>
 <p>Data that came from the convert job should pass with no problems. If you bring your own OSW data, running the validator first is the quickest way to find what needs fixing.</p>
 <p>API: <code>POST /osw/validate</code></p>
 <p><strong>TODO (workshop team):</strong> show what a failed validation looks like, using a small broken example file.</p>
@@ -91,19 +117,29 @@
 
       </google-codelab-step>
     
-      <google-codelab-step label="Upload your data to TDEI" duration="5">
+      <google-codelab-step label="Upload your data in the portal" duration="7">
         <p>Uploading needs three things:</p>
 <ul>
 <li>The OSW zip file</li>
-<li>A <strong>metadata</strong> file that describes the data: who collected it, when and how</li>
-<li>Your <strong>project group</strong> and <strong>service</strong>, which say where the data belongs</li>
+<li><strong>Metadata</strong> that describes the data: who collected it, when and how</li>
+<li>A <strong>service</strong> in your project group, which says where the data belongs</li>
 </ul>
+<ol type="1">
+<li>In the notebook, run the cell under <strong>Upload your data in the portal</strong> to save the OSW file to your computer.</li>
+<li>In the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a>, select <strong>Datasets</strong> in the left menu and start a new upload.</li>
+<li>Choose the workshop service.</li>
+<li>Add the OSW file and the metadata, then submit.</li>
+</ol>
+<p class="image-container"><img alt="Upload page of the TDEI Portal with the service, OSW file and metadata filled in" src="img/aa9c3f0b54b2886e.png"></p>
+<p>Uploading is a job too. Watch it on the <strong>Jobs</strong> page. When it finishes, your dataset appears under <strong>Datasets</strong>.</p>
+<p class="image-container"><img alt="Datasets page of the TDEI Portal showing the newly uploaded pre-release dataset" src="img/88130b988e783c1e.png"></p>
+<p>To upload from code instead, use the optional cell in the notebook. Choose one way, or you&#39;ll upload the data twice.</p>
 <p>API: <code>POST /osw/upload/{tdei_project_group_id}/{tdei_service_id}</code></p>
 <p><strong>TODO (workshop team):</strong></p>
 <ul>
-<li>Set up a workshop project group and service, and give participants a role that can upload</li>
-<li>Prepare a ready-to-use metadata file for each workshop dataset</li>
-<li>Add a screenshot of the uploaded dataset in the portal</li>
+<li>Create the workshop project group and service, and give participants the <code>data_generator</code> role before the workshop</li>
+<li>Prepare ready-to-use metadata for each workshop dataset</li>
+<li>Check these steps against the portal and add the screenshots</li>
 </ul>
 
 

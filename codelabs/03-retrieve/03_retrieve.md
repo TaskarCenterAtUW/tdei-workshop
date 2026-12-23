@@ -28,6 +28,8 @@ Duration: 5:00
 
 <button>[Open the Retrieve notebook in Colab]({{COLAB_BASE}}/notebooks/03_retrieve.ipynb)</button>
 
+In the notebook's **Setup** section, paste the **Project Id** from your TDEI Portal Dashboard into `PROJECT_GROUP_ID`. TDEI needs it to show you the status of your jobs.
+
 You can search in several ways. Text searches match part of a value, so `seattle` also finds `Seattle Sidewalks 2024`.
 
 | Search by | Parameter | Example |

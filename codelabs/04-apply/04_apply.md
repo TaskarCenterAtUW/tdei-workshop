@@ -37,6 +37,8 @@ Duration: 5:00
 
 <button>[Open the Apply notebook in Colab]({{COLAB_BASE}}/notebooks/04_apply.ipynb)</button>
 
+In the notebook's **Setup** section, paste the **Project Id** from your TDEI Portal Dashboard into `PROJECT_GROUP_ID`. TDEI needs it to show you the status of your jobs.
+
 1. Choose a box around your area, as `BBOX` in the notebook.
 2. Get the **sidewalks** inside that box.
 3. Get the **crossings** inside the same box.

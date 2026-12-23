@@ -73,12 +73,13 @@ Duration: 3:00
 After you sign in, you land on the **Dashboard**. It shows:
 
 - **Project Group**: the team your datasets belong to. Datasets you upload are visible only to members of your project group until they are released.
-- **Role**: what you are allowed to do in that project group.
+- **Roles**: what you are allowed to do in that project group. For this workshop you need `data_generator`, which lets you upload data.
+- **Project Id**: the ID of your project group. You'll copy it into the notebooks in later modules.
 - **API Key**: the key your code uses to talk to TDEI.
 
 ![TDEI Portal Dashboard showing the project group, roles, project ID and hidden API key](img/04-dashboard.png)
 
-If you were added to the workshop project group, you'll see it here. If you see no project group, tell a workshop helper in the chat.
+If you were added to the workshop project group, you'll see it here. If you belong to more than one group, choose the workshop group at the top right. If you see no project group, or your role isn't `data_generator`, tell a workshop helper in the chat.
 
 ## Keep your API key safe
 Duration: 2:00
@@ -118,7 +119,8 @@ Duration: 2:00
 | What you see | What to do |
 | --- | --- |
 | `TDEI_API_KEY not found` | Check the secret's name is exactly `TDEI_API_KEY` and that **Notebook access** is on. |
-| `401` or `403` | The key is wrong or incomplete. Copy it again from the Dashboard of the [TDEI Portal]({{PORTAL_URL}}). |
+| `401` | The key is wrong or incomplete. Copy it again from the Dashboard of the [TDEI Portal]({{PORTAL_URL}}). |
+| `403` | Your account may not have the role this needs. Check **Roles** on the Dashboard, then tell a workshop helper. |
 | Timeout or connection error | Run the cell again. If it keeps failing, tell a workshop helper. |
 | Anything else | Copy the error message (never your key) into the workshop chat. |
 

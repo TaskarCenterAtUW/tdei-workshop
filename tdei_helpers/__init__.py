@@ -13,4 +13,4 @@ from .config import load_config
 from .ui import milestone
 
 __all__ = ["connect", "TDEIClient", "TDEIError", "load_api_key", "load_config", "milestone"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"

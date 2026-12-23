@@ -107,11 +107,12 @@
         <p>After you sign in, you land on the <strong>Dashboard</strong>. It shows:</p>
 <ul>
 <li><strong>Project Group</strong>: the team your datasets belong to. Datasets you upload are visible only to members of your project group until they are released.</li>
-<li><strong>Role</strong>: what you are allowed to do in that project group.</li>
+<li><strong>Roles</strong>: what you are allowed to do in that project group. For this workshop you need <code>data_generator</code>, which lets you upload data.</li>
+<li><strong>Project Id</strong>: the ID of your project group. You&#39;ll copy it into the notebooks in later modules.</li>
 <li><strong>API Key</strong>: the key your code uses to talk to TDEI.</li>
 </ul>
 <p class="image-container"><img alt="TDEI Portal Dashboard showing the project group, roles, project ID and hidden API key" src="img/e8241178bad786f7.png"></p>
-<p>If you were added to the workshop project group, you&#39;ll see it here. If you see no project group, tell a workshop helper in the chat.</p>
+<p>If you were added to the workshop project group, you&#39;ll see it here. If you belong to more than one group, choose the workshop group at the top right. If you see no project group, or your role isn&#39;t <code>data_generator</code>, tell a workshop helper in the chat.</p>
 
 
       </google-codelab-step>
@@ -161,8 +162,11 @@
 <tr><td colspan="1" rowspan="1"><p><code>TDEI_API_KEY not found</code></p>
 </td><td colspan="1" rowspan="1"><p>Check the secret&#39;s name is exactly <code>TDEI_API_KEY</code> and that <strong>Notebook access</strong> is on.</p>
 </td></tr>
-<tr><td colspan="1" rowspan="1"><p><code>401</code> or <code>403</code></p>
+<tr><td colspan="1" rowspan="1"><p><code>401</code></p>
 </td><td colspan="1" rowspan="1"><p>The key is wrong or incomplete. Copy it again from the Dashboard of the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a>.</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>403</code></p>
+</td><td colspan="1" rowspan="1"><p>Your account may not have the role this needs. Check <strong>Roles</strong> on the Dashboard, then tell a workshop helper.</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p>Timeout or connection error</p>
 </td><td colspan="1" rowspan="1"><p>Run the cell again. If it keeps failing, tell a workshop helper.</p>

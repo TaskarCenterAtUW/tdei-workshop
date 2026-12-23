@@ -70,6 +70,15 @@ The next push to `main` publishes the site at `https://<YOUR_ORG>.github.io/tdei
 - Require review from Code Owners
 - Require the **PR checks** status check to pass
 
+## Before each workshop
+
+Participants upload data to TDEI production, so set this up in the TDEI Portal first:
+
+1. Create a project group used only for the workshop, with a service for OSW data.
+2. Ask participants to register (Module 0) a few days ahead.
+3. Add each participant to the project group with the `data_generator` role.
+4. Decide who removes the test uploads afterwards.
+
 ## Day-to-day work
 
 ```bash
