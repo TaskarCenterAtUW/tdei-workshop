@@ -1,0 +1,6 @@
+# Names of participants and their certificates. Never commit these: the repository is public.
+certificates/private/
+
+__pycache__/
+*.egg-info/
+.DS_Store

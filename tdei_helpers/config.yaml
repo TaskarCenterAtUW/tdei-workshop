@@ -26,5 +26,6 @@ links:
   data_api_docs_url: https://api-doc.tdei.us/               # Data services API (Swagger)
 
 site:
+  url: https://taskarcenteratuw.github.io/tdei-workshop   # where the site is published; printed on certificates
   title: TDEI Developer Workshop
   tagline: Build with active transportation data

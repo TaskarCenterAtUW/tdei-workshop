@@ -76,7 +76,7 @@ Duration: 3:00
 **TODO (workshop team):** explain how to save the changes and how they get back into TDEI as a new version of the dataset.
 
 ## You finished the workshop
-Duration: 1:00
+Duration: 3:00
 
 **Congratulations! You're now part of the community making walking routes work for everyone.**
 
@@ -88,6 +88,12 @@ You:
 - Combined sidewalks and crossings into one routable network
 - Made mapping changes in a workspace
 
+### Your certificate
+
+The workshop team checks who finished and sends each person a certificate of completion. Tell a workshop helper how you want your name to appear on it.
+
+Each certificate has its own ID. Anyone can check that it is real on the [certificate verification page](../verify.html).
+
 ### Learn more
 
 - [TDEI user management API docs]({{USER_API_DOCS_URL}})
@@ -95,4 +101,7 @@ You:
 - [OpenSidewalks schema](https://github.com/OpenSidewalks/OpenSidewalks-Schema)
 - [TCAT Wiki](https://taskarcenteratuw.github.io/tcat-wiki/)
 
-**TODO (workshop team):** plan for the future self-paced version, for example a completion check or certificate.
+**TODO (workshop team):**
+- Decide what counts as finishing, for example completed convert, validate and upload jobs
+- Decide how certificates are sent
+- For the future self-paced version, decide how to check completion without a live team

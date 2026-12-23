@@ -13,9 +13,10 @@ codelabs/            one folder per module; _template/ is the starting point for
 notebooks/           one notebook per module; _template.ipynb is the starting point
 tdei_helpers/        shared Python helpers + config.yaml (the ONE place for URLs and settings)
 theme/               tdei-theme.css, applied to every page
-site/                landing page template
+site/                landing page and certificate verification templates
+certificates/        certificate template and the public list used to verify certificates
 data/                saved sample data for fallbacks
-scripts/             build.py, check_notebooks.py, release.py
+scripts/             build.py, check_notebooks.py, release.py, issue_certificates.py
 .github/             workflows, CODEOWNERS
 ```
 
@@ -78,6 +79,31 @@ Participants upload data to TDEI production, so set this up in the TDEI Portal f
 2. Ask participants to register (Module 0) a few days ahead.
 3. Add each participant to the project group with the `data_generator` role.
 4. Decide who removes the test uploads afterwards.
+
+## After each workshop: issue certificates
+
+Only the workshop team can issue certificates that pass verification. You need Google Chrome and `pip install pyyaml`.
+
+1. Decide who finished. In the TDEI Portal, the **Jobs** page of the workshop project group shows who completed the convert, validate and upload jobs.
+2. Copy `certificates/names.example.csv` to `certificates/private/names.csv` and fill in each name and completion date.
+3. Create the PDFs:
+
+   ```bash
+   python scripts/issue_certificates.py certificates/private/names.csv
+   ```
+
+4. Run `python scripts/build.py`, then commit and push `certificates/issued.json` and `build/`.
+5. When the site is updated, check one certificate on `verify.html`, then send the PDFs from `certificates/private/`.
+
+Names and PDFs stay in `certificates/private/`, which Git ignores. Back that folder up somewhere private: `issued.csv` in it is the only record of who has which certificate. The public `issued.json` holds only hashes and dates.
+
+To cancel a certificate, delete its entry from `certificates/issued.json` and rebuild. To find the entry, get the `id_hash` with:
+
+```bash
+printf 'id:<CERTIFICATE_ID>' | shasum -a 256
+```
+
+Anyone who can push to `main` can add entries to the list, so keep `main` protected (step 6 above).
 
 ## Day-to-day work
 

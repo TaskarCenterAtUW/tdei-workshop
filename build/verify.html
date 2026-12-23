@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify a certificate - TDEI Developer Workshop</title>
+  <link rel="stylesheet" href="theme/tdei-theme.css">
+  <style>
+    .verify-form label { display: block; margin: 16px 0 4px; font-weight: 600; }
+    .verify-form input { box-sizing: border-box; width: 100%; max-width: 440px; height: 44px; padding: 0 12px; border: 1px solid var(--secondary-color); border-radius: 4px; background: var(--white); color: var(--navy-text); font: 16px var(--primary-font-family); }
+    .verify-form button { display: block; height: 44px; margin-top: 24px; padding: 0 24px; border: 0; border-radius: 4px; background: var(--brand-primary); color: var(--white); font: 600 16px var(--primary-font-family); cursor: pointer; }
+    .verify-form button:hover { background: var(--brand-accent); }
+    #result { max-width: 640px; margin-top: 24px; padding: 16px; border-left: 4px solid var(--secondary-color); background: var(--bg-light); }
+    #result:empty { display: none; }
+    #result.valid { border-color: var(--color-success); background: var(--color-success-bg); }
+    #result.invalid { border-color: var(--color-danger); }
+  </style>
+</head>
+<body class="tdei-landing">
+  <header class="tdei-header">
+    <div class="header-logo">
+      <img src="theme/tdei-logo.png" alt="TDEI logo">
+    </div>
+    <span class="header-title-text">TDEI Developer Workshop</span>
+  </header>
+  <main>
+    <h1 class="section-title">Verify a certificate</h1>
+    <p>Enter the certificate ID and the name exactly as they appear on the certificate. What you enter stays in your browser.</p>
+    <form class="verify-form" id="form">
+      <label for="cert-id">Certificate ID</label>
+      <input id="cert-id" type="text" placeholder="TDEI-XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+      <label for="name">Name on the certificate</label>
+      <input id="name" type="text" autocomplete="off" required>
+      <button type="submit">Verify</button>
+    </form>
+    <p id="result" role="status"></p>
+    <p><a href="./">Go to the workshop</a></p>
+  </main>
+  <script>
+    const form = document.getElementById("form");
+    const result = document.getElementById("result");
+    const idInput = document.getElementById("cert-id");
+    idInput.value = decodeURIComponent(location.hash.slice(1));
+
+    function show(kind, text) {
+      result.className = kind;
+      result.textContent = text;
+    }
+
+    async function digest(text) {
+      const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    // scripts/issue_certificates.py must build these two hashes in exactly the same way
+    const normalizeName = name => name.normalize("NFKC").toLowerCase().trim().split(/\s+/).join(" ");
+    const normalizeId = id => {
+      const code = id.toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^TDEI/, "");
+      return "TDEI-" + (code.match(/.{1,4}/g) || []).join("-");
+    };
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      show("", "Checking...");
+      try {
+        const response = await fetch("certificates.json", { cache: "no-cache" });
+        if (!response.ok) throw new Error(response.status);
+        const records = await response.json();
+        const id = normalizeId(idInput.value);
+        const idHash = await digest("id:" + id);
+        const nameHash = await digest("name:" + id + ":" + normalizeName(document.getElementById("name").value));
+        const record = records.find(r => r.id_hash === idHash && r.name_hash === nameHash);
+        if (record) {
+          const [y, m, d] = record.date.split("-").map(Number);
+          const day = new Date(y, m - 1, d).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+          show("valid", "This certificate is valid. It was issued to this person for completing the workshop on " + day + ".");
+        } else {
+          show("invalid", "No certificate matches this ID and name. Check both for typing mistakes.");
+        }
+      } catch (error) {
+        show("invalid", "The certificate list could not be loaded. Try again in a minute.");
+      }
+    });
+  </script>
+</body>
+</html>

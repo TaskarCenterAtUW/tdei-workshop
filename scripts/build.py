@@ -133,6 +133,9 @@ def main():
         .replace("{{MODULES}}", cards)
     )
     (out / "index.html").write_text(page)
+    verify = (ROOT / "site" / "verify.template.html").read_text()
+    (out / "verify.html").write_text(verify.replace("{{SITE_TITLE}}", html.escape(cfg["site"]["title"])))
+    shutil.copy(ROOT / "certificates" / "issued.json", out / "certificates.json")
     (out / ".nojekyll").write_text("")
     print(f"site written to {out}")
 
