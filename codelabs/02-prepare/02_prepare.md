@@ -56,7 +56,7 @@ Duration: 5:00
 
 If your data is already OSW, skip to **Download the result**.
 
-1. In Colab, open the **Files** panel on the left and upload your OSM file (`.osm`, `.pbf` or `.xml`).
+1. In Colab, open the **Files** panel on the left and upload your OSM file (`.osm`, `.pbf` or `.xml`). If you chose Option C in Module 1, this is `my_area.osm`.
 2. Put the file name in `OSM_FILE`.
 3. Run the cell and wait for the status `COMPLETED`.
 

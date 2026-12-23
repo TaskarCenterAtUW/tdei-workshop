@@ -75,17 +75,45 @@ The workshop team prepared datasets you can use without bringing anything.
 - List them here with the city, area and source
 
 ## Option C: Pick an area from OSM
-Duration: 5:00
+Duration: 8:00
 
-1. Find your area on a map and draw a box around it.
-2. Download the pedestrian data (sidewalks, crossings and footpaths) from OpenStreetMap for that box.
-3. In the notebook, set `OPTION = "C"` and put the file link in `AREA_DATA_URL`.
+You get streets, sidewalks and crossings from OpenStreetMap with **Overpass**, a service that answers queries about OSM data. First you look at an area in the browser, then you download it.
 
-Keep the area small, about a few neighborhoods, so the jobs in later modules finish quickly.
+Keep the area small, about 1 km across, so the jobs in later modules finish quickly.
 
-**TODO (workshop team):**
-- Choose and test the OSM extraction tool (slice.openstreetmap.us was not working when last checked)
-- Add a screenshot of the tool
+### Look at an area in Overpass Turbo
+
+1. Open [Overpass Turbo](https://overpass-turbo.eu/) and move the map to your area. Zoom in until you see a few blocks.
+2. Replace the query on the left with this one:
+
+```
+[out:xml][timeout:60];
+(
+  way["highway"~"^(footway|path|pedestrian|steps|living_street|residential|service|unclassified|tertiary|secondary|primary)$"]({{bbox}});
+  node["kerb"]({{bbox}});
+);
+(._;>;);
+out meta;
+```
+
+3. Select **Run**. The streets and footpaths appear on the map.
+
+Check that sidewalks are drawn as their own lines next to the streets. Many places don't have them in OSM yet. If yours doesn't, try another area.
+
+### Download it in the notebook
+
+The notebook runs the same query for you.
+
+1. Find your area on [OpenStreetMap](https://www.openstreetmap.org/). The address bar ends with the zoom, latitude and longitude, for example `#map=17/48.7500/-122.4780`.
+2. In the notebook, set `OPTION = "C"`.
+3. Put the latitude and longitude in `AREA_CENTER`, for example `(48.7500, -122.4780)`.
+4. Run the cell. It saves `my_area.osm`, tells you how many sidewalks and crossings it found, and downloads a copy to your computer. You need that copy in Module 2.
+
+### Or download it from Overpass Turbo
+
+If the notebook download doesn't work, select **Export** in Overpass Turbo and download the **raw OSM data**. Rename the file to `my_area.osm`, upload it in Colab's **Files** panel, and leave `AREA_CENTER = None`.
+
+**TODO (workshop team):** add a screenshot of Overpass Turbo with the results.
 
 ## Look at your data on a map
 Duration: 5:00

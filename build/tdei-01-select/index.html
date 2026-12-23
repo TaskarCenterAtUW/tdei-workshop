@@ -115,18 +115,37 @@
 
       </google-codelab-step>
     
-      <google-codelab-step label="Option C: Pick an area from OSM" duration="5">
-        <ol type="1">
-<li>Find your area on a map and draw a box around it.</li>
-<li>Download the pedestrian data (sidewalks, crossings and footpaths) from OpenStreetMap for that box.</li>
-<li>In the notebook, set <code>OPTION = "C"</code> and put the file link in <code>AREA_DATA_URL</code>.</li>
+      <google-codelab-step label="Option C: Pick an area from OSM" duration="8">
+        <p>You get streets, sidewalks and crossings from OpenStreetMap with <strong>Overpass</strong>, a service that answers queries about OSM data. First you look at an area in the browser, then you download it.</p>
+<p>Keep the area small, about 1 km across, so the jobs in later modules finish quickly.</p>
+<h2 is-upgraded>Look at an area in Overpass Turbo</h2>
+<ol type="1">
+<li>Open <a href="https://overpass-turbo.eu/" target="_blank">Overpass Turbo</a> and move the map to your area. Zoom in until you see a few blocks.</li>
+<li>Replace the query on the left with this one:</li>
 </ol>
-<p>Keep the area small, about a few neighborhoods, so the jobs in later modules finish quickly.</p>
-<p><strong>TODO (workshop team):</strong></p>
-<ul>
-<li>Choose and test the OSM extraction tool (slice.openstreetmap.us was not working when last checked)</li>
-<li>Add a screenshot of the tool</li>
-</ul>
+<pre><code>[out:xml][timeout:60];
+(
+  way[&#34;highway&#34;~&#34;^(footway|path|pedestrian|steps|living_street|residential|service|unclassified|tertiary|secondary|primary)$&#34;](&#123;&#123;bbox}});
+  node[&#34;kerb&#34;](&#123;&#123;bbox}});
+);
+(._;&gt;;);
+out meta;
+</code></pre>
+<ol type="1" start="3">
+<li>Select <strong>Run</strong>. The streets and footpaths appear on the map.</li>
+</ol>
+<p>Check that sidewalks are drawn as their own lines next to the streets. Many places don&#39;t have them in OSM yet. If yours doesn&#39;t, try another area.</p>
+<h2 is-upgraded>Download it in the notebook</h2>
+<p>The notebook runs the same query for you.</p>
+<ol type="1">
+<li>Find your area on <a href="https://www.openstreetmap.org/" target="_blank">OpenStreetMap</a>. The address bar ends with the zoom, latitude and longitude, for example <code>#map=17/48.7500/-122.4780</code>.</li>
+<li>In the notebook, set <code>OPTION = "C"</code>.</li>
+<li>Put the latitude and longitude in <code>AREA_CENTER</code>, for example <code>(48.7500, -122.4780)</code>.</li>
+<li>Run the cell. It saves <code>my_area.osm</code>, tells you how many sidewalks and crossings it found, and downloads a copy to your computer. You need that copy in Module 2.</li>
+</ol>
+<h2 is-upgraded>Or download it from Overpass Turbo</h2>
+<p>If the notebook download doesn&#39;t work, select <strong>Export</strong> in Overpass Turbo and download the <strong>raw OSM data</strong>. Rename the file to <code>my_area.osm</code>, upload it in Colab&#39;s <strong>Files</strong> panel, and leave <code>AREA_CENTER = None</code>.</p>
+<p><strong>TODO (workshop team):</strong> add a screenshot of Overpass Turbo with the results.</p>
 
 
       </google-codelab-step>

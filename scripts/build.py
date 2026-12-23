@@ -49,7 +49,8 @@ def fill(text, tokens, source):
         if key not in tokens:
             sys.exit(f"{source}: unknown token {{{{{key}}}}}")
         return str(tokens[key])
-    return re.sub(r"\{\{(\w+)\}\}", sub, text)
+    # Tokens are uppercase; lowercase ones such as Overpass Turbo's {{bbox}} are page content
+    return re.sub(r"\{\{([A-Z][A-Z0-9_]*)\}\}", sub, text)
 
 
 def read_meta(md_text):
