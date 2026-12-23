@@ -22,7 +22,7 @@ Welcome to the TDEI developer workshop. In this first module you set up everythi
 ### What you need
 
 - A web browser
-- A Google account, to use Google Colab. No Google account? We're considering an alternative, such as [Kaggle](https://www.kaggle.com/code), but it isn't supported yet. For now, tell a workshop helper.
+- A Google account, to use Google Colab. No Google account? Tell a workshop helper.
 - An email address for your TDEI account
 
 ### The modules in this workshop
