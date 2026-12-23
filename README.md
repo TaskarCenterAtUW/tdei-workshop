@@ -1,153 +1,94 @@
 # TDEI Developer Workshop
 
-Codelabs and Google Colab notebooks for the TDEI developer workshop: from a place on the map to a connected, routable OpenSidewalks dataset.
+This repo holds everything for the TDEI developer workshop. Participants start with a place on the map and end with a connected sidewalk network that can be used to plan walking routes.
 
-- **Codelabs** (step-by-step guides) are written in Markdown in `codelabs/` and built into a website with [claat](https://github.com/googlecodelabs/tools/tree/main/claat).
-- **Notebooks** in `notebooks/` are the hands-on part, opened in Google Colab from the codelab.
-- **`tdei_helpers/`** is a small Python package the notebooks install: sign-in, API calls, milestones.
+**Start here:**
 
-## Repository layout
+- [I want to see the workshop](#the-modules)
+- [I want to change something](#change-something)
+- [I'm running a workshop](#run-a-workshop)
+- [I look after the technical side](MAINTAINING.md)
 
-```
-codelabs/            one folder per module; _template/ is the starting point for new modules
-notebooks/           one notebook per module; _template.ipynb is the starting point
-tdei_helpers/        shared Python helpers + config.yaml (the ONE place for URLs and settings)
-theme/               tdei-theme.css, applied to every page
-site/                landing page and certificate verification templates
-certificates/        certificate template and the public list used to verify certificates
-data/                saved sample data for fallbacks
-scripts/             build.py, check_notebooks.py, release.py, issue_certificates.py
-.github/             workflows, CODEOWNERS
-```
+## How it works
 
-## One-time setup
+Each module has two parts:
 
-### 1. Create the repository
+1. **A guide page** that participants read. It tells them what to do, step by step.
+2. **A notebook** that participants run in Google Colab. The code is already written.
 
-1. On GitHub, create a **public** repository named `tdei-workshop`. It must be public so Colab can open the notebooks and install the helpers without a login.
-2. Do not add a README or license from GitHub (this folder has them).
-3. Push this folder:
+A button on the guide page opens the notebook. Everything runs in the browser, so participants have nothing to install.
 
-   ```bash
-   cd tdei-workshop
-   git init -b main
-   git add .
-   git commit -m "Initial workshop skeleton"
-   git remote add origin https://github.com/<YOUR_ORG>/tdei-workshop.git
-   git push -u origin main
-   ```
+## The modules
 
-### 2. Point the files at your GitHub org
+| Module | What participants do | Guide | Notebook |
+| --- | --- | --- | --- |
+| 0. Get started | Create an account and connect to TDEI | [Guide](codelabs/00-get-started/00_get_started.md) | [Notebook](notebooks/00_setup.ipynb) |
+| 1. Select | Choose an area to work on | [Guide](codelabs/01-select/01_select.md) | [Notebook](notebooks/01_select.ipynb) |
+| 2. Prepare | Convert, check and upload the data | [Guide](codelabs/02-prepare/02_prepare.md) | [Notebook](notebooks/02_prepare.ipynb) |
+| 3. Retrieve | Find other data and check its quality | [Guide](codelabs/03-retrieve/03_retrieve.md) | [Notebook](notebooks/03_retrieve.ipynb) |
+| 4. Apply | Join sidewalks and crossings into one network | [Guide](codelabs/04-apply/04_apply.md) | [Notebook](notebooks/04_apply.ipynb) |
+| 5. Workspaces | Fix the remaining gaps on a map | [Guide](codelabs/05-workspaces/05_workspaces.md) | None. It happens on the TDEI website |
 
-```bash
-pip install pyyaml
-python scripts/release.py --org <YOUR_ORG>
-```
+**TODO** in a guide marks something the team still needs to add or decide.
 
-Then edit `.github/CODEOWNERS` with real GitHub usernames, commit and push.
+## Change something
 
-### 3. Fill in the TDEI values
+**Not used to GitHub?** [Open an issue](https://github.com/TaskarCenterAtUW/tdei-workshop/issues/new) and describe what you'd like changed. Someone on the team can make the change.
 
-Open `tdei_helpers/config.yaml` and replace every value marked `TODO`, using the TDEI Swagger docs and the workshop team:
+**Making the change yourself?** Find the right place here:
 
-- the GitHub org in `github_org` (set to `TaskarCenterAtUW`)
+| To change | Go to |
+| --- | --- |
+| Instructions, steps or times | [`codelabs/`](codelabs/), then the module's `.md` file |
+| A screenshot | [`codelabs/`](codelabs/), then the module's `img/` folder |
+| The code participants run | [`notebooks/`](notebooks/) |
+| A web address, such as the TDEI portal | [`tdei_helpers/config.yaml`](tdei_helpers/config.yaml) |
+| Colors, fonts or logos | [`theme/`](theme/) |
+| The certificate design | [`certificates/certificate.template.html`](certificates/certificate.template.html) |
 
-The workshop uses TDEI production only; its portal, API and docs addresses are already set.
+Then:
 
-### 4. Turn on GitHub Pages
+1. Make the change on a new branch.
+2. [Check your work and rebuild the site](MAINTAINING.md#check-and-rebuild).
+3. Open a pull request so someone can review it.
 
-**Settings → Pages → Build and deployment → Source: GitHub Actions.**
-The next push to `main` publishes the site at `https://<YOUR_ORG>.github.io/tdei-workshop/`.
+Two rules to remember:
 
-### 5. Add the test key for weekly runs
+- **Never put an API key or password in this repo.** Anyone can see it.
+- **Don't edit the `build/` folder.** It's created from the other files, so your changes would be lost.
 
-1. Create a dedicated TDEI test account for the workshop (not a personal account).
-2. **Settings → Secrets and variables → Actions → New repository secret**, name `TDEI_API_KEY`.
+For writing style and screenshots, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-### 6. Protect `main`
+## Run a workshop
 
-**Settings → Branches → Add rule** for `main`:
-- Require a pull request before merging, with 1 approval
-- Require review from Code Owners
-- Require the **PR checks** status check to pass
+### Before
 
-## Before each workshop
+- [ ] In the [TDEI Portal](https://portal.tdei.us), create a project group just for the workshop, with a service for OpenSidewalks (OSW) data.
+- [ ] A few days ahead, ask participants to create a TDEI account (Module 0).
+- [ ] Add each participant to the project group with the `data_generator` role. Without it, they can't upload data.
+- [ ] Decide who removes the test data afterwards. Participants use the real TDEI system, not a test copy.
+- [ ] Go through every module yourself.
+- [ ] [Freeze the workshop version](MAINTAINING.md#freeze-a-version-for-a-workshop), so nothing changes while people are using it.
 
-Participants upload data to TDEI production, so set this up in the TDEI Portal first:
+### During
 
-1. Create a project group used only for the workshop, with a service for OSW data.
-2. Ask participants to register (Module 0) a few days ahead.
-3. Add each participant to the project group with the `data_generator` role.
-4. Decide who removes the test uploads afterwards.
+- Ask participants to keep the guide page and the notebook open side by side.
+- If someone gets stuck in Module 0, check the **Troubleshooting** step in the guide.
+- Remind people not to share their API key, even when they ask for help.
 
-## After each workshop: issue certificates
+### After
 
-Only the workshop team can issue certificates that pass verification. You need Google Chrome and `pip install pyyaml`.
+- [ ] Decide who finished. The **Jobs** page in the TDEI Portal shows who converted, checked and uploaded data.
+- [ ] [Create and send the certificates](MAINTAINING.md#issue-certificates).
+- [ ] Remove the test data.
 
-1. Decide who finished. In the TDEI Portal, the **Jobs** page of the workshop project group shows who completed the convert, validate and upload jobs.
-2. Copy `certificates/names.example.csv` to `certificates/private/names.csv` and fill in each name and completion date.
-3. Create the PDFs:
+## Words you'll see
 
-   ```bash
-   python scripts/issue_certificates.py certificates/private/names.csv
-   ```
-
-4. Run `python scripts/build.py`, then commit and push `certificates/issued.json` and `build/`.
-5. When the site is updated, check one certificate on `verify.html`, then send the PDFs from `certificates/private/`.
-
-Names and PDFs stay in `certificates/private/`, which Git ignores. Back that folder up somewhere private: `issued.csv` in it is the only record of who has which certificate. The public `issued.json` holds only hashes and dates.
-
-To cancel a certificate, delete its entry from `certificates/issued.json` and rebuild. To find the entry, get the `id_hash` with:
-
-```bash
-printf 'id:<CERTIFICATE_ID>' | shasum -a 256
-```
-
-Anyone who can push to `main` can add entries to the list, so keep `main` protected (step 6 above).
-
-## Day-to-day work
-
-```bash
-git checkout -b module-1-select
-# edit codelabs/ and notebooks/
-python scripts/check_notebooks.py
-python scripts/build.py          # needs claat (see below)
-git push -u origin module-1-select   # then open a pull request
-```
-
-Preview the built site locally:
-
-```bash
-python -m http.server -d build 8000   # open http://localhost:8000
-```
-
-Install claat (needs Go):
-
-```bash
-go install github.com/googlecodelabs/tools/claat@latest
-```
-
-## Automation
-
-| Workflow | When | What it does |
-| --- | --- | --- |
-| PR checks | every pull request | checks notebooks, builds the site, checks links |
-| Deploy site | push to `main`, `workshop-*` tags | builds and publishes to GitHub Pages |
-| Weekly notebook run | Mondays, or by hand | runs every notebook against TDEI to catch API changes |
-
-## Freeze a version for the live workshop
-
-So nothing changes under attendees during the session:
-
-```bash
-python scripts/release.py --org <YOUR_ORG> --ref workshop-2027-01
-git commit -am "Release workshop-2027-01"
-git tag workshop-2027-01
-git push && git push --tags
-```
-
-All "Open in Colab" buttons and helper installs now use that tag. To keep developing afterwards, run `release.py` again with `--ref main`.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+| Word | What it means |
+| --- | --- |
+| TDEI | Transportation Data Exchange Initiative. It stores and shares data about sidewalks, crossings and transit |
+| OSW | OpenSidewalks, the format TDEI uses for sidewalks and crossings |
+| OSM | OpenStreetMap, a free map of the world that anyone can edit |
+| Codelab | Another name for a guide page |
+| Project group | A team in TDEI. Every dataset belongs to one |
+| API key | A personal code that connects a notebook to TDEI. Treat it like a password |

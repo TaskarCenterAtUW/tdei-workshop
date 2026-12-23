@@ -28,7 +28,7 @@ Thanks for helping build the TDEI workshop. This guide keeps the modules consist
 
 - TDEI URLs, API paths and links live only in `tdei_helpers/config.yaml`.
 - In codelab text, use tokens: `{{PORTAL_URL}}`, `{{USER_API_DOCS_URL}}`, `{{DATA_API_DOCS_URL}}`, `{{COLAB_BASE}}`.
-- To change the GitHub org or freeze a release, run `scripts/release.py` (see README).
+- To change the GitHub org or freeze a release, run `scripts/release.py` (see [MAINTAINING.md](MAINTAINING.md)).
 
 ## Brand
 
