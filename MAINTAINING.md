@@ -4,6 +4,7 @@ Technical steps for the people who build, publish and release the workshop. If y
 
 - [Set up your computer](#set-up-your-computer)
 - [Check and rebuild](#check-and-rebuild)
+- [Update the live site](#update-the-live-site)
 - [Freeze a version for a workshop](#freeze-a-version-for-a-workshop)
 - [Issue certificates](#issue-certificates)
 - [Still to set up](#still-to-set-up)
@@ -52,6 +53,19 @@ go install github.com/googlecodelabs/tools/claat@latest
 4. Commit your change together with the `build/` folder.
 
 You can skip the rebuild if you only changed `notebooks/` or the Python code in `tdei_helpers/`. Those changes reach participants as soon as they are on `main`, so try them in Colab first.
+
+## Update the live site
+
+The site is at [taskarcenteratuw.github.io/tdei-workshop](https://taskarcenteratuw.github.io/tdei-workshop/). It updates by itself when a change to `build/` reaches `main`. You don't need to start anything.
+
+1. [Rebuild the site](#check-and-rebuild) and commit `build/` with your change. GitHub publishes that folder as it is and doesn't rebuild it for you.
+2. Get the commit onto `main`.
+3. Wait for a green tick next to the latest **Publish site** run in the [Actions tab](https://github.com/TaskarCenterAtUW/tdei-workshop/actions/workflows/publish.yml). It usually takes under a minute.
+4. Refresh the page with **Cmd + Shift + R** (Mac) or **Ctrl + Shift + R** (Windows). It can take a few minutes for the new version to appear.
+
+**If a run fails,** open it to read the error. To try again without a new commit, choose **Run workflow** on the same page.
+
+The publishing steps are in `.github/workflows/publish.yml`.
 
 ## Freeze a version for a workshop
 
@@ -108,7 +122,6 @@ printf 'id:<CERTIFICATE_ID>' | shasum -a 256
 
 These aren't in place yet:
 
-- **The public site.** The guide pages aren't published. The plan is to use GitHub Pages at `https://taskarcenteratuw.github.io/tdei-workshop`. Certificates link to a page on that site, so publish it before sending any.
 - **Automatic checks.** Nothing runs on pull requests yet, so run the checks yourself.
 - **Protection for `main`.** Ask for a review before merging. Anyone who can push to `main` can also add certificates to the public list.
 
@@ -125,5 +138,6 @@ These aren't in place yet:
 | `scripts/` | Tools to check, build, release and issue certificates |
 | `data/` | A place for sample data. It's empty for now |
 | `build/` | The finished site, created by `scripts/build.py`. Don't edit it |
+| `.github/workflows/` | The steps GitHub runs to publish the site |
 
 To add a module, see [CONTRIBUTING.md](CONTRIBUTING.md#add-a-new-module).

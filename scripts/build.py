@@ -4,7 +4,8 @@
 For every codelabs/<module>/<file>.md (folders starting with "_" are skipped):
   1. replace {{KEY}} tokens with values from tdei_helpers/config.yaml
   2. run `claat export` to turn it into HTML
-  3. add the TDEI theme stylesheet to the page
+  3. add the TDEI theme stylesheet to the page, and point its close and Done buttons at the
+     landing page
 Then copy the theme folder and write a landing page listing all modules.
 
 Usage:  python scripts/build.py [--out build] [--claat claat]
@@ -74,6 +75,29 @@ def inject_theme(index_html: Path):
         index_html.write_text(page)
 
 
+# The codelab library links its close and Done buttons to "/", the root of the domain. The site
+# is published in a subfolder (/tdei-workshop/), so send them to the landing page instead.
+HOME_LINK_SCRIPT = """<script>
+    (function () {
+      function fix() {
+        document.querySelectorAll('#arrow-back, #done').forEach(function (a) {
+          if (a.getAttribute('href') !== '../') a.setAttribute('href', '../');
+        });
+      }
+      fix();
+      new MutationObserver(fix).observe(document.body, {childList: true, subtree: true});
+    })();
+  </script>"""
+
+
+def inject_home_link(index_html: Path):
+    page = index_html.read_text()
+    if "</body>" not in page:
+        sys.exit(f"{index_html}: no </body> tag, so the close button can't be fixed")
+    head, tail = page.rsplit("</body>", 1)
+    index_html.write_text(f"{head}  {HOME_LINK_SCRIPT}\n</body>{tail}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="build")
@@ -112,6 +136,7 @@ def main():
             if not index.exists():
                 sys.exit(f"claat did not produce {index}")
             inject_theme(index)
+            inject_home_link(index)
             modules.append({"id": cid, "title": title, "summary": meta.get("summary", "")})
             print(f"built {cid}")
 

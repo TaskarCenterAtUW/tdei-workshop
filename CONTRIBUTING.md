@@ -7,7 +7,8 @@ Thanks for helping build the TDEI workshop. This guide keeps the modules consist
 1. Copy `codelabs/_template/module.md` to `codelabs/0N-short-name/0N_short_name.md`.
 2. Copy `notebooks/_template.ipynb` to `notebooks/0N_short_name.ipynb`.
 3. Give the codelab a unique `id:` (for example `tdei-03-retrieve`). The id becomes the page address.
-4. Open a pull request. Checks run automatically.
+4. [Check your work and rebuild the site](MAINTAINING.md#check-and-rebuild).
+5. Open a pull request.
 
 ## Writing rules
 
@@ -22,7 +23,7 @@ Thanks for helping build the TDEI workshop. This guide keeps the modules consist
 
 - Never write a key, password or token in a notebook, codelab or commit.
 - Notebooks get the key only through `connect()` / `load_api_key()`, which read Colab Secrets.
-- Clear all outputs before committing (Colab: **Edit > Clear all outputs**). The PR check fails otherwise.
+- Clear all outputs before committing (Colab: **Edit > Clear all outputs**). `scripts/check_notebooks.py` reports any that are left.
 
 ## Values that change
 

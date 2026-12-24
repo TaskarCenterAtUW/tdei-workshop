@@ -4,7 +4,8 @@ This repo holds everything for the TDEI developer workshop. Participants start w
 
 **Start here:**
 
-- [I want to see the workshop](#the-modules)
+- [I want to see the workshop](https://taskarcenteratuw.github.io/tdei-workshop/) (the live site)
+- [I want to see the files for each module](#the-modules)
 - [I want to change something](#change-something)
 - [I'm running a workshop](#run-a-workshop)
 - [I look after the technical side](MAINTAINING.md)
@@ -51,6 +52,8 @@ Then:
 1. Make the change on a new branch.
 2. [Check your work and rebuild the site](MAINTAINING.md#check-and-rebuild).
 3. Open a pull request so someone can review it.
+
+Once your change is on `main`, the [live site updates by itself](MAINTAINING.md#update-the-live-site).
 
 Two rules to remember:
 

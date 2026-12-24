@@ -142,5 +142,16 @@
   <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
   <script src="//support.google.com/inapp/api.js"></script>
 
+  <script>
+    (function () {
+      function fix() {
+        document.querySelectorAll('#arrow-back, #done').forEach(function (a) {
+          if (a.getAttribute('href') !== '../') a.setAttribute('href', '../');
+        });
+      }
+      fix();
+      new MutationObserver(fix).observe(document.body, {childList: true, subtree: true});
+    })();
+  </script>
 </body>
 </html>
