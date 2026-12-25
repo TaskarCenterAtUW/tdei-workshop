@@ -59,6 +59,16 @@ You're done when you see your **Dashboard**.
 
 Stuck, or no email? See [Account registration]({{WIKI_URL}}/tdei/portal/user-manual/account-registration/#registering-a-new-account) on the TCAT Wiki.
 
+## How TDEI is organized
+Duration: 2:00
+
+- **Project group**: a team, such as an agency or this workshop. Every dataset belongs to one.
+- **Service**: a place in a project group for one kind of data, such as OpenSidewalks. You upload data into a service.
+- **Dataset**: data you've uploaded. Only your project group can see it until it's published.
+- **Role**: what you're allowed to do in a project group. To upload in this workshop, you need `data_generator`.
+
+More about roles and how TDEI fits together: [TDEI]({{WIKI_URL}}/tdei/) on the TCAT Wiki.
+
 ## Check your dashboard
 Duration: 3:00
 

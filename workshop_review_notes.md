@@ -10,7 +10,7 @@ The workshop should be self-serve, end with a certificate, and introduce the TDE
 
 **How it was reviewed:** a read-through of the six guides, the notebooks, the helper code and the certificate script, then a comparison with the [TCAT Wiki](https://taskarcenteratuw.github.io/tcat-wiki/). The notebooks were not run and the portal was not used, so live behavior is untested.
 
-**Done so far:** Module 0 has been changed to link to the wiki, explain Google Colab and drop screenshots the wiki already has.
+**Done so far:** Module 0 has been changed to link to the wiki, explain Google Colab, define project group, service, dataset and role, and drop screenshots the wiki already has.
 
 ## Using the TCAT Wiki
 
@@ -44,7 +44,7 @@ General explanations for these belong in the wiki.
 | W3 | Quality report: how to run it, but not how to read it. |
 | W4 | Portal upload: no general walkthrough found, so the workshop keeps its own for now. |
 | W5 | Union: the wiki describes a `Proximity` setting, while the notebook uses `snap`, `dedup` and `connect`. |
-| W6 | Role name: one page says `data_generator`, the workspace export page says `osw_data_generator`. Confirm which is right. |
+| W6 | Role name is spelled three ways: `data_generator` (Members page), `osw_data_generator` (workspace export page) and `osw-data-generator` (TDEI page). Confirm which is right. |
 
 ## Summary
 
@@ -102,7 +102,7 @@ The published pages also show the "TODO (workshop team)" notes to participants.
 
 | ID | Gap | Suggestion |
 | --- | --- | --- |
-| G1 | No ecosystem overview. | One diagram showing the Portal, data services API, user management API, Workspaces and OSW, plus who produces and consumes the data. |
+| G1 | The workshop has no ecosystem overview. | Link to the wiki's [TDEI page](https://taskarcenteratuw.github.io/tcat-wiki/tdei/), which has role descriptions and an architecture diagram. Module 0 now does. |
 | G2 | The APIs are mostly hidden behind `submit_job` and `run_job`. | For each call, show the method, parameters, a sample response and common errors, perhaps with a `curl` version. |
 | G3 | No exercises. | One small task per module, such as "find a dataset in another city". These could also feed the completion check. |
 | G4 | API docs are linked but not taught. The user management API is never used. | Show how to authorize and try one call in Swagger. |
