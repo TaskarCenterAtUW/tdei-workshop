@@ -30,7 +30,8 @@
                   feedback-link="">
     
       <google-codelab-step label="Overview" duration="3">
-        <p>Welcome to the TDEI developer workshop. In this first module you set up everything the later modules need.</p>
+        <p>Welcome to the TDEI developer workshop. In this first module you set up the working environment and install the required tools needed to complete the later modules.</p>
+<p>You do the hands-on work in <strong>Google Colab</strong>, a free service that runs notebooks in your browser. A notebook is a page of text and code cells that you run one at a time. The code is already written, and there is nothing to install on your computer.</p>
 <h2 is-upgraded>What you&#39;ll do</h2>
 <ul>
 <li>Create a TDEI account and see your project group and role</li>
@@ -40,7 +41,7 @@
 </ul>
 <h2 is-upgraded>What you need</h2>
 <ul>
-<li>A web browser</li>
+<li>A web browser. TDEI ecosystem works best with Microsoft Edge, Chrome, Firefox browsers</li>
 <li>A Google account, to use Google Colab. No Google account? Tell a workshop helper.</li>
 <li>An email address for your TDEI account</li>
 </ul>
@@ -81,38 +82,28 @@
       </google-codelab-step>
     
       <google-codelab-step label="Create your TDEI account" duration="5">
-        <h2 is-upgraded>Register</h2>
-<ol type="1">
+        <ol type="1">
 <li>Open the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a> and select <strong>Register Now</strong>.</li>
-</ol>
-<p class="image-container"><img alt="TDEI Portal welcome page with the TDEI Login button and the Register Now link" src="img/56f3712e15052985.png"></p>
-<ol type="1" start="2">
 <li>Fill in your details, agree to the terms and conditions, and select <strong>Create Account</strong>.</li>
+<li>Open the verification email from TDEI and select <strong>Verify My Email</strong>.</li>
+<li>Sign in to the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a> with <strong>TDEI Login</strong>.</li>
 </ol>
-<p class="image-container"><img alt="TDEI Portal registration form with name, email, phone number and password fields" src="img/b1fce7250fa82143.png"></p>
-<ol type="1" start="3">
-<li>Confirm your email address using the link TDEI sends you.</li>
-</ol>
-<h2 is-upgraded>Sign in</h2>
-<ol type="1">
-<li>Go back to the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a> and select <strong>TDEI Login</strong>. This opens the TDEI single sign-on (SSO) page.</li>
-<li>Enter your username or email and your password, then select <strong>Sign In</strong>.</li>
-</ol>
-<p class="image-container"><img alt="TDEI single sign-on page with username or email and password fields and a Sign In button" src="img/b11f480967533a8d.png"></p>
+<p>You&#39;re done when you see your <strong>Dashboard</strong>.</p>
+<p>Stuck, or no email? See <a href="https://taskarcenteratuw.github.io/tcat-wiki/tdei/portal/user-manual/account-registration/#registering-a-new-account" target="_blank">Account registration</a> on the TCAT Wiki.</p>
 
 
       </google-codelab-step>
     
       <google-codelab-step label="Check your dashboard" duration="3">
-        <p>After you sign in, you land on the <strong>Dashboard</strong>. It shows:</p>
+        <p>For this workshop, check these on your <strong>Dashboard</strong>:</p>
 <ul>
-<li><strong>Project Group</strong>: the team your datasets belong to. Datasets you upload are visible only to members of your project group until they are released.</li>
-<li><strong>Roles</strong>: what you are allowed to do in that project group. For this workshop you need <code>data_generator</code>, which lets you upload data.</li>
-<li><strong>Project Id</strong>: the ID of your project group. You&#39;ll copy it into the notebooks in later modules.</li>
-<li><strong>API Key</strong>: the key your code uses to talk to TDEI.</li>
+<li><strong>Project Group</strong>: it should be the workshop group. If you belong to more than one group, choose it at the top right.</li>
+<li><strong>Roles</strong>: you need <code>data_generator</code>, which lets you upload data.</li>
+<li><strong>Project Id</strong>: you&#39;ll copy it into the notebooks in later modules.</li>
 </ul>
 <p class="image-container"><img alt="TDEI Portal Dashboard showing the project group, roles, project ID and hidden API key" src="img/e8241178bad786f7.png"></p>
-<p>If you were added to the workshop project group, you&#39;ll see it here. If you belong to more than one group, choose the workshop group at the top right. If you see no project group, or your role isn&#39;t <code>data_generator</code>, tell a workshop helper in the chat.</p>
+<p>If you see no project group, or your role isn&#39;t <code>data_generator</code>, tell a workshop helper in the chat.</p>
+<p>More about this screen: <a href="https://taskarcenteratuw.github.io/tcat-wiki/tdei/portal/user-manual/dashboard/#overview" target="_blank">Dashboard</a> on the TCAT Wiki.</p>
 
 
       </google-codelab-step>
@@ -135,9 +126,10 @@
 <li>In the left sidebar, select the <strong>key icon</strong> (Secrets).</li>
 <li>Select <strong>Add new secret</strong>.</li>
 <li>Set <strong>Name</strong> to <code>TDEI_API_KEY</code>.</li>
-<li>Copy your API key from the TDEI Dashboard and paste it into <strong>Value</strong>.</li>
+<li>On your TDEI Dashboard, select <strong>Copy</strong> next to <strong>My API Key</strong>, then paste it into <strong>Value</strong>.</li>
 <li>Turn on <strong>Notebook access</strong> for this secret.</li>
 </ol>
+<p>More about the key: <a href="https://taskarcenteratuw.github.io/tcat-wiki/tdei/portal/user-manual/dashboard/#api-key" target="_blank">API key</a> on the TCAT Wiki.</p>
 
 
       </google-codelab-step>

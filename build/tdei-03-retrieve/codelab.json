@@ -3,13 +3,13 @@
   "format": "html",
   "prefix": "https://storage.googleapis.com",
   "mainga": "UA-49880327-14",
-  "updated": "2026-12-23T14:23:49+05:30",
+  "updated": "2026-12-24T18:02:30-08:00",
   "id": "tdei-03-retrieve",
   "duration": 21,
   "title": "TDEI Workshop 3: Retrieve",
   "authors": "TDEI Workshop Team",
   "summary": "Search TDEI for datasets, compare versions, and generate a quality report to decide which dataset to use.",
-  "source": "/var/folders/vg/pwn81ycj2j5gt3p0d1mxjk480000gn/T/tmpx9ofqjnj/03_retrieve.md",
+  "source": "/var/folders/3j/nb_qmm4n0jjcg831m80m0chc0000gn/T/tmpx1ozjqlr/03_retrieve.md",
   "theme": "",
   "status": [
     "draft"

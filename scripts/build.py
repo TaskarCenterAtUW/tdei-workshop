@@ -34,6 +34,7 @@ def load_tokens():
     tokens = {
         "PORTAL_URL": env["portal_url"],
         "API_BASE_URL": env["api_base_url"],
+        "WIKI_URL": cfg["links"]["wiki_url"],
         "USER_API_DOCS_URL": cfg["links"]["user_api_docs_url"],
         "DATA_API_DOCS_URL": cfg["links"]["data_api_docs_url"],
         "COLAB_BASE": colab_base,

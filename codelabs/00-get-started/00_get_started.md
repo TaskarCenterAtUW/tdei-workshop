@@ -10,7 +10,9 @@ authors: TDEI Workshop Team
 ## Overview
 Duration: 3:00
 
-Welcome to the TDEI developer workshop. In this first module you set up everything the later modules need.
+Welcome to the TDEI developer workshop. In this first module you set up the working environment and install the required tools needed to complete the later modules.
+
+You do the hands-on work in **Google Colab**, a free service that runs notebooks in your browser. A notebook is a page of text and code cells that you run one at a time. The code is already written, and there is nothing to install on your computer.
 
 ### What you'll do
 
@@ -21,7 +23,7 @@ Welcome to the TDEI developer workshop. In this first module you set up everythi
 
 ### What you need
 
-- A web browser
+- A web browser. TDEI ecosystem works best with Microsoft Edge, Chrome, Firefox browsers
 - A Google account, to use Google Colab. No Google account? Tell a workshop helper.
 - An email address for your TDEI account
 
@@ -48,38 +50,29 @@ Over the workshop you will take two separate datasets, find out what each one is
 ## Create your TDEI account
 Duration: 5:00
 
-### Register
-
 1. Open the [TDEI Portal]({{PORTAL_URL}}) and select **Register Now**.
-
-![TDEI Portal welcome page with the TDEI Login button and the Register Now link](img/03-portal-sign-in.png)
-
 2. Fill in your details, agree to the terms and conditions, and select **Create Account**.
+3. Open the verification email from TDEI and select **Verify My Email**.
+4. Sign in to the [TDEI Portal]({{PORTAL_URL}}) with **TDEI Login**.
 
-![TDEI Portal registration form with name, email, phone number and password fields](img/03-register-form.png)
+You're done when you see your **Dashboard**.
 
-3. Confirm your email address using the link TDEI sends you.
-
-### Sign in
-
-1. Go back to the [TDEI Portal]({{PORTAL_URL}}) and select **TDEI Login**. This opens the TDEI single sign-on (SSO) page.
-2. Enter your username or email and your password, then select **Sign In**.
-
-![TDEI single sign-on page with username or email and password fields and a Sign In button](img/03-portal-sso-sign-in.png)
+Stuck, or no email? See [Account registration]({{WIKI_URL}}/tdei/portal/user-manual/account-registration/#registering-a-new-account) on the TCAT Wiki.
 
 ## Check your dashboard
 Duration: 3:00
 
-After you sign in, you land on the **Dashboard**. It shows:
+For this workshop, check these on your **Dashboard**:
 
-- **Project Group**: the team your datasets belong to. Datasets you upload are visible only to members of your project group until they are released.
-- **Roles**: what you are allowed to do in that project group. For this workshop you need `data_generator`, which lets you upload data.
-- **Project Id**: the ID of your project group. You'll copy it into the notebooks in later modules.
-- **API Key**: the key your code uses to talk to TDEI.
+- **Project Group**: it should be the workshop group. If you belong to more than one group, choose it at the top right.
+- **Roles**: you need `data_generator`, which lets you upload data.
+- **Project Id**: you'll copy it into the notebooks in later modules.
 
 ![TDEI Portal Dashboard showing the project group, roles, project ID and hidden API key](img/04-dashboard.png)
 
-If you were added to the workshop project group, you'll see it here. If you belong to more than one group, choose the workshop group at the top right. If you see no project group, or your role isn't `data_generator`, tell a workshop helper in the chat.
+If you see no project group, or your role isn't `data_generator`, tell a workshop helper in the chat.
+
+More about this screen: [Dashboard]({{WIKI_URL}}/tdei/portal/user-manual/dashboard/#overview) on the TCAT Wiki.
 
 ## Keep your API key safe
 Duration: 2:00
@@ -99,8 +92,10 @@ Duration: 5:00
 2. In the left sidebar, select the **key icon** (Secrets).
 3. Select **Add new secret**.
 4. Set **Name** to `TDEI_API_KEY`.
-5. Copy your API key from the TDEI Dashboard and paste it into **Value**.
+5. On your TDEI Dashboard, select **Copy** next to **My API Key**, then paste it into **Value**.
 6. Turn on **Notebook access** for this secret.
+
+More about the key: [API key]({{WIKI_URL}}/tdei/portal/user-manual/dashboard/#api-key) on the TCAT Wiki.
 
 ## Make your first API call
 Duration: 5:00
@@ -140,4 +135,4 @@ Next, in **Module 1: Select**, you'll choose the data you'll work with.
 - [TDEI user management API docs]({{USER_API_DOCS_URL}})
 - [TDEI data services API docs]({{DATA_API_DOCS_URL}})
 - [OpenSidewalks schema](https://github.com/OpenSidewalks/OpenSidewalks-Schema)
-- [TCAT Wiki](https://taskarcenteratuw.github.io/tcat-wiki/)
+- [TCAT Wiki]({{WIKI_URL}}/)

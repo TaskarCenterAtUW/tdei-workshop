@@ -22,6 +22,7 @@ api:
   datasets_path: /datasets
 
 links:
+  wiki_url: https://taskarcenteratuw.github.io/tcat-wiki   # TCAT Wiki, no trailing slash
   user_api_docs_url: https://portal-api.tdei.us/api-docs/   # User management API (Swagger)
   data_api_docs_url: https://api-doc.tdei.us/               # Data services API (Swagger)
 
