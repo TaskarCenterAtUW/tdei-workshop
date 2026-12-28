@@ -120,8 +120,8 @@ Duration: 5:00
 
 Back in the notebook:
 
-1. Run every cell from **Choose your option** down, in order. Run the cells for the other two options too; they won't change your choice.
-2. The cell under **Look at your data on a map** shows your data.
+1. Run the cell under **Choose your option**, then the cell for your option. You can skip the other two options.
+2. Run the cell under **Look at your data on a map**. It shows your data.
 
 Zoom in and look at what is there: sidewalks, crossings, footpaths and roads.
 
