@@ -40,7 +40,7 @@ Duration: 3:00
 
 1. Select **File > Save a copy in Drive** so your changes are saved.
 2. Paste the **Project Id** from your TDEI Portal Dashboard into `PROJECT_GROUP_ID`, inside quotation marks.
-3. Run the cells under **Setup**. If Colab asks for access to `TDEI_API_KEY`, select **Grant access**.
+3. Run the cells under **Setup**. If Colab asks for access to `TDEI_USERNAME` and `TDEI_PASSWORD`, select **Grant access**.
 4. Open the **Files** panel on the left and upload `my_area_osw.zip`.
 
 ## Split your data into sidewalks and crossings

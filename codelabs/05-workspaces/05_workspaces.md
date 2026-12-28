@@ -94,6 +94,10 @@ The workshop team checks who finished and sends each person a certificate of com
 
 Each certificate has its own ID. Anyone can check that it is real on the [certificate verification page](../verify.html).
 
+### Remove your password from Colab
+
+If you saved your login in Colab, open **Secrets** in any notebook and delete `TDEI_USERNAME` and `TDEI_PASSWORD`. Keep them if you plan to use the notebooks again.
+
 ### Learn more
 
 - [TDEI user management API docs]({{USER_API_DOCS_URL}})

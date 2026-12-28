@@ -1,25 +1,28 @@
-"""Load the TDEI API key without ever putting it in a notebook."""
+"""Get the TDEI username and password without ever putting them in a notebook."""
 import os
+from getpass import getpass
 
 
-def load_api_key(name="TDEI_API_KEY"):
-    """Read the key from Colab Secrets, or from an environment variable (CI, local Jupyter).
-
-    The key is returned, never printed.
-    """
-    key = None
+def _saved(name):
+    """Read a value from Colab Secrets, or from an environment variable (local Jupyter)."""
     try:
         from google.colab import userdata  # only exists in Colab
-        try:
-            key = userdata.get(name)
-        except Exception:
-            key = None
-    except ImportError:
-        pass
-    key = key or os.environ.get(name)
-    if not key:
-        raise RuntimeError(
-            f"{name} not found. In Colab, open the key icon in the left sidebar, add a secret "
-            f"named {name}, and turn on Notebook access. Outside Colab, set the {name} environment variable."
-        )
-    return key.strip()
+        value = userdata.get(name)
+    except Exception:  # not in Colab, no such secret, or Notebook access is off
+        value = None
+    return value or os.environ.get(name)
+
+
+def load_login():
+    """Return {"username": ..., "password": ...}, ready to send to TDEI. Nothing is printed.
+
+    Uses TDEI_USERNAME and TDEI_PASSWORD from Colab Secrets. Asks for whichever is missing;
+    the password is typed into a hidden box and isn't saved.
+    """
+    username, password = _saved("TDEI_USERNAME"), _saved("TDEI_PASSWORD")
+    if not (username and password):
+        print("TDEI_USERNAME or TDEI_PASSWORD isn't in Colab Secrets, or Notebook access is off. "
+              "Type it here instead.")
+    username = username or input("TDEI email: ")
+    password = password or getpass("TDEI password (hidden): ")
+    return {"username": username.strip(), "password": password}

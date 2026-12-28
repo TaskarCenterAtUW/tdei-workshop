@@ -56,7 +56,7 @@
 <li><strong>Wait</strong>. Check on the job until it says it is finished.</li>
 <li><strong>Get the result</strong>, for example by downloading the output file.</li>
 </ol>
-<p>You can do this in the notebook or in the portal. The notebook does the waiting for you and prints the status as it goes.</p>
+<p>You can do this in the notebook or in the portal. In the notebook, you make each of these calls yourself for the first job. After that, a helper does it for you.</p>
 
 
       </google-codelab-step>
@@ -67,9 +67,9 @@
 <li>Select <strong>File &gt; Save a copy in Drive</strong> so your changes are saved.</li>
 <li>In the TDEI Portal, make sure the workshop project group is selected at the top right, then copy the <strong>Project Id</strong> from the Dashboard.</li>
 <li>In the notebook, paste it into <code>PROJECT_GROUP_ID</code>, inside quotation marks.</li>
-<li>Run the cells under <strong>Setup</strong>. If Colab asks for access to <code>TDEI_API_KEY</code>, select <strong>Grant access</strong>.</li>
+<li>Run the cells under <strong>Setup</strong>. If Colab asks for access to <code>TDEI_USERNAME</code> and <code>TDEI_PASSWORD</code>, select <strong>Grant access</strong>.</li>
 </ol>
-<p>The Project Id is not a secret. Your API key is, so it stays in Colab Secrets. Never paste a key or password into a notebook cell.</p>
+<p>The Project Id is not a secret. Your password is, so it stays in Colab Secrets. Never type it into a notebook cell.</p>
 
 
       </google-codelab-step>
@@ -79,11 +79,26 @@
 <ol type="1">
 <li>In Colab, open the <strong>Files</strong> panel on the left and upload your OSM file (<code>.osm</code>, <code>.pbf</code> or <code>.xml</code>). If you chose Option C in Module 1, this is <code>my_area.osm</code>.</li>
 <li>Put the file name in <code>OSM_FILE</code>.</li>
-<li>Run the cell and wait for the status <code>COMPLETED</code>.</li>
+<li><strong>Start the job:</strong> run the cell. TDEI replies with <code>202</code>, which means it accepted the job, and a job ID. Note the ID: you need it in the next step.</li>
+<li><strong>Check on the job:</strong> run the next cell a few times and watch the status.</li>
+<li><strong>Wait for it to finish:</strong> run the last cell. It keeps checking until the status is <code>COMPLETED</code>.</li>
 </ol>
-<p>Note the job ID the notebook prints. You need it in the next step.</p>
-<p>API: <code>POST /osw/convert</code> (<a href="https://api-doc.tdei.us/" target="_blank">data services API docs</a>)</p>
-<p>This usually takes about 3 minutes.</p>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Call</p>
+</td><td colspan="1" rowspan="1"><p>You send</p>
+</td><td colspan="1" rowspan="1"><p>You get</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>POST /osw/convert</code></p>
+</td><td colspan="1" rowspan="1"><p>Your file, and the formats to convert from and to</p>
+</td><td colspan="1" rowspan="1"><p>A job ID</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>GET /jobs</code></p>
+</td><td colspan="1" rowspan="1"><p>The job ID and your Project Id</p>
+</td><td colspan="1" rowspan="1"><p>The job&#39;s status</p>
+</td></tr>
+</table>
+<p>To see every option, open these calls in the <a href="https://api-doc.tdei.us/" target="_blank">data services API docs</a>.</p>
+<p>The conversion usually takes about 3 minutes.</p>
 <p><strong>TODO (workshop team):</strong> test with the workshop datasets.</p>
 
 

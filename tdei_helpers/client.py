@@ -1,13 +1,14 @@
 """A small TDEI API client for the workshop notebooks.
 
-Endpoint paths and the API-key header come from config.yaml. Values marked TODO there
-must be confirmed against the TDEI Swagger docs before the workshop.
+It signs in with a username and password, sends the access token with every call, and renews it
+with the refresh token. The password is sent only to sign in and is never kept. API keys
+aren't used: TDEI rejects uploads and quality reports that come with one.
 """
 import time
 
 import requests
 
-from .auth import load_api_key
+from .auth import load_login
 from .config import environment, load_config
 
 
@@ -16,26 +17,68 @@ class TDEIError(RuntimeError):
 
 
 class TDEIClient:
-    def __init__(self, api_key, base_url, key_header="x-api-key", timeout=60):
-        self._api_key = api_key
+    def __init__(self, base_url, timeout=60):
+        self._token = None
+        self._refresh_token = None
+        self._token_ends = 0
         self.base_url = base_url.rstrip("/")
-        self.key_header = key_header
         self.timeout = timeout
 
-    def __repr__(self):  # never show the key
+    def __repr__(self):  # never show the tokens
         return f"TDEIClient(base_url={self.base_url!r})"
+
+    # ---- signing in ----
+    def sign_in(self):
+        """Get new tokens with the username and password. The login isn't kept afterwards."""
+        response = requests.post(self.base_url + "/authenticate", json=load_login(), timeout=self.timeout)
+        if response.status_code in (401, 404):
+            raise TDEIError(
+                f"TDEI could not sign you in ({response.status_code}). Check your username and password. "
+                "They are the same as for the TDEI Portal. If you saved them in Colab Secrets, "
+                "check TDEI_USERNAME and TDEI_PASSWORD there."
+            )
+        if not response.ok:
+            raise TDEIError(
+                f"TDEI could not sign you in ({response.status_code}). Check that you verified your email "
+                f"address. TDEI said: {response.text[:300]}"
+            )
+        self._keep_tokens(response.json())
+
+    def refresh(self):
+        """Get new tokens with the refresh token. Returns False if TDEI no longer accepts it."""
+        if not self._refresh_token:
+            return False
+        response = requests.post(
+            self.base_url + "/refresh-token", json={"refreshToken": self._refresh_token}, timeout=self.timeout
+        )
+        if not response.ok:
+            return False
+        self._keep_tokens(response.json())
+        return True
+
+    def _keep_tokens(self, tokens):
+        self._token = tokens["access_token"]
+        self._refresh_token = tokens.get("refresh_token")
+        # Renew up to a minute early, so a token doesn't run out just before a call
+        lasts = tokens.get("expires_in", 300)
+        self._token_ends = time.time() + lasts - min(60, lasts / 2)
+
+    def auth_headers(self):
+        """Return the header TDEI needs with every call. Renews the access token if it is about to expire."""
+        if time.time() >= self._token_ends and not self.refresh():
+            self.sign_in()
+        return {"Authorization": f"Bearer {self._token}"}
 
     # ---- low-level ----
     def request(self, method, path, **kwargs):
-        headers = {self.key_header: self._api_key, "Accept": "application/json"}
+        headers = {**self.auth_headers(), "Accept": "application/json"}
         headers.update(kwargs.pop("headers", {}))
         response = requests.request(
             method, self.base_url + path, headers=headers, timeout=self.timeout, **kwargs
         )
         if response.status_code == 401:
             raise TDEIError(
-                "TDEI refused the request (401). Copy your key again from the "
-                "Dashboard of the TDEI Portal and check that the secret has Notebook access."
+                "TDEI refused the request (401). Run the connect() cell again to sign in again."
             )
         if response.status_code == 403:
             raise TDEIError(
@@ -100,10 +143,10 @@ class TDEIClient:
         return filename
 
 
-def connect(env=None, secret_name="TDEI_API_KEY"):
-    """Create a client for the configured environment using the key from Colab Secrets."""
+def connect(env=None):
+    """Sign in to the configured environment with the login from Colab Secrets, and return a client."""
     name, settings = environment(env)
-    cfg = load_config()
-    client = TDEIClient(load_api_key(secret_name), settings["api_base_url"], cfg["api"]["key_header"])
+    client = TDEIClient(settings["api_base_url"])
+    client.sign_in()
     print(f"Connected to TDEI {name}: {client.base_url}")
     return client

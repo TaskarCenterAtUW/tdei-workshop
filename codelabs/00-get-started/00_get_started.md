@@ -1,4 +1,4 @@
-summary: Set up your TDEI account, find your API key, store it safely in Google Colab, and make your first TDEI API call.
+summary: Set up your TDEI account, save your login safely in Google Colab, and make your first TDEI API calls.
 id: tdei-00-get-started
 categories: tdei, opensidewalks, getting-started
 environments: Web
@@ -17,9 +17,9 @@ You do the hands-on work in **Google Colab**, a free service that runs notebooks
 ### What you'll do
 
 - Create a TDEI account and see your project group and role
-- Find your TDEI API key
-- Store the key safely in Google Colab, outside your notebook
-- Make your first call to the TDEI API
+- Save your TDEI login safely in Google Colab, outside your notebook
+- Sign in to the TDEI API from code
+- Ask TDEI for a list of datasets
 
 ### What you need
 
@@ -31,7 +31,7 @@ You do the hands-on work in **Google Colab**, a free service that runs notebooks
 
 | Module | What you do |
 | --- | --- |
-| 0. Get started (this one) | Account, API key, first API call |
+| 0. Get started (this one) | Account, sign in from code, first API calls |
 | 1. Select | Bring your own data, explore one of ours, or pick an area from OSM |
 | 2. Prepare | Convert, validate and upload data to TDEI |
 | 3. Retrieve | Search for datasets and generate a quality report |
@@ -51,8 +51,8 @@ Over the workshop you will take two separate datasets, find out what each one is
 Duration: 5:00
 
 1. Open the [TDEI Portal]({{PORTAL_URL}}) and select **Register Now**.
-2. Fill in your details, agree to the terms and conditions, and select **Create Account**.
-3. Open the verification email from TDEI and select **Verify My Email**.
+2. Fill in your details, agree to the terms and conditions, and select **Create Account**. Choose a password you don't use anywhere else, because you'll save it in Google Colab.
+3. Open the verification email from TDEI and select **Verify My Email**. Your code can't sign in until you do.
 4. Sign in to the [TDEI Portal]({{PORTAL_URL}}) with **TDEI Login**.
 
 You're done when you see your **Dashboard**.
@@ -84,50 +84,74 @@ If you see no project group, or your role isn't `data_generator`, tell a worksho
 
 More about this screen: [Dashboard]({{WIKI_URL}}/tdei/portal/user-manual/dashboard/#overview) on the TCAT Wiki.
 
-## Keep your API key safe
+## Keep your login safe
 Duration: 2:00
 
-Your API key works like a password. Anyone who has it can act as you in TDEI.
+Your code signs in with the same username and password you use for the TDEI Portal. Anyone who has them can act as you in TDEI.
 
-- **Never** paste it into a notebook cell, a code file or a chat message.
+- **Never** type your password into a notebook cell, a code file or a chat message.
 - **Never** commit it to GitHub.
-- **Do** store it in Colab's **Secrets** panel, which keeps it out of the notebook itself. The next step shows how.
+- **Do** save it in Colab's **Secrets** panel, which keeps it out of the notebook itself. The next step shows how.
 
-## Open the setup notebook and add your key
+### What about the API key?
+
+Your Dashboard also shows an **API key**. It works for reading data, but TDEI doesn't accept it for uploads or quality reports, so this workshop doesn't use it. More about it: [API key]({{WIKI_URL}}/tdei/portal/user-manual/dashboard/#api-key) on the TCAT Wiki.
+
+## Open the setup notebook and save your login
 Duration: 5:00
 
 <button>[Open the setup notebook in Colab]({{COLAB_BASE}}/notebooks/00_setup.ipynb)</button>
 
 1. Select **File > Save a copy in Drive** so your changes are saved.
 2. In the left sidebar, select the **key icon** (Secrets).
-3. Select **Add new secret**.
-4. Set **Name** to `TDEI_API_KEY`.
-5. On your TDEI Dashboard, select **Copy** next to **My API Key**, then paste it into **Value**.
-6. Turn on **Notebook access** for this secret.
+3. Select **Add new secret**, then add these two:
 
-More about the key: [API key]({{WIKI_URL}}/tdei/portal/user-manual/dashboard/#api-key) on the TCAT Wiki.
+| Name | Value |
+| --- | --- |
+| `TDEI_USERNAME` | The email address you registered with |
+| `TDEI_PASSWORD` | Your TDEI password |
 
-## Make your first API call
-Duration: 5:00
+4. Turn on **Notebook access** for both.
+
+You only do this once. The secrets are private to you, and the later notebooks can use them too.
+
+If you'd rather not save your password, skip this. Each notebook then asks for your login when it connects, and again after a long break. It hides the password as you type.
+
+## Make your first API calls
+Duration: 7:00
 
 In the notebook, run the cells in order (select a cell and press **Shift+Enter**).
 
 1. **Install the workshop helpers** adds the small Python package the notebooks use.
-2. **Connect to TDEI** reads `TDEI_API_KEY` from Secrets. It never prints the key.
-3. **First call** asks TDEI for a list of datasets and shows how many it found, with a few names.
+2. **Sign in to the API** sends your username and password to TDEI. TDEI replies with an **access token**, a temporary pass for your other calls.
+3. **Ask for datasets** sends that token with a second call, and shows what TDEI returns.
+4. **Let the helper do it** does both with one line. The later notebooks use this.
 
-When it works, you'll see a short table of datasets and a milestone message.
+The two calls look like this:
+
+| Call | You send | You get |
+| --- | --- | --- |
+| `POST /authenticate` | Your username and password | An access token |
+| `GET /datasets` | The token, in the `Authorization` header | A list of datasets |
+
+Each call prints its address and a status code. `200` means it worked.
+
+An access token doesn't last long. The sign-in call also returns a **refresh token**, which the helper uses to get a new access token without sending your password again. After a longer break the refresh token runs out too, and the helper signs in again.
+
+When everything works, you'll see a short table of datasets and a milestone message.
 
 ## Troubleshooting
 Duration: 2:00
 
 | What you see | What to do |
 | --- | --- |
-| `TDEI_API_KEY not found` | Check the secret's name is exactly `TDEI_API_KEY` and that **Notebook access** is on. |
-| `401` | The key is wrong or incomplete. Copy it again from the Dashboard of the [TDEI Portal]({{PORTAL_URL}}). |
+| A box asking for your email or password | Colab can't read your secrets. Check that the names are exactly `TDEI_USERNAME` and `TDEI_PASSWORD` and that **Notebook access** is on, or type your login in the box. |
+| `401` or `404` when you sign in | The username or password is wrong. Try the same login on the [TDEI Portal]({{PORTAL_URL}}). |
+| Any other error when you sign in | Check that you selected **Verify My Email** in the email from TDEI. |
+| `401` when you ask for datasets | Your token expired. Run the sign-in cell again. The later notebooks do this for you. |
 | `403` | Your account may not have the role this needs. Check **Roles** on the Dashboard, then tell a workshop helper. |
 | Timeout or connection error | Run the cell again. If it keeps failing, tell a workshop helper. |
-| Anything else | Copy the error message (never your key) into the workshop chat. |
+| Anything else | Copy the error message (never your password or token) into the workshop chat. |
 
 ## You're ready
 Duration: 1:00
@@ -135,7 +159,7 @@ Duration: 1:00
 You have:
 
 - A TDEI account and a project group
-- An API key stored safely in Colab
+- Your login saved safely in Colab
 - A working connection to the TDEI API
 
 Next, in **Module 1: Select**, you'll choose the data you'll work with.

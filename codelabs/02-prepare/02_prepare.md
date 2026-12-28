@@ -37,7 +37,7 @@ Converting, validating and uploading can take a while, so TDEI runs them as **jo
 2. **Wait**. Check on the job until it says it is finished.
 3. **Get the result**, for example by downloading the output file.
 
-You can do this in the notebook or in the portal. The notebook does the waiting for you and prints the status as it goes.
+You can do this in the notebook or in the portal. In the notebook, you make each of these calls yourself for the first job. After that, a helper does it for you.
 
 ## Open the notebook in Colab
 Duration: 3:00
@@ -47,9 +47,9 @@ Duration: 3:00
 1. Select **File > Save a copy in Drive** so your changes are saved.
 2. In the TDEI Portal, make sure the workshop project group is selected at the top right, then copy the **Project Id** from the Dashboard.
 3. In the notebook, paste it into `PROJECT_GROUP_ID`, inside quotation marks.
-4. Run the cells under **Setup**. If Colab asks for access to `TDEI_API_KEY`, select **Grant access**.
+4. Run the cells under **Setup**. If Colab asks for access to `TDEI_USERNAME` and `TDEI_PASSWORD`, select **Grant access**.
 
-The Project Id is not a secret. Your API key is, so it stays in Colab Secrets. Never paste a key or password into a notebook cell.
+The Project Id is not a secret. Your password is, so it stays in Colab Secrets. Never type it into a notebook cell.
 
 ## Convert OSM to OSW
 Duration: 5:00
@@ -58,13 +58,18 @@ If your data is already OSW, skip to **Download the result**.
 
 1. In Colab, open the **Files** panel on the left and upload your OSM file (`.osm`, `.pbf` or `.xml`). If you chose Option C in Module 1, this is `my_area.osm`.
 2. Put the file name in `OSM_FILE`.
-3. Run the cell and wait for the status `COMPLETED`.
+3. **Start the job:** run the cell. TDEI replies with `202`, which means it accepted the job, and a job ID. Note the ID: you need it in the next step.
+4. **Check on the job:** run the next cell a few times and watch the status.
+5. **Wait for it to finish:** run the last cell. It keeps checking until the status is `COMPLETED`.
 
-Note the job ID the notebook prints. You need it in the next step.
+| Call | You send | You get |
+| --- | --- | --- |
+| `POST /osw/convert` | Your file, and the formats to convert from and to | A job ID |
+| `GET /jobs` | The job ID and your Project Id | The job's status |
 
-API: `POST /osw/convert` ([data services API docs]({{DATA_API_DOCS_URL}}))
+To see every option, open these calls in the [data services API docs]({{DATA_API_DOCS_URL}}).
 
-This usually takes about 3 minutes.
+The conversion usually takes about 3 minutes.
 
 **TODO (workshop team):** test with the workshop datasets.
 

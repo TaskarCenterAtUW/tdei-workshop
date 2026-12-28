@@ -18,7 +18,6 @@ environments:
     api_base_url: https://api.tdei.us/api/v1
 
 api:
-  key_header: x-api-key
   datasets_path: /datasets
 
 links:

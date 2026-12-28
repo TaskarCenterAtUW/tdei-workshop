@@ -35,9 +35,9 @@
 <h2 is-upgraded>What you&#39;ll do</h2>
 <ul>
 <li>Create a TDEI account and see your project group and role</li>
-<li>Find your TDEI API key</li>
-<li>Store the key safely in Google Colab, outside your notebook</li>
-<li>Make your first call to the TDEI API</li>
+<li>Save your TDEI login safely in Google Colab, outside your notebook</li>
+<li>Sign in to the TDEI API from code</li>
+<li>Ask TDEI for a list of datasets</li>
 </ul>
 <h2 is-upgraded>What you need</h2>
 <ul>
@@ -51,7 +51,7 @@
 </td><td colspan="1" rowspan="1"><p>What you do</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p>0. Get started (this one)</p>
-</td><td colspan="1" rowspan="1"><p>Account, API key, first API call</p>
+</td><td colspan="1" rowspan="1"><p>Account, sign in from code, first API calls</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p>1. Select</p>
 </td><td colspan="1" rowspan="1"><p>Bring your own data, explore one of ours, or pick an area from OSM</p>
@@ -84,8 +84,8 @@
       <google-codelab-step label="Create your TDEI account" duration="5">
         <ol type="1">
 <li>Open the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a> and select <strong>Register Now</strong>.</li>
-<li>Fill in your details, agree to the terms and conditions, and select <strong>Create Account</strong>.</li>
-<li>Open the verification email from TDEI and select <strong>Verify My Email</strong>.</li>
+<li>Fill in your details, agree to the terms and conditions, and select <strong>Create Account</strong>. Choose a password you don&#39;t use anywhere else, because you&#39;ll save it in Google Colab.</li>
+<li>Open the verification email from TDEI and select <strong>Verify My Email</strong>. Your code can&#39;t sign in until you do.</li>
 <li>Sign in to the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a> with <strong>TDEI Login</strong>.</li>
 </ol>
 <p>You&#39;re done when you see your <strong>Dashboard</strong>.</p>
@@ -120,40 +120,72 @@
 
       </google-codelab-step>
     
-      <google-codelab-step label="Keep your API key safe" duration="2">
-        <p>Your API key works like a password. Anyone who has it can act as you in TDEI.</p>
+      <google-codelab-step label="Keep your login safe" duration="2">
+        <p>Your code signs in with the same username and password you use for the TDEI Portal. Anyone who has them can act as you in TDEI.</p>
 <ul>
-<li><strong>Never</strong> paste it into a notebook cell, a code file or a chat message.</li>
+<li><strong>Never</strong> type your password into a notebook cell, a code file or a chat message.</li>
 <li><strong>Never</strong> commit it to GitHub.</li>
-<li><strong>Do</strong> store it in Colab&#39;s <strong>Secrets</strong> panel, which keeps it out of the notebook itself. The next step shows how.</li>
+<li><strong>Do</strong> save it in Colab&#39;s <strong>Secrets</strong> panel, which keeps it out of the notebook itself. The next step shows how.</li>
 </ul>
+<h2 is-upgraded>What about the API key?</h2>
+<p>Your Dashboard also shows an <strong>API key</strong>. It works for reading data, but TDEI doesn&#39;t accept it for uploads or quality reports, so this workshop doesn&#39;t use it. More about it: <a href="https://taskarcenteratuw.github.io/tcat-wiki/tdei/portal/user-manual/dashboard/#api-key" target="_blank">API key</a> on the TCAT Wiki.</p>
 
 
       </google-codelab-step>
     
-      <google-codelab-step label="Open the setup notebook and add your key" duration="5">
+      <google-codelab-step label="Open the setup notebook and save your login" duration="5">
         <p><a href="https://colab.research.google.com/github/TaskarCenterAtUW/tdei-workshop/blob/main/notebooks/00_setup.ipynb" target="_blank"><paper-button class="colored" raised>Open the setup notebook in Colab</paper-button></a></p>
 <ol type="1">
 <li>Select <strong>File &gt; Save a copy in Drive</strong> so your changes are saved.</li>
 <li>In the left sidebar, select the <strong>key icon</strong> (Secrets).</li>
-<li>Select <strong>Add new secret</strong>.</li>
-<li>Set <strong>Name</strong> to <code>TDEI_API_KEY</code>.</li>
-<li>On your TDEI Dashboard, select <strong>Copy</strong> next to <strong>My API Key</strong>, then paste it into <strong>Value</strong>.</li>
-<li>Turn on <strong>Notebook access</strong> for this secret.</li>
+<li>Select <strong>Add new secret</strong>, then add these two:</li>
 </ol>
-<p>More about the key: <a href="https://taskarcenteratuw.github.io/tcat-wiki/tdei/portal/user-manual/dashboard/#api-key" target="_blank">API key</a> on the TCAT Wiki.</p>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Name</p>
+</td><td colspan="1" rowspan="1"><p>Value</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>TDEI_USERNAME</code></p>
+</td><td colspan="1" rowspan="1"><p>The email address you registered with</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>TDEI_PASSWORD</code></p>
+</td><td colspan="1" rowspan="1"><p>Your TDEI password</p>
+</td></tr>
+</table>
+<ol type="1" start="4">
+<li>Turn on <strong>Notebook access</strong> for both.</li>
+</ol>
+<p>You only do this once. The secrets are private to you, and the later notebooks can use them too.</p>
+<p>If you&#39;d rather not save your password, skip this. Each notebook then asks for your login when it connects, and again after a long break. It hides the password as you type.</p>
 
 
       </google-codelab-step>
     
-      <google-codelab-step label="Make your first API call" duration="5">
+      <google-codelab-step label="Make your first API calls" duration="7">
         <p>In the notebook, run the cells in order (select a cell and press <strong>Shift+Enter</strong>).</p>
 <ol type="1">
 <li><strong>Install the workshop helpers</strong> adds the small Python package the notebooks use.</li>
-<li><strong>Connect to TDEI</strong> reads <code>TDEI_API_KEY</code> from Secrets. It never prints the key.</li>
-<li><strong>First call</strong> asks TDEI for a list of datasets and shows how many it found, with a few names.</li>
+<li><strong>Sign in to the API</strong> sends your username and password to TDEI. TDEI replies with an <strong>access token</strong>, a temporary pass for your other calls.</li>
+<li><strong>Ask for datasets</strong> sends that token with a second call, and shows what TDEI returns.</li>
+<li><strong>Let the helper do it</strong> does both with one line. The later notebooks use this.</li>
 </ol>
-<p>When it works, you&#39;ll see a short table of datasets and a milestone message.</p>
+<p>The two calls look like this:</p>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Call</p>
+</td><td colspan="1" rowspan="1"><p>You send</p>
+</td><td colspan="1" rowspan="1"><p>You get</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>POST /authenticate</code></p>
+</td><td colspan="1" rowspan="1"><p>Your username and password</p>
+</td><td colspan="1" rowspan="1"><p>An access token</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>GET /datasets</code></p>
+</td><td colspan="1" rowspan="1"><p>The token, in the <code>Authorization</code> header</p>
+</td><td colspan="1" rowspan="1"><p>A list of datasets</p>
+</td></tr>
+</table>
+<p>Each call prints its address and a status code. <code>200</code> means it worked.</p>
+<p>An access token doesn&#39;t last long. The sign-in call also returns a <strong>refresh token</strong>, which the helper uses to get a new access token without sending your password again. After a longer break the refresh token runs out too, and the helper signs in again.</p>
+<p>When everything works, you&#39;ll see a short table of datasets and a milestone message.</p>
 
 
       </google-codelab-step>
@@ -163,11 +195,17 @@
 <tr><td colspan="1" rowspan="1"><p>What you see</p>
 </td><td colspan="1" rowspan="1"><p>What to do</p>
 </td></tr>
-<tr><td colspan="1" rowspan="1"><p><code>TDEI_API_KEY not found</code></p>
-</td><td colspan="1" rowspan="1"><p>Check the secret&#39;s name is exactly <code>TDEI_API_KEY</code> and that <strong>Notebook access</strong> is on.</p>
+<tr><td colspan="1" rowspan="1"><p>A box asking for your email or password</p>
+</td><td colspan="1" rowspan="1"><p>Colab can&#39;t read your secrets. Check that the names are exactly <code>TDEI_USERNAME</code> and <code>TDEI_PASSWORD</code> and that <strong>Notebook access</strong> is on, or type your login in the box.</p>
 </td></tr>
-<tr><td colspan="1" rowspan="1"><p><code>401</code></p>
-</td><td colspan="1" rowspan="1"><p>The key is wrong or incomplete. Copy it again from the Dashboard of the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a>.</p>
+<tr><td colspan="1" rowspan="1"><p><code>401</code> or <code>404</code> when you sign in</p>
+</td><td colspan="1" rowspan="1"><p>The username or password is wrong. Try the same login on the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a>.</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Any other error when you sign in</p>
+</td><td colspan="1" rowspan="1"><p>Check that you selected <strong>Verify My Email</strong> in the email from TDEI.</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>401</code> when you ask for datasets</p>
+</td><td colspan="1" rowspan="1"><p>Your token expired. Run the sign-in cell again. The later notebooks do this for you.</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p><code>403</code></p>
 </td><td colspan="1" rowspan="1"><p>Your account may not have the role this needs. Check <strong>Roles</strong> on the Dashboard, then tell a workshop helper.</p>
@@ -176,7 +214,7 @@
 </td><td colspan="1" rowspan="1"><p>Run the cell again. If it keeps failing, tell a workshop helper.</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p>Anything else</p>
-</td><td colspan="1" rowspan="1"><p>Copy the error message (never your key) into the workshop chat.</p>
+</td><td colspan="1" rowspan="1"><p>Copy the error message (never your password or token) into the workshop chat.</p>
 </td></tr>
 </table>
 
@@ -187,7 +225,7 @@
         <p>You have:</p>
 <ul>
 <li>A TDEI account and a project group</li>
-<li>An API key stored safely in Colab</li>
+<li>Your login saved safely in Colab</li>
 <li>A working connection to the TDEI API</li>
 </ul>
 <p>Next, in <strong>Module 1: Select</strong>, you&#39;ll choose the data you&#39;ll work with.</p>

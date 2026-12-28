@@ -17,7 +17,7 @@ Duration: 2:00
 
 ### What you need
 
-- Module 0 completed (TDEI account and API key in Colab Secrets)
+- Module 0 completed (TDEI account and login saved in Colab Secrets)
 
 ## <Step name: matches a notebook section>
 Duration: 5:00

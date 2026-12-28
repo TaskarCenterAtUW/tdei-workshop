@@ -22,7 +22,9 @@ Thanks for helping build the TDEI workshop. This guide keeps the modules consist
 ## Secrets
 
 - Never write a key, password or token in a notebook, codelab or commit.
-- Notebooks get the key only through `connect()` / `load_api_key()`, which read Colab Secrets.
+- Notebooks sign in only through `connect()` or `load_login()`, which read `TDEI_USERNAME` and `TDEI_PASSWORD` from Colab Secrets, or ask for them.
+- Never print the login or the access token.
+- Don't send an API key. TDEI rejects uploads and quality reports that come with one.
 - Clear all outputs before committing (Colab: **Edit > Clear all outputs**). `scripts/check_notebooks.py` reports any that are left.
 
 ## Values that change

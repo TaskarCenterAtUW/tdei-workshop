@@ -20,7 +20,7 @@ TDEI holds data from many places. In this module you learn to find datasets and 
 
 ### What you need
 
-- Module 0 completed (TDEI account and API key in Colab Secrets)
+- Module 0 completed (TDEI account and login saved in Colab Secrets)
 - Optional: the dataset you uploaded in Module 2
 
 ## Search for datasets

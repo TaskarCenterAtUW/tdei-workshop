@@ -20,7 +20,7 @@ In this module you choose the data you will work with in the next modules.
 
 ### What you need
 
-- Module 0 completed (TDEI account and API key in Colab Secrets)
+- Module 0 completed (TDEI account and login saved in Colab Secrets)
 - The Select notebook, which you open in Google Colab in the next step
 
 ## Open the notebook in Colab
@@ -32,7 +32,7 @@ You do the hands-on part of this module in a Google Colab notebook. Keep it open
 
 1. Select **File > Save a copy in Drive** so your changes are saved.
 2. Run the cells under **Setup** (select a cell and press **Shift+Enter**).
-3. If Colab asks for access to `TDEI_API_KEY`, select **Grant access**.
+3. If Colab asks for access to `TDEI_USERNAME` and `TDEI_PASSWORD`, select **Grant access**.
 
 You should see `Connected to TDEI production`. All three options in the next steps use this same notebook.
 

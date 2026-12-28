@@ -77,7 +77,7 @@ For writing style and screenshots, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 - Ask participants to keep the guide page and the notebook open side by side.
 - If someone gets stuck in Module 0, check the **Troubleshooting** step in the guide.
-- Remind people not to share their API key, even when they ask for help.
+- Remind people not to share their password, even when they ask for help.
 
 ### After
 
@@ -94,4 +94,5 @@ For writing style and screenshots, see [CONTRIBUTING.md](CONTRIBUTING.md).
 | OSM | OpenStreetMap, a free map of the world that anyone can edit |
 | Codelab | Another name for a guide page |
 | Project group | A team in TDEI. Every dataset belongs to one |
-| API key | A personal code that connects a notebook to TDEI. Treat it like a password |
+| Access token | A temporary pass TDEI gives a notebook after it signs in with a username and password |
+| API key | A personal code for reading TDEI data. It can't upload, so the workshop doesn't use it |
