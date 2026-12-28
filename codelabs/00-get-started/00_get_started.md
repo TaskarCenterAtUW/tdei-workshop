@@ -146,7 +146,7 @@ Duration: 2:00
 | What you see | What to do |
 | --- | --- |
 | A box asking for your email or password | Colab can't read your secrets. Check that the names are exactly `TDEI_USERNAME` and `TDEI_PASSWORD` and that **Notebook access** is on, or type your login in the box. |
-| `401` or `404` when you sign in | The username or password is wrong. Try the same login on the [TDEI Portal]({{PORTAL_URL}}). |
+| `400`, `401` or `404` when you sign in | The username or password is wrong. Try the same login on the [TDEI Portal]({{PORTAL_URL}}). |
 | Any other error when you sign in | Check that you selected **Verify My Email** in the email from TDEI. |
 | `401` when you ask for datasets | Your token expired. Run the sign-in cell again. The later notebooks do this for you. |
 | `403` | Your account may not have the role this needs. Check **Roles** on the Dashboard, then tell a workshop helper. |

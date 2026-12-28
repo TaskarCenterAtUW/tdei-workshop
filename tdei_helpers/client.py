@@ -31,7 +31,7 @@ class TDEIClient:
     def sign_in(self):
         """Get new tokens with the username and password. The login isn't kept afterwards."""
         response = requests.post(self.base_url + "/authenticate", json=load_login(), timeout=self.timeout)
-        if response.status_code in (401, 404):
+        if response.status_code in (400, 401, 404):  # 400: too short or simple to be a TDEI password
             raise TDEIError(
                 f"TDEI could not sign you in ({response.status_code}). Check your username and password. "
                 "They are the same as for the TDEI Portal. If you saved them in Colab Secrets, "
