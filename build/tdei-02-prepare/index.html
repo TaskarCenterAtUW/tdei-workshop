@@ -56,7 +56,7 @@
 <li><strong>Wait</strong>. Check on the job until it says it is finished.</li>
 <li><strong>Get the result</strong>, for example by downloading the output file.</li>
 </ol>
-<p>You can do this in the notebook or in the portal. In the notebook, you make each of these calls yourself for the first job. After that, a helper does it for you.</p>
+<p>You can do this in the notebook or in the portal. In the notebook, you make each of these calls yourself for the first job. After that, you still start each new kind of job yourself, and a helper waits for it to finish.</p>
 
 
       </google-codelab-step>
@@ -129,7 +129,7 @@
       <google-codelab-step label="Check your data with the validator" duration="5">
         <p>The validator checks that a dataset follows the OSW rules. Run the validator cell in the notebook.</p>
 <p>Data that came from the convert job should pass with no problems. If you bring your own OSW data, running the validator first is the quickest way to find what needs fixing.</p>
-<p>API: <code>POST /osw/validate</code></p>
+<p>API: <code>POST /osw/validate</code>. You send the OSW zip as <code>dataset</code> and get back a job ID.</p>
 <p><strong>TODO (workshop team):</strong> show what a failed validation looks like, using a small broken example file.</p>
 
 
@@ -199,7 +199,7 @@
 <p>Uploads often take about 3 minutes, but some take much longer. You can go on to the next step while you wait. When the job is <strong>Completed</strong>, your dataset appears under <strong>Datasets</strong>, on the <strong>My Project Datasets</strong> tab.</p>
 <h2 is-upgraded>Upload from code instead</h2>
 <p>The notebook has an optional cell that does the same through the API. Choose one way, or you&#39;ll upload the data twice.</p>
-<p>API: <code>POST /osw/upload/{tdei_project_group_id}/{tdei_service_id}</code></p>
+<p>API: <code>POST /osw/upload/{tdei_project_group_id}/{tdei_service_id}</code>. You send the OSW zip as <code>dataset</code> and a JSON file as <code>metadata</code>, and get back a job ID.</p>
 <p><strong>TODO (workshop team):</strong> create the workshop project group and service, and give participants the <code>data_generator</code> role before the workshop.</p>
 
 

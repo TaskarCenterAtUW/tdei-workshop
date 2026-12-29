@@ -77,6 +77,8 @@ The union job works on datasets that are already in TDEI, so both parts need to 
 
 This often takes about 3 minutes, but can take longer. If the workshop team gave you two dataset IDs, paste them into `SIDEWALKS_ID` and `CROSSINGS_ID` instead, and the upload is skipped.
 
+API: `POST /osw/upload/{tdei_project_group_id}/{tdei_service_id}`. You send the OSW zip as `dataset` and its description as `metadata`, and get back a job ID.
+
 **TODO (workshop team):**
 - Upload the workshop area's sidewalks and crossings in advance, and list their dataset IDs here as a backup
 - Confirm that `v0.3` is the right schema version for these files
@@ -96,7 +98,7 @@ The union only joins what you ask for. Without settings, it puts the two dataset
 
 Run the cell. It starts the job, waits for it to finish, and downloads the result as `combined_osw.zip`.
 
-API: `POST /osw/union` ([data services API docs]({{DATA_API_DOCS_URL}}))
+API: `POST /osw/union`. You send the two dataset IDs and the settings, and get back a job ID ([data services API docs]({{DATA_API_DOCS_URL}}))
 
 ## See the combined network
 Duration: 3:00

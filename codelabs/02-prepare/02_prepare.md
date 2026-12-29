@@ -37,7 +37,7 @@ Converting, validating and uploading can take a while, so TDEI runs them as **jo
 2. **Wait**. Check on the job until it says it is finished.
 3. **Get the result**, for example by downloading the output file.
 
-You can do this in the notebook or in the portal. In the notebook, you make each of these calls yourself for the first job. After that, a helper does it for you.
+You can do this in the notebook or in the portal. In the notebook, you make each of these calls yourself for the first job. After that, you still start each new kind of job yourself, and a helper waits for it to finish.
 
 ## Open the notebook in Colab
 Duration: 3:00
@@ -104,7 +104,7 @@ The validator checks that a dataset follows the OSW rules. Run the validator cel
 
 Data that came from the convert job should pass with no problems. If you bring your own OSW data, running the validator first is the quickest way to find what needs fixing.
 
-API: `POST /osw/validate`
+API: `POST /osw/validate`. You send the OSW zip as `dataset` and get back a job ID.
 
 **TODO (workshop team):** show what a failed validation looks like, using a small broken example file.
 
@@ -180,7 +180,7 @@ Uploads often take about 3 minutes, but some take much longer. You can go on to 
 
 The notebook has an optional cell that does the same through the API. Choose one way, or you'll upload the data twice.
 
-API: `POST /osw/upload/{tdei_project_group_id}/{tdei_service_id}`
+API: `POST /osw/upload/{tdei_project_group_id}/{tdei_service_id}`. You send the OSW zip as `dataset` and a JSON file as `metadata`, and get back a job ID.
 
 **TODO (workshop team):** create the workshop project group and service, and give participants the `data_generator` role before the workshop.
 

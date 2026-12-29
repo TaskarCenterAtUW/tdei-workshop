@@ -102,6 +102,7 @@
 <li>Run the next cell. It writes the metadata, uploads both files at the same time, and finds their new dataset IDs.</li>
 </ol>
 <p>This often takes about 3 minutes, but can take longer. If the workshop team gave you two dataset IDs, paste them into <code>SIDEWALKS_ID</code> and <code>CROSSINGS_ID</code> instead, and the upload is skipped.</p>
+<p>API: <code>POST /osw/upload/{tdei_project_group_id}/{tdei_service_id}</code>. You send the OSW zip as <code>dataset</code> and its description as <code>metadata</code>, and get back a job ID.</p>
 <p><strong>TODO (workshop team):</strong></p>
 <ul>
 <li>Upload the workshop area&#39;s sidewalks and crossings in advance, and list their dataset IDs here as a backup</li>
@@ -129,7 +130,7 @@
 </table>
 <p>The union only joins what you ask for. Without settings, it puts the two datasets side by side and joins nothing. The notebook uses TDEI&#39;s default rules, which work within half a meter.</p>
 <p>Run the cell. It starts the job, waits for it to finish, and downloads the result as <code>combined_osw.zip</code>.</p>
-<p>API: <code>POST /osw/union</code> (<a href="https://api-doc.tdei.us/" target="_blank">data services API docs</a>)</p>
+<p>API: <code>POST /osw/union</code>. You send the two dataset IDs and the settings, and get back a job ID (<a href="https://api-doc.tdei.us/" target="_blank">data services API docs</a>)</p>
 
 
       </google-codelab-step>
