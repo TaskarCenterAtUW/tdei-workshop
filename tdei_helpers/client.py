@@ -134,6 +134,25 @@ class TDEIClient:
             raise TDEIError(f"Job {job_id} did not complete: {record.get('message') or record}")
         return record
 
+    def validate_osw(self, files, project_group_id):
+        """Check OSW zip files with TDEI's validator. Raises TDEIError if any of them has a problem.
+
+        files is a dict such as {"sidewalks": "sidewalks_osw.zip"}.
+        """
+        jobs = {}
+        for kind, path in files.items():
+            with open(path, "rb") as f:
+                jobs[kind] = self.submit_job("/osw/validate", files={"dataset": f})
+        problems = []
+        for kind, job_id in jobs.items():
+            try:
+                self.run_job(job_id, project_group_id)
+                print(f"{kind}: passed")
+            except TDEIError as error:
+                problems.append(f"{kind}: {error}")
+        if problems:
+            raise TDEIError("Don't use these files yet. " + " ".join(problems))
+
     def download_job(self, job_id, filename):
         """Save a finished job's output file and return its name."""
         response = self.request("GET", f"/job/download/{job_id}", headers={"Accept": "*/*"})

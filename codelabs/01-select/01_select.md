@@ -10,13 +10,22 @@ authors: TDEI Workshop Team
 ## Overview
 Duration: 2:00
 
-In this module you choose the data you will work with in the next modules.
+In this module you get the data you'll work with in the next modules: **two separate datasets** for the same area, one with sidewalks and one with crossings. That is how many cities keep their data.
 
 ### What you'll do
 
 - Pick one of three options
-- Get the data for your option
-- Look at the data on a map
+- Get a sidewalks dataset and a crossings dataset
+- Look at both on a map
+
+### New words in this module
+
+| Word | What it means |
+| --- | --- |
+| **OpenStreetMap (OSM)** | A free map of the world that anyone can edit |
+| **[OpenSidewalks (OSW)]({{WIKI_URL}}/opensidewalks/)** | The format TDEI uses for sidewalks, crossings and other walking paths |
+| **Dataset** | One set of map data, such as the sidewalks in your area |
+| **Latitude and longitude** | Two numbers that mark a place on Earth, such as `48.7500, -122.4780` for downtown Bellingham, Washington |
 
 ### What you need
 
@@ -39,45 +48,61 @@ You should see `Connected to TDEI production`. All three options in the next ste
 ## Choose your option
 Duration: 3:00
 
-Everyone ends this module with a dataset for one area. How you get it depends on what you bring.
+Everyone ends this module with a sidewalks file and a crossings file for one small area, about 1 km across. How you get it depends on what you bring.
 
 | Option | Choose it if | What you do |
 | --- | --- | --- |
-| A. Bring your own dataset | You have your own sidewalk or pedestrian data | Use the copy the workshop team prepared from your files |
-| B. Explore one of ours | You want to start straight away | Use a dataset the workshop team prepared |
-| C. Pick an area from OSM | You have a place in mind, but no data | Get pedestrian data for it from OpenStreetMap (OSM) |
+| A. Bring your own datasets | You have your own sidewalks and crossings data | Add your two files to the notebook |
+| B. Explore ours | You want to start straight away | Use two datasets the workshop team prepared |
+| C. Pick an area from OSM | You have a place in mind, but no data | Get sidewalks and crossings for it from OpenStreetMap (OSM) |
 
 If you're not sure, choose **B**. You can try the others after the workshop.
 
-## Option A: Bring your own dataset
-Duration: 3:00
+## Option A: Bring your own datasets
+Duration: 5:00
 
-Before the workshop, you sent your data to the workshop team. They prepared a copy you can use in the next modules and shared it back with you.
+You need two files for the same area: one with sidewalks and one with crossings.
 
-1. Find the link the workshop team sent you.
-2. In the notebook, set `OPTION = "A"` and paste the link into `MY_DATA_URL`.
+### Check your file type
 
-**TODO (workshop team):**
-- How and by when participants send their data
-- Where the prepared copies are shared
+| Your files are | What to do |
+| --- | --- |
+| OSM (`.osm`, `.pbf` or `.xml`) | Ready to use |
+| OpenSidewalks (`.zip`) | Ready to use |
+| Anything else, such as a shapefile, GeoJSON or a spreadsheet | They need converting first. Ask a workshop helper, or see [Core Edges in OSW]({{WIKI_URL}}/opensidewalks/schema/core-edges-in-osw/) on the TCAT Wiki |
 
-## Option B: Explore one of ours
+If the workshop team prepared your files and sent you links, download both files to your computer first.
+
+### Add your files to the notebook
+
+1. In the notebook, set `OPTION = "A"` and run the cell.
+2. Select the **folder icon** in the left sidebar. The **Files** panel opens.
+3. Select the **upload icon** at the top of the panel, or drag your files onto the panel.
+4. Choose both files, and wait until both names appear in the list.
+5. In the cell under **Option A**, change `SIDEWALKS_FILE` and `CROSSINGS_FILE` to your file names. They must match the list exactly.
+6. Run the cell. It prints `Found` for each file.
+
+Colab deletes uploaded files when your session ends, so keep the copies on your computer. If you come back later, upload them again.
+
+**TODO (workshop team):** how and by when participants send data that needs converting, and where the prepared copies are shared.
+
+## Option B: Explore ours
 Duration: 2:00
 
 The workshop team prepared datasets you can use without bringing anything.
 
-1. In the notebook, set `OPTION = "B"`.
-2. Under **Option B**, choose a dataset from the list.
+1. In the notebook, set `OPTION = "B"` and run the cell.
+2. Run the cell under **Option B**. It downloads both datasets into the notebook and saves a copy of each to your computer. You need those copies in Module 2.
 
 **TODO (workshop team):**
-- Choose the city (candidates: Bellingham; see the OpenSidewalks datasets investigation)
-- Prepare each dataset in both OSM and OSW format, and save them in the repository's `data/` folder
+- Choose the areas (candidates: Bellingham; see the OpenSidewalks datasets investigation)
+- For each area, prepare two files, one with sidewalks and one with crossings, and save them in the repository's `data/` folder
 - List them here with the city, area and source
 
 ## Option C: Pick an area from OSM
 Duration: 8:00
 
-You get streets, sidewalks and crossings from OpenStreetMap with **Overpass**, a service that answers queries about OSM data. First you look at an area in the browser, then you download it.
+**OpenStreetMap (OSM)** is a free map of the world that anyone can edit. You get sidewalks and crossings from it with **Overpass**, a service that answers queries about OSM data. First you look at an area in the browser, then you download it.
 
 Keep the area small, about 1 km across, so the jobs in later modules finish quickly.
 
@@ -88,30 +113,36 @@ Keep the area small, about 1 km across, so the jobs in later modules finish quic
 
 ```
 [out:xml][timeout:60];
-(
-  way["highway"~"^(footway|path|pedestrian|steps|living_street|residential|service|unclassified|tertiary|secondary|primary)$"]({{bbox}});
-  node["kerb"]({{bbox}});
-);
+way["highway"="footway"]["footway"~"^(sidewalk|crossing)$"]({{bbox}});
 (._;>;);
 out meta;
 ```
 
-3. Select **Run**. The streets and footpaths appear on the map.
+3. Select **Run**. The sidewalks and crossings appear on the map.
 
-Check that sidewalks are drawn as their own lines next to the streets. Many places don't have them in OSM yet. If yours doesn't, try another area.
+Check that you see both: sidewalks along the streets, and crossings across them. Many places don't have them in OSM yet. If yours doesn't, try another area.
+
+How sidewalks and crossings are mapped in OSM: [OpenSidewalks in OpenStreetMap]({{WIKI_URL}}/opensidewalks/schema/osw-in-osm/) on the TCAT Wiki.
 
 ### Download it in the notebook
 
-The notebook runs the same query for you.
+The notebook asks for sidewalks and crossings separately, and saves two datasets.
 
 1. Find your area on [OpenStreetMap](https://www.openstreetmap.org/). The address bar ends with the zoom, latitude and longitude, for example `#map=17/48.7500/-122.4780`.
 2. In the notebook, set `OPTION = "C"`.
 3. Put the latitude and longitude in `AREA_CENTER`, for example `(48.7500, -122.4780)`.
-4. Run the cell. It saves `my_area.osm`, tells you how many sidewalks and crossings it found, and downloads a copy to your computer. You need that copy in Module 2.
+4. Run the cell. It saves `sidewalks.osm` and `crossings.osm`, tells you how many lines are in each, and downloads a copy of both to your computer. If your browser asks whether to allow several downloads, select **Allow**.
+
+You need both files in Module 2, so check that they're in your **Downloads** folder.
 
 ### Or download it from Overpass Turbo
 
-If the notebook download doesn't work, select **Export** in Overpass Turbo and download the **raw OSM data**. Rename the file to `my_area.osm`, upload it in Colab's **Files** panel, and leave `AREA_CENTER = None`.
+If the notebook download doesn't work, get the two files yourself:
+
+1. In the query above, change `"^(sidewalk|crossing)$"` to `"^sidewalk$"` and select **Run**.
+2. Select **Export** and download the **raw OSM data**. Rename the file to `sidewalks.osm`.
+3. Do the same with `"^crossing$"`, and name that file `crossings.osm`.
+4. In the notebook, set `OPTION = "A"` and follow **Option A** to add the two files.
 
 **TODO (workshop team):** add a screenshot of Overpass Turbo with the results.
 
@@ -121,17 +152,19 @@ Duration: 5:00
 Back in the notebook:
 
 1. Run the cell under **Choose your option**, then the cell for your option. You can skip the other two options.
-2. Run the cell under **Look at your data on a map**. It shows your data.
+2. Run the cell under **Look at your data on a map**. It shows both datasets: sidewalks in purple and crossings in orange.
 
-Zoom in and look at what is there: sidewalks, crossings, footpaths and roads.
+Use the layer control at the top right to turn each one off and on. They're two separate datasets, even though they share a map. Zoom in to a corner and see where they meet.
 
 When your data is converted to **OpenSidewalks (OSW)** in the next module, the map will look the same. OSW is a different format for the same data.
+
+What OSW is and why it exists: [OpenSidewalks]({{WIKI_URL}}/opensidewalks/) on the TCAT Wiki.
 
 **TODO (workshop team):** add a screenshot of the map.
 
 ## You're done
 Duration: 1:00
 
-**You picked your data.** You now have the data you'll work with in the next modules.
+**You picked your data.** You now have two datasets, `sidewalks.osm` and `crossings.osm`, or your own two files.
 
-Next, in **Module 2: Prepare**, you'll convert your data to OSW, check it and upload it to TDEI.
+Next, in **Module 2: Prepare**, you'll convert both datasets to OSW and check that they're valid.

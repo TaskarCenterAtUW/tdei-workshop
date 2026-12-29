@@ -15,6 +15,12 @@ Duration: 2:00
 - <outcome 1>
 - <outcome 2>
 
+### New words in this module
+
+| Word | What it means |
+| --- | --- |
+| **<TDEI or map term>** | <One plain sentence. Link the word to the TCAT Wiki if it has a page for it.> |
+
 ### What you need
 
 - Module 0 completed (TDEI account and login saved in Colab Secrets)

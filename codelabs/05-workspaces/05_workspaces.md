@@ -19,6 +19,14 @@ Automatic tools get you most of the way. People close the last gaps. In this mod
 - Make a mapping change with the Rapid editor
 - Save your changes
 
+### New words in this module
+
+| Word | What it means |
+| --- | --- |
+| **[Workspace]({{WIKI_URL}}/workspaces/)** | Your own copy of a dataset that you can edit in the browser |
+| **[Rapid]({{WIKI_URL}}/rapid/)** | The map editor inside TDEI Workspaces |
+| **[Export]({{WIKI_URL}}/workspaces/user-manual/export/)** | Send your edited copy back to TDEI as a new dataset, or save it as a file |
+
 ### What you need
 
 - A TDEI account (Module 0)
@@ -33,6 +41,8 @@ A **workspace** is a copy of a dataset you can edit in the browser. Your changes
 
 Workspaces use **Rapid**, an open source map editor.
 
+More about both: [Workspaces]({{WIKI_URL}}/workspaces/) on the TCAT Wiki.
+
 **TODO (workshop team):** add a short explanation of how workspaces fit with TDEI datasets, with a diagram or screenshot.
 
 ## Open TDEI Workspaces
@@ -40,6 +50,8 @@ Duration: 3:00
 
 1. Open TDEI Workspaces.
 2. Sign in with your TDEI account.
+
+The link and sign-in steps: [Open Workspaces]({{WIKI_URL}}/workspaces/user-manual/getting-started/#open-workspaces) on the TCAT Wiki.
 
 **TODO (workshop team):**
 - Add the Workspaces link
@@ -51,6 +63,8 @@ Duration: 5:00
 1. Create a new workspace.
 2. Choose the dataset to work on.
 3. Open the workspace in the editor.
+
+Every step: [Create a workspace from TDEI]({{WIKI_URL}}/workspaces/user-manual/create/#create-a-workspace-from-tdei) on the TCAT Wiki.
 
 **TODO (workshop team):** write the exact steps and add screenshots.
 
@@ -72,6 +86,8 @@ Other changes you can try:
 
 ## Save your changes
 Duration: 3:00
+
+When you're done editing, you can **export** the workspace: upload it to TDEI as a new dataset, or download it as a file. The steps: [Export a workspace]({{WIKI_URL}}/workspaces/user-manual/export/) on the TCAT Wiki.
 
 **TODO (workshop team):** explain how to save the changes and how they get back into TDEI as a new version of the dataset.
 
@@ -103,7 +119,7 @@ If you saved your login in Colab, open **Secrets** in any notebook and delete `T
 - [TDEI user management API docs]({{USER_API_DOCS_URL}})
 - [TDEI data services API docs]({{DATA_API_DOCS_URL}})
 - [OpenSidewalks schema](https://github.com/OpenSidewalks/OpenSidewalks-Schema)
-- [TCAT Wiki](https://taskarcenteratuw.github.io/tcat-wiki/)
+- [TCAT Wiki]({{WIKI_URL}}/)
 
 **TODO (workshop team):**
 - Decide what counts as finishing, for example completed convert, validate and upload jobs

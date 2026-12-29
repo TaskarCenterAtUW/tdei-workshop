@@ -30,13 +30,14 @@
                   feedback-link="">
     
       <google-codelab-step label="Overview" duration="3">
-        <p>Welcome to the TDEI developer workshop. In this first module you set up the working environment and install the required tools needed to complete the later modules.</p>
+        <p>Welcome to the TDEI developer workshop. You don&#39;t need to know anything about TDEI to start. We explain new words the first time they come up.</p>
+<p>In this first module you create an account and check that your code can talk to TDEI. The later modules build on that.</p>
 <p>You do the hands-on work in <strong>Google Colab</strong>, a free service that runs notebooks in your browser. A notebook is a page of text and code cells that you run one at a time. The code is already written, and there is nothing to install on your computer.</p>
 <h2 is-upgraded>What you&#39;ll do</h2>
 <ul>
 <li>Create a TDEI account and see your project group and role</li>
 <li>Save your TDEI login safely in Google Colab, outside your notebook</li>
-<li>Sign in to the TDEI API from code</li>
+<li>Sign in to TDEI from code</li>
 <li>Ask TDEI for a list of datasets</li>
 </ul>
 <h2 is-upgraded>What you need</h2>
@@ -51,32 +52,74 @@
 </td><td colspan="1" rowspan="1"><p>What you do</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p>0. Get started (this one)</p>
-</td><td colspan="1" rowspan="1"><p>Account, sign in from code, first API calls</p>
+</td><td colspan="1" rowspan="1"><p>Create your account and connect to TDEI from code</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p>1. Select</p>
-</td><td colspan="1" rowspan="1"><p>Bring your own data, explore one of ours, or pick an area from OSM</p>
+</td><td colspan="1" rowspan="1"><p>Get two datasets for one area, sidewalks and crossings, and see them on a map</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p>2. Prepare</p>
-</td><td colspan="1" rowspan="1"><p>Convert, validate and upload data to TDEI</p>
+</td><td colspan="1" rowspan="1"><p>Put your data in the format TDEI uses, check it for mistakes, and upload it</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p>3. Retrieve</p>
-</td><td colspan="1" rowspan="1"><p>Search for datasets and generate a quality report</p>
+</td><td colspan="1" rowspan="1"><p>Find data other people have shared, and check how good it is</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p>4. Apply</p>
-</td><td colspan="1" rowspan="1"><p>Split an area into sidewalks and crossings, then join them into one routable network</p>
+</td><td colspan="1" rowspan="1"><p>Join separate sidewalks and crossings into one network you can plan a route on</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p>5. Workspaces</p>
-</td><td colspan="1" rowspan="1"><p>Make mapping changes to a dataset in the browser</p>
+</td><td colspan="1" rowspan="1"><p>Fix the map by hand in your browser</p>
 </td></tr>
 </table>
 
 
       </google-codelab-step>
     
+      <google-codelab-step label="What is TDEI" duration="3">
+        <p>The <strong>Transportation Data Exchange Initiative (TDEI)</strong> is a shared home for data about how people get around, including people who use a wheelchair, a cane or another mobility aid. It is a project of the Taskar Center for Accessible Technology (TCAT) at the University of Washington.</p>
+<p>Most maps are made for drivers. They rarely say where the sidewalks are, how steep they are, or whether a curb has a ramp. Where that data exists, each city keeps it in its own way. TDEI brings it together in shared formats, so one app can work in many places.</p>
+<h2 is-upgraded>How data moves through TDEI</h2>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Step</p>
+</td><td colspan="1" rowspan="1"><p>What happens</p>
+</td><td colspan="1" rowspan="1"><p>Examples</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>1. Collect</p>
+</td><td colspan="1" rowspan="1"><p>People map sidewalks, crossings and curbs</p>
+</td><td colspan="1" rowspan="1"><p>Rapid, AVIV ScoutRoute</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>2. Share</p>
+</td><td colspan="1" rowspan="1"><p>TDEI checks the data, stores it, and lets you combine it with other data</p>
+</td><td colspan="1" rowspan="1"><p>TDEI Portal, TDEI API</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>3. Use</p>
+</td><td colspan="1" rowspan="1"><p>Apps and planners use it to plan routes and find gaps</p>
+</td><td colspan="1" rowspan="1"><p>AccessMap, Walksheds</p>
+</td></tr>
+</table>
+<p>This workshop is mostly about step 2. In Module 5 you try step 1.</p>
+<h2 is-upgraded>The data TDEI holds</h2>
+<ul>
+<li><strong>OpenSidewalks (OSW)</strong>: sidewalks, crossings, curbs and other walking paths. This workshop uses OSW.</li>
+<li><strong>GTFS-Pathways</strong>: how to get around inside a transit station.</li>
+<li><strong>GTFS-Flex</strong>: transit you book when you need it, instead of a bus on a fixed route.</li>
+</ul>
+<h2 is-upgraded>Ways to work with TDEI</h2>
+<ul>
+<li><strong>TDEI Portal</strong>: a website for managing data without code.</li>
+<li><strong>TDEI API</strong>: a way for your code to talk to TDEI. Your code sends a request, and TDEI sends back an answer.</li>
+<li><strong>TDEI Workspaces</strong>: a map editor in your browser.</li>
+</ul>
+<p>You use all three in this workshop.</p>
+<p>Want more? See <a href="https://taskarcenteratuw.github.io/tcat-wiki/tdei/#architecture" target="_blank">TDEI</a> on the TCAT Wiki, which has a diagram of how the tools fit together.</p>
+
+
+      </google-codelab-step>
+    
       <google-codelab-step label="Why this workshop: routability" duration="3">
         <p>Many cities publish <strong>sidewalks</strong> and <strong>crossings</strong> as two separate datasets. On their own, neither can be used to plan a walking route: a routing app can&#39;t tell which sidewalk connects to which crossing.</p>
-<p>TDEI (Transportation Data Exchange Initiative) helps fix that. It stores pedestrian data in one standard format, <strong>OpenSidewalks (OSW)</strong>, and runs jobs that convert, validate and combine data.</p>
-<p>Over the workshop you will take two separate datasets, find out what each one is missing, and combine them into a single network that can be routed on. That is what makes access analysis possible for people with different mobility needs.</p>
+<p>TDEI helps fix that. It stores pedestrian data in one standard format, OSW, and can convert data to that format, check it for mistakes, and combine it.</p>
+<p>Over the workshop you use two separate datasets, one with sidewalks and one with crossings. You check that both are valid, see what each one is missing, and combine them into a single network that can be routed on. That is what makes access analysis possible for people with different mobility needs.</p>
+<p>New to these ideas? <a href="https://taskarcenteratuw.github.io/tcat-wiki/#quick-concepts" target="_blank">Quick concepts</a> on the TCAT Wiki explains connected networks in a few minutes.</p>
 
 
       </google-codelab-step>
@@ -84,8 +127,8 @@
       <google-codelab-step label="Create your TDEI account" duration="5">
         <ol type="1">
 <li>Open the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a> and select <strong>Register Now</strong>.</li>
-<li>Fill in your details, agree to the terms and conditions, and select <strong>Create Account</strong>. Choose a password you don&#39;t use anywhere else, because you&#39;ll save it in Google Colab.</li>
-<li>Open the verification email from TDEI and select <strong>Verify My Email</strong>. Your code can&#39;t sign in until you do.</li>
+<li>Fill in your details, agree to the terms and conditions, and select <strong>Create Account</strong>. Choose a password you don&#39;t use anywhere else, because you&#39;ll save it in Google Colab. It needs at least 8 characters, with an uppercase letter, a lowercase letter, a number and a special character.</li>
+<li>Open the verification email from TDEI and select <strong>Verify My Email</strong>. It can take a few minutes, so check your spam folder too. Your code can&#39;t sign in until you do.</li>
 <li>Sign in to the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a> with <strong>TDEI Login</strong>.</li>
 </ol>
 <p>You&#39;re done when you see your <strong>Dashboard</strong>.</p>
@@ -94,28 +137,50 @@
 
       </google-codelab-step>
     
-      <google-codelab-step label="How TDEI is organized" duration="2">
-        <ul>
-<li><strong>Project group</strong>: a team, such as an agency or this workshop. Every dataset belongs to one.</li>
-<li><strong>Service</strong>: a place in a project group for one kind of data, such as OpenSidewalks. You upload data into a service.</li>
-<li><strong>Dataset</strong>: data you&#39;ve uploaded. Only your project group can see it until it&#39;s published.</li>
-<li><strong>Role</strong>: what you&#39;re allowed to do in a project group. To upload in this workshop, you need <code>data_generator</code>.</li>
-</ul>
-<p>More about roles and how TDEI fits together: <a href="https://taskarcenteratuw.github.io/tcat-wiki/tdei/" target="_blank">TDEI</a> on the TCAT Wiki.</p>
+      <google-codelab-step label="How TDEI is organized" duration="3">
+        <p>Many cities, agencies and teams use TDEI, so each one gets its own space. You&#39;ll see these four words in the portal and in the notebooks:</p>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Word</p>
+</td><td colspan="1" rowspan="1"><p>What it means</p>
+</td><td colspan="1" rowspan="1"><p>In this workshop</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>Project group</strong></p>
+</td><td colspan="1" rowspan="1"><p>A team&#39;s own space in TDEI, like a shared team folder. It holds the team&#39;s people and data.</p>
+</td><td colspan="1" rowspan="1"><p>Everyone shares one group. The workshop team adds you to it.</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>Role</strong></p>
+</td><td colspan="1" rowspan="1"><p>What you&#39;re allowed to do in a project group.</p>
+</td><td colspan="1" rowspan="1"><p>You need <code>data_generator</code>, which lets you upload data.</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>Service</strong></p>
+</td><td colspan="1" rowspan="1"><p>A section of a project group for one kind of data.</p>
+</td><td colspan="1" rowspan="1"><p>You upload into a service for sidewalk data.</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>Dataset</strong></p>
+</td><td colspan="1" rowspan="1"><p>One set of map data, such as a city&#39;s sidewalks. Only your project group can see it until it&#39;s published.</p>
+</td><td colspan="1" rowspan="1"><p>You make and upload your own.</p>
+</td></tr>
+</table>
+<p>For example, a city could have a <strong>project group</strong> with a <strong>service</strong> for sidewalk data. A mapper with the <code>data_generator</code> <strong>role</strong> uploads a <strong>dataset</strong> to it, called &#34;Sidewalks 2026&#34;.</p>
+<p>More about <a href="https://taskarcenteratuw.github.io/tcat-wiki/tdei/portal/user-manual/project-groups/#overview" target="_blank">project groups</a> and <a href="https://taskarcenteratuw.github.io/tcat-wiki/tdei/#roles" target="_blank">roles</a> on the TCAT Wiki.</p>
 
 
       </google-codelab-step>
     
-      <google-codelab-step label="Check your dashboard" duration="3">
-        <p>For this workshop, check these on your <strong>Dashboard</strong>:</p>
-<ul>
-<li><strong>Project Group</strong>: it should be the workshop group. If you belong to more than one group, choose it at the top right.</li>
-<li><strong>Roles</strong>: you need <code>data_generator</code>, which lets you upload data.</li>
-<li><strong>Project Id</strong>: you&#39;ll copy it into the notebooks in later modules.</li>
-</ul>
+      <google-codelab-step label="Check your project group and role" duration="4">
+        <p>Sign in to the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a>. The first page you see is your <strong>Dashboard</strong>. Check three things:</p>
+<ol type="1">
+<li><strong>Project Group:</strong> this is the team you&#39;re working in right now. It should be the workshop group. If it isn&#39;t, select the group name at the top right and choose the workshop group. The other portal pages then change to match.</li>
+<li><strong>Roles:</strong> this should include <code>data_generator</code>.</li>
+<li><strong>Project Id:</strong> this is a long code that identifies your project group. In later modules you copy it into the notebooks, so TDEI knows which team your code is working for. It isn&#39;t a secret.</li>
+</ol>
 <p class="image-container"><img alt="TDEI Portal Dashboard showing the project group, roles, project ID and hidden API key" src="img/e8241178bad786f7.png"></p>
-<p>If you see no project group, or your role isn&#39;t <code>data_generator</code>, tell a workshop helper in the chat.</p>
-<p>More about this screen: <a href="https://taskarcenteratuw.github.io/tcat-wiki/tdei/portal/user-manual/dashboard/#overview" target="_blank">Dashboard</a> on the TCAT Wiki.</p>
+<p>Your group name, role and ID will be different from the ones in this picture.</p>
+<h2 is-upgraded>No project group, or a different role?</h2>
+<p>That&#39;s normal for a new account. You can&#39;t add yourself, so tell a workshop helper. They either add you, using the email address you registered with, or give you a <strong>referral code</strong>. To use a code, select the user icon at the top right, then <strong>Join With Referral Code</strong>.</p>
+<p>You can still do the rest of this module while you wait.</p>
+<p>More about this screen: <a href="https://taskarcenteratuw.github.io/tcat-wiki/tdei/portal/user-manual/project-groups/#switching-project-groups" target="_blank">switching project groups</a> and <a href="https://taskarcenteratuw.github.io/tcat-wiki/tdei/portal/user-manual/dashboard/#join-with-referral-code" target="_blank">referral codes</a> on the TCAT Wiki.</p>
+<p><strong>TODO (workshop team):</strong> add the name of the workshop project group, and decide how people join it: added by a helper, or with a referral code.</p>
 
 
       </google-codelab-step>
@@ -208,7 +273,7 @@
 </td><td colspan="1" rowspan="1"><p>Your token expired. Run the sign-in cell again. The later notebooks do this for you.</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p><code>403</code></p>
-</td><td colspan="1" rowspan="1"><p>Your account may not have the role this needs. Check <strong>Roles</strong> on the Dashboard, then tell a workshop helper.</p>
+</td><td colspan="1" rowspan="1"><p>Your account may not have the role this needs. See the step <strong>Check your project group and role</strong>.</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p>Timeout or connection error</p>
 </td><td colspan="1" rowspan="1"><p>Run the cell again. If it keeps failing, tell a workshop helper.</p>
@@ -224,7 +289,7 @@
       <google-codelab-step label="You&#39;re ready" duration="1">
         <p>You have:</p>
 <ul>
-<li>A TDEI account and a project group</li>
+<li>A TDEI account, and a project group or a request to join one</li>
 <li>Your login saved safely in Colab</li>
 <li>A working connection to the TDEI API</li>
 </ul>

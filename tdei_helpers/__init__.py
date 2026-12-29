@@ -10,9 +10,10 @@ Typical use in a notebook:
 from .auth import load_login
 from .client import TDEIClient, TDEIError, connect
 from .config import api_url, load_config
-from .osw import extract_ways, label_pieces, read_osw
+from .files import check_files, save_to_computer
+from .osw import label_pieces, read_osw
 from .ui import milestone
 
 __all__ = ["connect", "TDEIClient", "TDEIError", "load_login", "api_url", "load_config", "milestone",
-           "extract_ways", "label_pieces", "read_osw"]
-__version__ = "0.4.0"
+           "check_files", "save_to_computer", "label_pieces", "read_osw"]
+__version__ = "0.5.0"

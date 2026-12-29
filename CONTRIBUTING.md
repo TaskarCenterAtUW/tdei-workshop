@@ -27,11 +27,17 @@ Thanks for helping build the TDEI workshop. This guide keeps the modules consist
 - Don't send an API key. TDEI rejects uploads and quality reports that come with one.
 - Clear all outputs before committing (Colab: **Edit > Clear all outputs**). `scripts/check_notebooks.py` reports any that are left.
 
+## Write for newcomers
+
+- Assume the reader has never heard of TDEI. Explain each new term in one plain sentence, under **New words in this module**.
+- When you ask for something from the portal, such as a Project Id, say what it is, where to find it and why it's needed.
+- Link to the TCAT Wiki for more detail. Nobody should have to leave the page to finish a step.
+
 ## Values that change
 
 - TDEI URLs and links live only in `tdei_helpers/config.yaml`.
 - Notebooks show the full API request the first time they use a call. After that, they can use the helper.
-- In codelab text, use tokens: `{{PORTAL_URL}}`, `{{USER_API_DOCS_URL}}`, `{{DATA_API_DOCS_URL}}`, `{{COLAB_BASE}}`.
+- In codelab text, use tokens: `{{WIKI_URL}}`, `{{PORTAL_URL}}`, `{{USER_API_DOCS_URL}}`, `{{DATA_API_DOCS_URL}}`, `{{COLAB_BASE}}`.
 - To change the GitHub org or freeze a release, run `scripts/release.py` (see [MAINTAINING.md](MAINTAINING.md)).
 
 ## Brand

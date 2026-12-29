@@ -30,18 +30,36 @@
                   feedback-link="">
     
       <google-codelab-step label="Overview" duration="2">
-        <p>This is the main part of the workshop. You take sidewalks and crossings that don&#39;t connect and join them into one network a routing app can use.</p>
+        <p>This is the main part of the workshop. You take your two datasets, sidewalks and crossings, that don&#39;t connect and join them into one network a routing app can use.</p>
 <h2 is-upgraded>What you&#39;ll do</h2>
 <ul>
-<li>Split your area into sidewalks and crossings</li>
+<li>Add your two datasets and validate them</li>
 <li>See why they can&#39;t be routed on separately</li>
 <li>Join them with a TDEI union job</li>
 <li>Measure the difference</li>
 </ul>
+<h2 is-upgraded>New words in this module</h2>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Word</p>
+</td><td colspan="1" rowspan="1"><p>What it means</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><a href="https://taskarcenteratuw.github.io/tcat-wiki/#quick-concepts" target="_blank"><strong>Network</strong></a></p>
+</td><td colspan="1" rowspan="1"><p>Lines that join end to end, so you can follow them from place to place</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>Routable</strong></p>
+</td><td colspan="1" rowspan="1"><p>Connected well enough that an app can plan a route on it</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><a href="https://taskarcenteratuw.github.io/tcat-wiki/tdei/portal/user-manual/jobs/dataset-union/" target="_blank"><strong>Union</strong></a></p>
+</td><td colspan="1" rowspan="1"><p>A TDEI job that joins two datasets into one</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><a href="https://taskarcenteratuw.github.io/tcat-wiki/tdei/portal/user-manual/services/#overview" target="_blank"><strong>Service</strong></a></p>
+</td><td colspan="1" rowspan="1"><p>The section of your project group that you upload one kind of data into</p>
+</td></tr>
+</table>
 <h2 is-upgraded>What you need</h2>
 <ul>
-<li><code>my_area_osw.zip</code>, the OSW file you made in Module 2</li>
-<li>The <code>data_generator</code> role in the workshop project group</li>
+<li><code>sidewalks_osw.zip</code> and <code>crossings_osw.zip</code>, the two OSW files you made in Module 2</li>
+<li>The <code>data_generator</code> role in the workshop project group, which lets you upload. Module 0 explains this in <strong>Check your project group and role</strong>.</li>
 </ul>
 
 
@@ -49,8 +67,9 @@
     
       <google-codelab-step label="Why separate datasets can&#39;t be routed on" duration="3">
         <p>Many cities keep <strong>sidewalks</strong> and <strong>crossings</strong> in two separate datasets. A routing app finds a path by moving along lines that are <strong>connected</strong>. If a crossing doesn&#39;t join the sidewalk, the path stops at the curb.</p>
+<p>A network you can plan a route on is called <strong>routable</strong>. More about how lines have to connect: <a href="https://taskarcenteratuw.github.io/tcat-wiki/opensidewalks/schema/#network-topologies" target="_blank">Network topologies</a> on the TCAT Wiki.</p>
 <p>So you can&#39;t plan a walking route, and you can&#39;t check whether an area works for someone using a wheelchair or a cane.</p>
-<p>In this module you recreate that problem with your own data, then fix it.</p>
+<p>In this module you see that problem in your own two datasets, then fix it.</p>
 
 
       </google-codelab-step>
@@ -59,29 +78,32 @@
         <p><a href="https://colab.research.google.com/github/TaskarCenterAtUW/tdei-workshop/blob/main/notebooks/04_apply.ipynb" target="_blank"><paper-button class="colored" raised>Open the Apply notebook in Colab</paper-button></a></p>
 <ol type="1">
 <li>Select <strong>File &gt; Save a copy in Drive</strong> so your changes are saved.</li>
-<li>Paste the <strong>Project Id</strong> from your TDEI Portal Dashboard into <code>PROJECT_GROUP_ID</code>, inside quotation marks.</li>
+<li>Paste the <strong>Project Id</strong> from your TDEI Portal Dashboard into <code>PROJECT_GROUP_ID</code>, inside quotation marks. It tells TDEI which team your code is working for.</li>
 <li>Run the cells under <strong>Setup</strong>. If Colab asks for access to <code>TDEI_USERNAME</code> and <code>TDEI_PASSWORD</code>, select <strong>Grant access</strong>.</li>
-<li>Open the <strong>Files</strong> panel on the left and upload <code>my_area_osw.zip</code>.</li>
 </ol>
 
 
       </google-codelab-step>
     
-      <google-codelab-step label="Split your data into sidewalks and crossings" duration="3">
-        <p>OSW labels every line, so you can pick out each kind by its tags:</p>
-<table>
-<tr><td colspan="1" rowspan="1"><p>Kind</p>
-</td><td colspan="1" rowspan="1"><p>Tags</p>
-</td></tr>
-<tr><td colspan="1" rowspan="1"><p>Sidewalk</p>
-</td><td colspan="1" rowspan="1"><p><code>highway=footway</code> and <code>footway=sidewalk</code></p>
-</td></tr>
-<tr><td colspan="1" rowspan="1"><p>Crossing</p>
-</td><td colspan="1" rowspan="1"><p><code>highway=footway</code> and <code>footway=crossing</code></p>
-</td></tr>
-</table>
-<p>Run the cell. It makes two new OSW files, <code>sidewalks.zip</code> and <code>crossings.zip</code>.</p>
-<p>If it finds no sidewalks or no crossings, your area doesn&#39;t have them as separate lines. Go back to Module 1 and pick another area.</p>
+      <google-codelab-step label="Add your datasets to the notebook" duration="3">
+        <p>You need the two files from Module 2, <code>sidewalks_osw.zip</code> and <code>crossings_osw.zip</code>. They should be in the <strong>Downloads</strong> folder on your computer.</p>
+<ol type="1">
+<li>Select the <strong>folder icon</strong> in the left sidebar. The <strong>Files</strong> panel opens.</li>
+<li>Select the <strong>upload icon</strong> at the top of the panel, or drag your files onto the panel.</li>
+<li>Choose both files, and wait until both names appear in the list.</li>
+<li>If your files have other names, change <code>SIDEWALKS_ZIP</code> and <code>CROSSINGS_ZIP</code> in the cell under <strong>Add your datasets here</strong>. They must match the list exactly.</li>
+<li>Run the cell. It prints <code>Found</code> for each file.</li>
+</ol>
+<p>If it says <code>Not found</code>, check that the upload finished and that the names match.</p>
+<p>Colab deletes uploaded files when your session ends, so keep the copies on your computer. If you come back later, upload them again.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Validate both datasets" duration="3">
+        <p>Always validate data before you use it, even if you did it before. A file may have changed, or you may have picked the wrong one.</p>
+<p>Run the cell under <strong>Validate both datasets</strong>. When it prints <code>Both datasets are ready to use</code>, go to the next step.</p>
+<p>If it stops with an error, it tells you which file has a problem and why. Go back to Module 2 to fix it, or ask a workshop helper. The upload and the union don&#39;t run until both files pass.</p>
 
 
       </google-codelab-step>
@@ -94,12 +116,13 @@
 
       </google-codelab-step>
     
-      <google-codelab-step label="Upload both parts to TDEI" duration="7">
-        <p>The union job works on datasets that are already in TDEI, so both parts need to be uploaded. In Module 2 you did this in the portal. This time you do it from code.</p>
+      <google-codelab-step label="Get both datasets into TDEI" duration="7">
+        <p>The union job works on datasets that are already in TDEI. You uploaded the sidewalks in the portal in Module 2. This time you upload the crossings from code.</p>
 <ol type="1">
-<li>In the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a>, select <strong>Services</strong> and copy the ID of the workshop&#39;s OSW service.</li>
-<li>Paste it into <code>SERVICE_ID</code> and run the cell.</li>
-<li>Run the next cell. It writes the metadata, uploads both files at the same time, and finds their new dataset IDs.</li>
+<li>If you uploaded your sidewalks in Module 2, paste that dataset&#39;s ID into <code>SIDEWALKS_ID</code>, inside quotation marks. To find it, open <strong>Datasets</strong> in the portal and select the copy icon next to <strong>Id</strong>. If you didn&#39;t, leave it as <code>None</code>.</li>
+<li>In the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a>, select <strong>Services</strong> and copy the ID of the workshop&#39;s OSW service. Where to find it: <a href="https://taskarcenteratuw.github.io/tcat-wiki/tdei/portal/user-manual/services/#overview" target="_blank">Services</a> on the TCAT Wiki.</li>
+<li>Paste it into <code>SERVICE_ID</code>, inside quotation marks, and run the cell. It tells TDEI where to put your data.</li>
+<li>Run the next cell. It writes the metadata, uploads every dataset that has no ID yet, and finds the new dataset IDs.</li>
 </ol>
 <p>This often takes about 3 minutes, but can take longer. If the workshop team gave you two dataset IDs, paste them into <code>SIDEWALKS_ID</code> and <code>CROSSINGS_ID</code> instead, and the upload is skipped.</p>
 <p>API: <code>POST /osw/upload/{tdei_project_group_id}/{tdei_service_id}</code>. You send the OSW zip as <code>dataset</code> and its description as <code>metadata</code>, and get back a job ID.</p>
@@ -131,6 +154,7 @@
 <p>The union only joins what you ask for. Without settings, it puts the two datasets side by side and joins nothing. The notebook uses TDEI&#39;s default rules, which work within half a meter.</p>
 <p>Run the cell. It starts the job, waits for it to finish, and downloads the result as <code>combined_osw.zip</code>.</p>
 <p>API: <code>POST /osw/union</code>. You send the two dataset IDs and the settings, and get back a job ID (<a href="https://api-doc.tdei.us/" target="_blank">data services API docs</a>)</p>
+<p>More about this job: <a href="https://taskarcenteratuw.github.io/tcat-wiki/tdei/portal/user-manual/jobs/dataset-union/" target="_blank">Dataset Union</a> on the TCAT Wiki. That page describes the form in the portal, so its settings differ from the ones here.</p>
 
 
       </google-codelab-step>
@@ -150,7 +174,7 @@
 </ul>
 <p><strong>TODO (workshop team):</strong> add a screenshot of the table from the workshop area.</p>
 <h2 is-upgraded>Real data is harder</h2>
-<p>Your two parts came from the same map, so they fit together exactly. Data from two different sources rarely does: lines are a little off, and some gaps are too wide to join automatically. You can change the distances and rules in <code>UNION_CONFIG</code> for that.</p>
+<p>If you used Option C in Module 1, both datasets come from OpenStreetMap, so most crossings end exactly where a sidewalk does. Data from two different sources rarely fits that well: lines are a little off, and some gaps are too wide to join automatically. You can change the distances and rules in <code>UNION_CONFIG</code> for that.</p>
 
 
       </google-codelab-step>

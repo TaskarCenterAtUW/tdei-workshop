@@ -1,4 +1,4 @@
-summary: Split an area into sidewalks and crossings, join them into one network you can route on, and measure the difference.
+summary: Join a sidewalks dataset and a crossings dataset into one network you can route on, and measure the difference.
 id: tdei-04-apply
 categories: tdei, opensidewalks, routability
 environments: Web
@@ -10,28 +10,39 @@ authors: TDEI Workshop Team
 ## Overview
 Duration: 2:00
 
-This is the main part of the workshop. You take sidewalks and crossings that don't connect and join them into one network a routing app can use.
+This is the main part of the workshop. You take your two datasets, sidewalks and crossings, that don't connect and join them into one network a routing app can use.
 
 ### What you'll do
 
-- Split your area into sidewalks and crossings
+- Add your two datasets and validate them
 - See why they can't be routed on separately
 - Join them with a TDEI union job
 - Measure the difference
 
+### New words in this module
+
+| Word | What it means |
+| --- | --- |
+| **[Network]({{WIKI_URL}}/#quick-concepts)** | Lines that join end to end, so you can follow them from place to place |
+| **Routable** | Connected well enough that an app can plan a route on it |
+| **[Union]({{WIKI_URL}}/tdei/portal/user-manual/jobs/dataset-union/)** | A TDEI job that joins two datasets into one |
+| **[Service]({{WIKI_URL}}/tdei/portal/user-manual/services/#overview)** | The section of your project group that you upload one kind of data into |
+
 ### What you need
 
-- `my_area_osw.zip`, the OSW file you made in Module 2
-- The `data_generator` role in the workshop project group
+- `sidewalks_osw.zip` and `crossings_osw.zip`, the two OSW files you made in Module 2
+- The `data_generator` role in the workshop project group, which lets you upload. Module 0 explains this in **Check your project group and role**.
 
 ## Why separate datasets can't be routed on
 Duration: 3:00
 
 Many cities keep **sidewalks** and **crossings** in two separate datasets. A routing app finds a path by moving along lines that are **connected**. If a crossing doesn't join the sidewalk, the path stops at the curb.
 
+A network you can plan a route on is called **routable**. More about how lines have to connect: [Network topologies]({{WIKI_URL}}/opensidewalks/schema/#network-topologies) on the TCAT Wiki.
+
 So you can't plan a walking route, and you can't check whether an area works for someone using a wheelchair or a cane.
 
-In this module you recreate that problem with your own data, then fix it.
+In this module you see that problem in your own two datasets, then fix it.
 
 ## Open the notebook in Colab
 Duration: 3:00
@@ -39,23 +50,32 @@ Duration: 3:00
 <button>[Open the Apply notebook in Colab]({{COLAB_BASE}}/notebooks/04_apply.ipynb)</button>
 
 1. Select **File > Save a copy in Drive** so your changes are saved.
-2. Paste the **Project Id** from your TDEI Portal Dashboard into `PROJECT_GROUP_ID`, inside quotation marks.
+2. Paste the **Project Id** from your TDEI Portal Dashboard into `PROJECT_GROUP_ID`, inside quotation marks. It tells TDEI which team your code is working for.
 3. Run the cells under **Setup**. If Colab asks for access to `TDEI_USERNAME` and `TDEI_PASSWORD`, select **Grant access**.
-4. Open the **Files** panel on the left and upload `my_area_osw.zip`.
 
-## Split your data into sidewalks and crossings
+## Add your datasets to the notebook
 Duration: 3:00
 
-OSW labels every line, so you can pick out each kind by its tags:
+You need the two files from Module 2, `sidewalks_osw.zip` and `crossings_osw.zip`. They should be in the **Downloads** folder on your computer.
 
-| Kind | Tags |
-| --- | --- |
-| Sidewalk | `highway=footway` and `footway=sidewalk` |
-| Crossing | `highway=footway` and `footway=crossing` |
+1. Select the **folder icon** in the left sidebar. The **Files** panel opens.
+2. Select the **upload icon** at the top of the panel, or drag your files onto the panel.
+3. Choose both files, and wait until both names appear in the list.
+4. If your files have other names, change `SIDEWALKS_ZIP` and `CROSSINGS_ZIP` in the cell under **Add your datasets here**. They must match the list exactly.
+5. Run the cell. It prints `Found` for each file.
 
-Run the cell. It makes two new OSW files, `sidewalks.zip` and `crossings.zip`.
+If it says `Not found`, check that the upload finished and that the names match.
 
-If it finds no sidewalks or no crossings, your area doesn't have them as separate lines. Go back to Module 1 and pick another area.
+Colab deletes uploaded files when your session ends, so keep the copies on your computer. If you come back later, upload them again.
+
+## Validate both datasets
+Duration: 3:00
+
+Always validate data before you use it, even if you did it before. A file may have changed, or you may have picked the wrong one.
+
+Run the cell under **Validate both datasets**. When it prints `Both datasets are ready to use`, go to the next step.
+
+If it stops with an error, it tells you which file has a problem and why. Go back to Module 2 to fix it, or ask a workshop helper. The upload and the union don't run until both files pass.
 
 ## See the gaps
 Duration: 3:00
@@ -66,14 +86,15 @@ With crossings turned off, every block is an island. The notebook counts these *
 
 On the map, the lines may look as if they touch. They still aren't connected, because each dataset has its own copy of the point where they meet.
 
-## Upload both parts to TDEI
+## Get both datasets into TDEI
 Duration: 7:00
 
-The union job works on datasets that are already in TDEI, so both parts need to be uploaded. In Module 2 you did this in the portal. This time you do it from code.
+The union job works on datasets that are already in TDEI. You uploaded the sidewalks in the portal in Module 2. This time you upload the crossings from code.
 
-1. In the [TDEI Portal]({{PORTAL_URL}}), select **Services** and copy the ID of the workshop's OSW service.
-2. Paste it into `SERVICE_ID` and run the cell.
-3. Run the next cell. It writes the metadata, uploads both files at the same time, and finds their new dataset IDs.
+1. If you uploaded your sidewalks in Module 2, paste that dataset's ID into `SIDEWALKS_ID`, inside quotation marks. To find it, open **Datasets** in the portal and select the copy icon next to **Id**. If you didn't, leave it as `None`.
+2. In the [TDEI Portal]({{PORTAL_URL}}), select **Services** and copy the ID of the workshop's OSW service. Where to find it: [Services]({{WIKI_URL}}/tdei/portal/user-manual/services/#overview) on the TCAT Wiki.
+3. Paste it into `SERVICE_ID`, inside quotation marks, and run the cell. It tells TDEI where to put your data.
+4. Run the next cell. It writes the metadata, uploads every dataset that has no ID yet, and finds the new dataset IDs.
 
 This often takes about 3 minutes, but can take longer. If the workshop team gave you two dataset IDs, paste them into `SIDEWALKS_ID` and `CROSSINGS_ID` instead, and the upload is skipped.
 
@@ -100,6 +121,8 @@ Run the cell. It starts the job, waits for it to finish, and downloads the resul
 
 API: `POST /osw/union`. You send the two dataset IDs and the settings, and get back a job ID ([data services API docs]({{DATA_API_DOCS_URL}}))
 
+More about this job: [Dataset Union]({{WIKI_URL}}/tdei/portal/user-manual/jobs/dataset-union/) on the TCAT Wiki. That page describes the form in the portal, so its settings differ from the ones here.
+
 ## See the combined network
 Duration: 3:00
 
@@ -119,7 +142,7 @@ A map shows the change. Numbers prove it. The last table compares sidewalks alon
 
 ### Real data is harder
 
-Your two parts came from the same map, so they fit together exactly. Data from two different sources rarely does: lines are a little off, and some gaps are too wide to join automatically. You can change the distances and rules in `UNION_CONFIG` for that.
+If you used Option C in Module 1, both datasets come from OpenStreetMap, so most crossings end exactly where a sidewalk does. Data from two different sources rarely fits that well: lines are a little off, and some gaps are too wide to join automatically. You can change the distances and rules in `UNION_CONFIG` for that.
 
 ## You're done
 Duration: 1:00

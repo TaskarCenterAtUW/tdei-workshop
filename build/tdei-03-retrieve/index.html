@@ -37,6 +37,27 @@
 <li>Compare versions and metadata</li>
 <li>Generate a quality report for a dataset and read it</li>
 </ul>
+<h2 is-upgraded>New words in this module</h2>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Word</p>
+</td><td colspan="1" rowspan="1"><p>What it means</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>Released</strong></p>
+</td><td colspan="1" rowspan="1"><p>Published, so everyone who uses TDEI can see it</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>Version</strong></p>
+</td><td colspan="1" rowspan="1"><p>One edition of a dataset. A newer version usually has fixes or newer data</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>Bounding box (</strong><strong><code>bbox</code></strong><strong>)</strong></p>
+</td><td colspan="1" rowspan="1"><p>A rectangle on the map, used to search one area</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><a href="https://taskarcenteratuw.github.io/tcat-wiki/tdei/portal/user-manual/jobs/quality-report/" target="_blank"><strong>Quality report</strong></a></p>
+</td><td colspan="1" rowspan="1"><p>A check TDEI runs to show how complete and useful a dataset is</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><a href="https://taskarcenteratuw.github.io/tcat-wiki/#quick-concepts" target="_blank"><strong>Point of interest (POI)</strong></a></p>
+</td><td colspan="1" rowspan="1"><p>A place people want to get to, such as a bus stop or a clinic</p>
+</td></tr>
+</table>
 <h2 is-upgraded>What you need</h2>
 <ul>
 <li>Module 0 completed (TDEI account and login saved in Colab Secrets)</li>
@@ -48,7 +69,7 @@
     
       <google-codelab-step label="Search for datasets" duration="5">
         <p><a href="https://colab.research.google.com/github/TaskarCenterAtUW/tdei-workshop/blob/main/notebooks/03_retrieve.ipynb" target="_blank"><paper-button class="colored" raised>Open the Retrieve notebook in Colab</paper-button></a></p>
-<p>In the notebook&#39;s <strong>Setup</strong> section, paste the <strong>Project Id</strong> from your TDEI Portal Dashboard into <code>PROJECT_GROUP_ID</code>. TDEI needs it to show you the status of your jobs.</p>
+<p>In the notebook&#39;s <strong>Setup</strong> section, paste the <strong>Project Id</strong> from your TDEI Portal Dashboard into <code>PROJECT_GROUP_ID</code>. It&#39;s the code for your project group, your team&#39;s space in TDEI. TDEI needs it to show you the status of your jobs.</p>
 <p>You can search in several ways. Text searches match part of a value, so <code>seattle</code> also finds <code>Seattle Sidewalks 2024</code>.</p>
 <table>
 <tr><td colspan="1" rowspan="1"><p>Search by</p>
@@ -73,6 +94,7 @@
 </td></tr>
 </table>
 <p>You see every <strong>released</strong> dataset, plus pre-release datasets in your own project group.</p>
+<p>You can search in the portal too: see <a href="https://taskarcenteratuw.github.io/tcat-wiki/tdei/portal/user-manual/datasets/#filtering-datasets" target="_blank">Filtering datasets</a> on the TCAT Wiki.</p>
 <p>API: <code>GET /datasets</code> (<a href="https://api-doc.tdei.us/" target="_blank">data services API docs</a>)</p>
 <p><strong>TODO (workshop team):</strong> confirm the <code>bbox</code> format and add a bounding box for the workshop city.</p>
 
@@ -93,13 +115,13 @@
       </google-codelab-step>
     
       <google-codelab-step label="Generate a quality report" duration="5">
-        <p>The <strong>quality report</strong> job checks a dataset and summarizes how complete and usable it is. It can also look at how well the network reaches places people need to get to, such as transit stops, healthcare and schools.</p>
+        <p>The <strong>quality report</strong> job checks a dataset and summarizes how complete and usable it is. It can also look at how well the network reaches places people need to get to, such as transit stops, healthcare and schools. These places are called points of interest (POIs).</p>
 <ol type="1">
 <li>Choose a dataset ID from your search.</li>
 <li>Choose the kinds of places to include, or leave the list empty to include all of them.</li>
 <li>Submit the job and wait for it to finish.</li>
 </ol>
-<p>You can run one quality report at a time.</p>
+<p>You can run one quality report at a time. It has many steps, and the portal shows how far it has got: see <a href="https://taskarcenteratuw.github.io/tcat-wiki/tdei/portal/user-manual/jobs/quality-report/#tracking-progress" target="_blank">Tracking progress</a> on the TCAT Wiki.</p>
 <p>API: <code>POST /osw/quality-report/{tdei_dataset_id}</code>, with optional <code>poi_types</code> such as <code>transit</code>, <code>healthcare</code> and <code>education</code></p>
 <p><strong>TODO (workshop team):</strong></p>
 <ul>
@@ -123,7 +145,7 @@
     
       <google-codelab-step label="You&#39;re done" duration="1">
         <p><strong>You found the right data.</strong> You can now search TDEI and judge which dataset to trust.</p>
-<p>Next, in <strong>Module 4: Apply</strong>, you&#39;ll split an area into sidewalks and crossings, then join them into one network you can route on.</p>
+<p>Next, in <strong>Module 4: Apply</strong>, you&#39;ll use your sidewalks and crossings datasets, and join them into one network you can route on.</p>
 
 
       </google-codelab-step>

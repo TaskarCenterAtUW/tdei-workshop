@@ -18,6 +18,16 @@ TDEI holds data from many places. In this module you learn to find datasets and 
 - Compare versions and metadata
 - Generate a quality report for a dataset and read it
 
+### New words in this module
+
+| Word | What it means |
+| --- | --- |
+| **Released** | Published, so everyone who uses TDEI can see it |
+| **Version** | One edition of a dataset. A newer version usually has fixes or newer data |
+| **Bounding box (`bbox`)** | A rectangle on the map, used to search one area |
+| **[Quality report]({{WIKI_URL}}/tdei/portal/user-manual/jobs/quality-report/)** | A check TDEI runs to show how complete and useful a dataset is |
+| **[Point of interest (POI)]({{WIKI_URL}}/#quick-concepts)** | A place people want to get to, such as a bus stop or a clinic |
+
 ### What you need
 
 - Module 0 completed (TDEI account and login saved in Colab Secrets)
@@ -28,7 +38,7 @@ Duration: 5:00
 
 <button>[Open the Retrieve notebook in Colab]({{COLAB_BASE}}/notebooks/03_retrieve.ipynb)</button>
 
-In the notebook's **Setup** section, paste the **Project Id** from your TDEI Portal Dashboard into `PROJECT_GROUP_ID`. TDEI needs it to show you the status of your jobs.
+In the notebook's **Setup** section, paste the **Project Id** from your TDEI Portal Dashboard into `PROJECT_GROUP_ID`. It's the code for your project group, your team's space in TDEI. TDEI needs it to show you the status of your jobs.
 
 You can search in several ways. Text searches match part of a value, so `seattle` also finds `Seattle Sidewalks 2024`.
 
@@ -40,6 +50,8 @@ You can search in several ways. Text searches match part of a value, so `seattle
 | Data type | `data_type` | `osw` |
 
 You see every **released** dataset, plus pre-release datasets in your own project group.
+
+You can search in the portal too: see [Filtering datasets]({{WIKI_URL}}/tdei/portal/user-manual/datasets/#filtering-datasets) on the TCAT Wiki.
 
 API: `GET /datasets` ([data services API docs]({{DATA_API_DOCS_URL}}))
 
@@ -60,13 +72,13 @@ A dataset can have several **versions**. Usually the latest one is the best, but
 ## Generate a quality report
 Duration: 5:00
 
-The **quality report** job checks a dataset and summarizes how complete and usable it is. It can also look at how well the network reaches places people need to get to, such as transit stops, healthcare and schools.
+The **quality report** job checks a dataset and summarizes how complete and usable it is. It can also look at how well the network reaches places people need to get to, such as transit stops, healthcare and schools. These places are called points of interest (POIs).
 
 1. Choose a dataset ID from your search.
 2. Choose the kinds of places to include, or leave the list empty to include all of them.
 3. Submit the job and wait for it to finish.
 
-You can run one quality report at a time.
+You can run one quality report at a time. It has many steps, and the portal shows how far it has got: see [Tracking progress]({{WIKI_URL}}/tdei/portal/user-manual/jobs/quality-report/#tracking-progress) on the TCAT Wiki.
 
 API: `POST /osw/quality-report/{tdei_dataset_id}`, with optional `poi_types` such as `transit`, `healthcare` and `education`
 
@@ -88,4 +100,4 @@ Duration: 1:00
 
 **You found the right data.** You can now search TDEI and judge which dataset to trust.
 
-Next, in **Module 4: Apply**, you'll split an area into sidewalks and crossings, then join them into one network you can route on.
+Next, in **Module 4: Apply**, you'll use your sidewalks and crossings datasets, and join them into one network you can route on.

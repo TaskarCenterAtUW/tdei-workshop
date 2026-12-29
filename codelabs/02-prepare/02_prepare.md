@@ -1,4 +1,4 @@
-summary: Convert your data to OpenSidewalks, check it with the validator, and upload it to TDEI.
+summary: Convert your sidewalks and crossings to OpenSidewalks, check both with the validator, and upload data to TDEI.
 id: tdei-02-prepare
 categories: tdei, opensidewalks
 environments: Web
@@ -12,19 +12,32 @@ Duration: 2:00
 
 TDEI stores pedestrian data in one format: **OpenSidewalks (OSW)**. In this module you get your data into that format and into TDEI.
 
+OSW describes walking paths as a **network**. **Edges** are the lines you travel along, such as a sidewalk or a crossing. **Nodes** are the points where edges meet, such as a curb. More about the format: [OpenSidewalks Schema]({{WIKI_URL}}/opensidewalks/schema/#entity-categories) on the TCAT Wiki.
+
 You use both ways of working with TDEI: a **notebook**, which calls the API, and the **TDEI Portal** in your browser. They use the same system, so work you start in one shows up in the other.
 
 ### What you'll do
 
-- Convert OSM data to OSW in the notebook
-- Find that same job in the portal
-- Check the OSW data with the validator
-- Upload it to TDEI in the portal
+- Add your two datasets, sidewalks and crossings, to the notebook
+- Convert both to OSW, and find those jobs in the portal
+- Check both with the validator before you use them
+- Upload the sidewalks to TDEI in the portal
+
+### New words in this module
+
+| Word | What it means |
+| --- | --- |
+| **[Job]({{WIKI_URL}}/tdei/portal/user-manual/jobs/#overview)** | A task TDEI runs for you in the background, such as converting a file |
+| **Convert** | Change a file from one format to another. Here, from OSM to OSW |
+| **Validate** | Check a file for mistakes, such as a sidewalk with a missing end point |
+| **[Service]({{WIKI_URL}}/tdei/portal/user-manual/services/#overview)** | The section of your project group that you upload one kind of data into |
+| **Metadata** | Information about your data, such as who collected it and when |
+| **Pre-release** | Uploaded but not published, so only your project group can see it |
 
 ### What you need
 
-- Module 1 completed (you have data for one area)
-- The `data_generator` role in the workshop project group, which lets you upload. Check **Roles** on your Dashboard in the [TDEI Portal]({{PORTAL_URL}}). If it isn't there, tell a workshop helper.
+- Your two files from Module 1: `sidewalks.osm` and `crossings.osm`, or your own two files
+- The `data_generator` role in the workshop project group, which lets you upload. Module 0 explains this in **Check your project group and role**. If you don't have it, tell a workshop helper.
 
 **TODO (workshop team):** confirm with TCAT whether Module 3: Retrieve should come before this module.
 
@@ -37,6 +50,8 @@ Converting, validating and uploading can take a while, so TDEI runs them as **jo
 2. **Wait**. Check on the job until it says it is finished.
 3. **Get the result**, for example by downloading the output file.
 
+The kinds of jobs you can run: [Job types]({{WIKI_URL}}/tdei/portal/user-manual/jobs/#job-types) on the TCAT Wiki.
+
 You can do this in the notebook or in the portal. In the notebook, you make each of these calls yourself for the first job. After that, you still start each new kind of job yourself, and a helper waits for it to finish.
 
 ## Open the notebook in Colab
@@ -45,22 +60,37 @@ Duration: 3:00
 <button>[Open the Prepare notebook in Colab]({{COLAB_BASE}}/notebooks/02_prepare.ipynb)</button>
 
 1. Select **File > Save a copy in Drive** so your changes are saved.
-2. In the TDEI Portal, make sure the workshop project group is selected at the top right, then copy the **Project Id** from the Dashboard.
+2. In the TDEI Portal, make sure the workshop project group (your team's space in TDEI) is selected at the top right. Then copy the **Project Id** from the Dashboard.
 3. In the notebook, paste it into `PROJECT_GROUP_ID`, inside quotation marks.
-4. Run the cells under **Setup**. If Colab asks for access to `TDEI_USERNAME` and `TDEI_PASSWORD`, select **Grant access**.
+4. Run the cells under **Setup** (select a cell and press **Shift+Enter**). If Colab asks for access to `TDEI_USERNAME` and `TDEI_PASSWORD`, select **Grant access**.
 
-The Project Id is not a secret. Your password is, so it stays in Colab Secrets. Never type it into a notebook cell.
+The Project Id tells TDEI which team your code is working for. It is not a secret. Your password is, so it stays in Colab Secrets. Never type it into a notebook cell.
+
+## Add your datasets to the notebook
+Duration: 3:00
+
+Each notebook starts empty, so you add your two files again here.
+
+1. Select the **folder icon** in the left sidebar. The **Files** panel opens.
+2. Select the **upload icon** at the top of the panel, or drag your files onto the panel.
+3. Choose both files, and wait until both names appear in the list.
+4. If your files have other names, change `SIDEWALKS_FILE` and `CROSSINGS_FILE` in the cell under **Add your datasets here**. They must match the list exactly.
+5. Run the cell. It prints `Found` for each file.
+
+If it says `Not found`, check that the upload finished and that the names match.
+
+Colab deletes uploaded files when your session ends, so keep the copies on your computer. If you come back later, upload them again.
 
 ## Convert OSM to OSW
 Duration: 5:00
 
-If your data is already OSW, skip to **Download the result**.
+You have two datasets, so TDEI runs two jobs. They stay separate the whole time.
 
-1. In Colab, open the **Files** panel on the left and upload your OSM file (`.osm`, `.pbf` or `.xml`). If you chose Option C in Module 1, this is `my_area.osm`.
-2. Put the file name in `OSM_FILE`.
-3. **Start the job:** run the cell. TDEI replies with `202`, which means it accepted the job, and a job ID. Note the ID: you need it in the next step.
-4. **Check on the job:** run the next cell a few times and watch the status.
-5. **Wait for it to finish:** run the last cell. It keeps checking until the status is `COMPLETED`.
+1. **Start the jobs:** run the cell. For each file, TDEI replies with `202`, which means it accepted the job, and a job ID. Note the IDs: you need them in the next step.
+2. **Check on the jobs:** run the next cell a few times and watch the status.
+3. **Wait for them to finish:** run the last cell. It keeps checking until both are `COMPLETED`.
+
+If your files are already OSW (`.zip`), run the cells anyway. They skip files that don't need converting.
 
 | Call | You send | You get |
 | --- | --- | --- |
@@ -71,47 +101,62 @@ To see every option, open these calls in the [data services API docs]({{DATA_API
 
 The conversion usually takes about 3 minutes.
 
+More about this job: [OSW - Convert]({{WIKI_URL}}/tdei/portal/user-manual/jobs/osw-convert/) on the TCAT Wiki.
+
 **TODO (workshop team):** test with the workshop datasets.
 
-## See your job in the portal
+## See your jobs in the portal
 Duration: 3:00
 
 1. In the [TDEI Portal]({{PORTAL_URL}}), select **Jobs** in the left menu.
 2. Check that the workshop project group is selected at the top right.
-3. Type the job ID from your notebook into **Search Job Id**, or set **Job Type** to **Dataset Reformat**. That is the portal's name for a conversion.
+3. Type a job ID from your notebook into **Search Job Id**, or set **Job Type** to **Dataset Reformat**. That is the portal's name for a conversion.
 
 ![Jobs page of the TDEI Portal filtered to Dataset Reformat jobs, each with a job ID, status and Download Result link](img/05-portal-jobs.png)
 
-You started this job from code, and the portal shows it too. When it is **Completed**, you can also get the output here with **Download Result**.
+You started these jobs from code, and the portal shows them too. When a job is **Completed**, you can also get the output here with **Download Result**.
 
 You can start jobs in the portal as well, with **Create Job** at the top right. That is handy when you only have one file and don't want to write code.
 
+How to do that: [Creating a job]({{WIKI_URL}}/tdei/portal/user-manual/jobs/#creating-a-job) on the TCAT Wiki.
+
 **TODO (workshop team):** add the steps for starting a conversion with **Create Job**.
 
-## Download the result
+## Download the results
 Duration: 2:00
 
-Run the next cell to download the OSW file into Colab. It is a zip file with `nodes`, `edges` and `points` files inside.
-
-If your data was already OSW, upload it in the **Files** panel and put its name in `OSW_ZIP` first.
+Run the next cell to download both OSW files into Colab: `sidewalks_osw.zip` and `crossings_osw.zip`. Each is a zip file with separate files inside for the nodes and the edges. More about the files: [OSW file format]({{WIKI_URL}}/tdei/portal/user-manual/jobs/osw-convert/#osw-file-format) on the TCAT Wiki.
 
 API: `GET /job/download/{job_id}`
 
-## Check your data with the validator
+## Validate both datasets
 Duration: 5:00
 
-The validator checks that a dataset follows the OSW rules. Run the validator cell in the notebook.
+**Always validate data before you use it.** The validator checks that a dataset follows the OSW rules. TDEI rejects data that doesn't, and a mistake in either file would spoil the network you build in Module 4.
 
-Data that came from the convert job should pass with no problems. If you bring your own OSW data, running the validator first is the quickest way to find what needs fixing.
+Run the validator cell. It checks both files and prints the result for each:
 
-API: `POST /osw/validate`. You send the OSW zip as `dataset` and get back a job ID.
+| What you see | What to do |
+| --- | --- |
+| `passed` for both, then `Both datasets are ready to use` | Go to the next step |
+| `did not pass` | Read the reason next to it. Fix that file, add it again and validate again, or ask a workshop helper |
+
+The next steps stop with a message if you haven't validated both files.
+
+Data that came from the convert job should pass. Your own OSW files are more likely to need a fix.
+
+API: `POST /osw/validate`. You send an OSW zip as `dataset` and get back a job ID.
+
+More about this job: [OSW - Validate]({{WIKI_URL}}/tdei/portal/user-manual/jobs/osw-validate/) on the TCAT Wiki.
 
 **TODO (workshop team):** show what a failed validation looks like, using a small broken example file.
 
-## Upload your data in the portal
+## Upload your sidewalks in the portal
 Duration: 4:00
 
-In the notebook, run the cell under **Upload your data in the portal** to save the OSW file, `my_area_osw.zip`, to your computer. Keep it: you use it again in Module 4. Then upload it in the portal, which takes you through four screens: service, data file, metadata and changeset.
+In the notebook, run the cell under **Upload your sidewalks in the portal**. It saves `sidewalks_osw.zip` and `crossings_osw.zip` to your computer. Keep both: you use them again in Module 4.
+
+Then upload the **sidewalks** file in the portal. You upload the crossings from code in Module 4, so you try both ways. The portal takes you through four screens: service, data file, metadata and changeset.
 
 ### Start the upload
 
@@ -121,13 +166,13 @@ In the [TDEI Portal]({{PORTAL_URL}}), select **Datasets** in the left menu, then
 
 ### Choose the service
 
-A **service** says where in your project group the data belongs. Select the workshop service and check that its type is **OSW**, then select **Next**.
+A **service** says where in your project group the data belongs (see [Services]({{WIKI_URL}}/tdei/portal/user-manual/services/#overview) on the TCAT Wiki). Select the workshop service and check that its type is **OSW**, then select **Next**.
 
 ![Select Service screen listing services with their type, with an OSW service selected](img/08-select-service.png)
 
 ### Attach the data file
 
-Add your OSW `.zip` file under **Attach data file**. Leave **Derived from dataset Id** empty, then select **Next**.
+Add `sidewalks_osw.zip` under **Attach data file**. Leave **Derived from dataset Id** empty, then select **Next**.
 
 ![Data File screen with an optional dataset ID field and an area to attach a zip file](img/08-data-file.png)
 
@@ -174,7 +219,7 @@ Select **Go to Jobs page** and find your **Dataset-Upload** job. Use the refresh
 
 ![Jobs page of the TDEI Portal filtered to completed Dataset Upload jobs](img/10-upload-job.png)
 
-Uploads often take about 3 minutes, but some take much longer. You can go on to the next step while you wait. When the job is **Completed**, your dataset appears under **Datasets**, on the **My Project Datasets** tab.
+Uploads often take about 3 minutes, but some take much longer. You can go on to the next step while you wait. When the job is **Completed**, your dataset appears under **Datasets**, on the **My Project Datasets** tab. Copy its **Id** and save it: in Module 4 you paste it in, so you don't upload the sidewalks twice.
 
 ### Upload from code instead
 
@@ -189,13 +234,13 @@ Duration: 2:00
 
 A new upload is **pre-release**. Only members of your project group can see it.
 
-Publishing a dataset makes it visible to everyone who uses TDEI. You won't publish anything in this workshop.
+Publishing a dataset makes it visible to everyone who uses TDEI. In the portal, it then appears under **All Released Datasets**: see [Datasets]({{WIKI_URL}}/tdei/portal/user-manual/datasets/#overview) on the TCAT Wiki. You won't publish anything in this workshop.
 
 **TODO (workshop team):** decide how to show the data viewer. Participants work on production, so a published dataset is visible to all TDEI users. One option is to demo the viewer with one dataset the team publishes.
 
 ## You're done
 Duration: 1:00
 
-**Your data is in TDEI.** You converted it, checked it and uploaded it, which is the same path real data providers follow.
+**Your sidewalks are in TDEI.** You converted and validated both datasets and uploaded the first one, which is the same path real data providers follow. Keep `sidewalks_osw.zip` and `crossings_osw.zip` for Module 4.
 
 Next, in **Module 3: Retrieve**, you'll search TDEI's data and decide which datasets to use.
