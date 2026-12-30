@@ -82,7 +82,9 @@ If the workshop team prepared your files and sent you links, download both files
 5. In the cell under **Option A**, change `SIDEWALKS_FILE` and `CROSSINGS_FILE` to your file names. They must match the list exactly.
 6. Run the cell. It prints `Found` for each file.
 
-Colab deletes uploaded files when your session ends, so keep the copies on your computer. If you come back later, upload them again.
+The cell also saves your files in a **TDEI Workshop** folder in your Google Drive, so Module 2 can find them. If Colab asks to connect to Google Drive, select **Connect to Google Drive** and allow access. The workshop code only uses the **TDEI Workshop** folder, but Google's permission covers your whole Drive. If you'd rather not allow it, select **No thanks** and use the copies in your **Downloads** folder.
+
+In Module 2, use the same two file names.
 
 **TODO (workshop team):** how and by when participants send data that needs converting, and where the prepared copies are shared.
 
@@ -92,7 +94,7 @@ Duration: 2:00
 The workshop team prepared datasets you can use without bringing anything.
 
 1. In the notebook, set `OPTION = "B"` and run the cell.
-2. Run the cell under **Option B**. It downloads both datasets into the notebook and saves a copy of each to your computer. You need those copies in Module 2.
+2. Run the cell under **Option B**. It downloads both datasets and saves them in a **TDEI Workshop** folder in your Google Drive, where Module 2 finds them. If Colab asks to connect to Google Drive, select **Connect to Google Drive** and allow access. It also downloads a spare copy of each to your computer.
 
 **TODO (workshop team):**
 - Choose the areas (candidates: Bellingham; see the OpenSidewalks datasets investigation)
@@ -131,9 +133,11 @@ The notebook asks for sidewalks and crossings separately, and saves two datasets
 1. Find your area on [OpenStreetMap](https://www.openstreetmap.org/). The address bar ends with the zoom, latitude and longitude, for example `#map=17/48.7500/-122.4780`.
 2. In the notebook, set `OPTION = "C"`.
 3. Put the latitude and longitude in `AREA_CENTER`, for example `(48.7500, -122.4780)`.
-4. Run the cell. It saves `sidewalks.osm` and `crossings.osm`, tells you how many lines are in each, and downloads a copy of both to your computer. If your browser asks whether to allow several downloads, select **Allow**.
+4. Run the cell. It saves `sidewalks.osm` and `crossings.osm`, and tells you how many lines are in each.
+5. If Colab asks to connect to Google Drive, select **Connect to Google Drive** and allow access. The cell saves both files in a **TDEI Workshop** folder there, and Module 2 finds them.
+6. If your browser asks whether to allow several downloads, select **Allow**. These are spare copies.
 
-You need both files in Module 2, so check that they're in your **Downloads** folder.
+The workshop code only uses the **TDEI Workshop** folder, but Google's permission covers your whole Drive. If you'd rather not allow it, select **No thanks** and use the copies in your **Downloads** folder.
 
 ### Or download it from Overpass Turbo
 
@@ -169,7 +173,7 @@ Duration: 1:00
 
 ### Close your Colab session
 
-Each notebook uses its own session, and free Colab only lets you have a few at once. Before you open the next notebook, run the last code cell, **Close this session**, and type `yes`. It deletes the files in the session, so first check that `sidewalks.osm` and `crossings.osm` are in your **Downloads** folder.
+Each notebook uses its own session, and free Colab only lets you have a few at once. Before you open the next notebook, run the last code cell, **Close this session**, and type `yes`. It deletes the files in the session, so first check that you saw `Saved to Google Drive`, or that both files are in your **Downloads** folder.
 
 If Colab still says you have too many sessions, select **Runtime**, then **Manage sessions**, and end the ones you've finished with.
 

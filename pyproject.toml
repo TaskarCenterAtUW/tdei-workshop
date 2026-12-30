@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tdei-helpers"
-version = "0.7.0"
+version = "0.8.0"
 description = "Helpers and the generated TDEI API library for the TDEI developer workshop notebooks"
 requires-python = ">=3.11"
 dependencies = [

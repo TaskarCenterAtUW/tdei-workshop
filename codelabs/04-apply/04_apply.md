@@ -56,17 +56,24 @@ Duration: 3:00
 ## Add your datasets to the notebook
 Duration: 3:00
 
-You need the two files from Module 2, `sidewalks_osw.zip` and `crossings_osw.zip`. They should be in the **Downloads** folder on your computer.
+Each notebook starts empty, so it needs a copy of your files from Module 2: `sidewalks_osw.zip` and `crossings_osw.zip`.
+
+1. Run the cell under **Add your datasets here**. It looks for them in your **TDEI Workshop** folder in Google Drive.
+2. If Colab asks to connect to Google Drive, select **Connect to Google Drive** and allow access.
+3. Check that it prints `Found` for each file, and that the saved date looks right. An old date means the files are from an earlier try.
+
+If your files have other names, change `SIDEWALKS_ZIP` and `CROSSINGS_ZIP` in the cell first.
+
+### If it says `Not found`
+
+Add the files yourself. They should be in the **Downloads** folder on your computer.
 
 1. Select the **folder icon** in the left sidebar. The **Files** panel opens.
 2. Select the **upload icon** at the top of the panel, or drag your files onto the panel.
 3. Choose both files, and wait until both names appear in the list.
-4. If your files have other names, change `SIDEWALKS_ZIP` and `CROSSINGS_ZIP` in the cell under **Add your datasets here**. They must match the list exactly.
-5. Run the cell. It prints `Found` for each file.
+4. Run the cell again. The names in the cell must match the list exactly.
 
-If it says `Not found`, check that the upload finished and that the names match.
-
-Colab deletes uploaded files when your session ends, so keep the copies on your computer. If you come back later, upload them again.
+Files you add this way are used first, even if Google Drive has files with the same names.
 
 ## Validate both datasets
 Duration: 3:00

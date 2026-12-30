@@ -101,16 +101,22 @@
       </google-codelab-step>
     
       <google-codelab-step label="Add your datasets to the notebook" duration="3">
-        <p>Each notebook starts empty, so you add your two files again here.</p>
+        <p>Each notebook starts empty, so it needs a copy of your files from Module 1: <code>sidewalks.osm</code> and <code>crossings.osm</code>.</p>
+<ol type="1">
+<li>Run the cell under <strong>Add your datasets here</strong>. It looks for them in your <strong>TDEI Workshop</strong> folder in Google Drive.</li>
+<li>If Colab asks to connect to Google Drive, select <strong>Connect to Google Drive</strong> and allow access.</li>
+<li>Check that it prints <code>Found</code> for each file, and that the saved date looks right. An old date means the files are from an earlier try.</li>
+</ol>
+<p>If your files have other names, change <code>SIDEWALKS_FILE</code> and <code>CROSSINGS_FILE</code> in the cell first.</p>
+<h2 is-upgraded>If it says <code>Not found</code></h2>
+<p>Add the files yourself. They should be in the <strong>Downloads</strong> folder on your computer.</p>
 <ol type="1">
 <li>Select the <strong>folder icon</strong> in the left sidebar. The <strong>Files</strong> panel opens.</li>
 <li>Select the <strong>upload icon</strong> at the top of the panel, or drag your files onto the panel.</li>
 <li>Choose both files, and wait until both names appear in the list.</li>
-<li>If your files have other names, change <code>SIDEWALKS_FILE</code> and <code>CROSSINGS_FILE</code> in the cell under <strong>Add your datasets here</strong>. They must match the list exactly.</li>
-<li>Run the cell. It prints <code>Found</code> for each file.</li>
+<li>Run the cell again. The names in the cell must match the list exactly.</li>
 </ol>
-<p>If it says <code>Not found</code>, check that the upload finished and that the names match.</p>
-<p>Colab deletes uploaded files when your session ends, so keep the copies on your computer. If you come back later, upload them again.</p>
+<p>Files you add this way are used first, even if Google Drive has files with the same names.</p>
 
 
       </google-codelab-step>
@@ -191,7 +197,7 @@
       </google-codelab-step>
     
       <google-codelab-step label="Upload your sidewalks in the portal" duration="4">
-        <p>In the notebook, run the cell under <strong>Upload your sidewalks in the portal</strong>. It saves <code>sidewalks_osw.zip</code> and <code>crossings_osw.zip</code> to your computer. Keep both: you use them again in Module 4.</p>
+        <p>In the notebook, run the cell under <strong>Upload your sidewalks in the portal</strong>. It saves <code>sidewalks_osw.zip</code> and <code>crossings_osw.zip</code> in your <strong>TDEI Workshop</strong> folder in Google Drive, where Module 4 finds them. It also downloads both to your computer, so you can upload one here.</p>
 <p>Then upload the <strong>sidewalks</strong> file in the portal. You upload the crossings from code in Module 4, so you try both ways. The portal takes you through four screens: service, data file, metadata and changeset.</p>
 <h2 is-upgraded>Start the upload</h2>
 <p>In the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a>, select <strong>Datasets</strong> in the left menu, then <strong>Upload Dataset</strong>.</p>
@@ -270,9 +276,9 @@
       </google-codelab-step>
     
       <google-codelab-step label="You&#39;re done" duration="1">
-        <p><strong>Your sidewalks are in TDEI.</strong> You converted and validated both datasets and uploaded the first one, which is the same path real data providers follow. Keep <code>sidewalks_osw.zip</code> and <code>crossings_osw.zip</code> for Module 4.</p>
+        <p><strong>Your sidewalks are in TDEI.</strong> You converted and validated both datasets and uploaded the first one, which is the same path real data providers follow. Module 4 uses both files again.</p>
 <h2 is-upgraded>Close your Colab session</h2>
-<p>Each notebook uses its own session, and free Colab only lets you have a few at once. Before you open the next notebook, run the last code cell, <strong>Close this session</strong>, and type <code>yes</code>. It deletes the files in the session, so first check that <code>sidewalks_osw.zip</code> and <code>crossings_osw.zip</code> are in your <strong>Downloads</strong> folder.</p>
+<p>Each notebook uses its own session, and free Colab only lets you have a few at once. Before you open the next notebook, run the last code cell, <strong>Close this session</strong>, and type <code>yes</code>. It deletes the files in the session, so first check that you saw <code>Saved to Google Drive</code>, or that both <code>_osw.zip</code> files are in your <strong>Downloads</strong> folder.</p>
 <p>If Colab still says you have too many sessions, select <strong>Runtime</strong>, then <strong>Manage sessions</strong>, and end the ones you&#39;ve finished with.</p>
 <p>Next, in <strong>Module 3: Retrieve</strong>, you&#39;ll search TDEI&#39;s data and decide which datasets to use.</p>
 

@@ -129,7 +129,8 @@
 <li>In the cell under <strong>Option A</strong>, change <code>SIDEWALKS_FILE</code> and <code>CROSSINGS_FILE</code> to your file names. They must match the list exactly.</li>
 <li>Run the cell. It prints <code>Found</code> for each file.</li>
 </ol>
-<p>Colab deletes uploaded files when your session ends, so keep the copies on your computer. If you come back later, upload them again.</p>
+<p>The cell also saves your files in a <strong>TDEI Workshop</strong> folder in your Google Drive, so Module 2 can find them. If Colab asks to connect to Google Drive, select <strong>Connect to Google Drive</strong> and allow access. The workshop code only uses the <strong>TDEI Workshop</strong> folder, but Google&#39;s permission covers your whole Drive. If you&#39;d rather not allow it, select <strong>No thanks</strong> and use the copies in your <strong>Downloads</strong> folder.</p>
+<p>In Module 2, use the same two file names.</p>
 <p><strong>TODO (workshop team):</strong> how and by when participants send data that needs converting, and where the prepared copies are shared.</p>
 
 
@@ -139,7 +140,7 @@
         <p>The workshop team prepared datasets you can use without bringing anything.</p>
 <ol type="1">
 <li>In the notebook, set <code>OPTION = "B"</code> and run the cell.</li>
-<li>Run the cell under <strong>Option B</strong>. It downloads both datasets into the notebook and saves a copy of each to your computer. You need those copies in Module 2.</li>
+<li>Run the cell under <strong>Option B</strong>. It downloads both datasets and saves them in a <strong>TDEI Workshop</strong> folder in your Google Drive, where Module 2 finds them. If Colab asks to connect to Google Drive, select <strong>Connect to Google Drive</strong> and allow access. It also downloads a spare copy of each to your computer.</li>
 </ol>
 <p><strong>TODO (workshop team):</strong></p>
 <ul>
@@ -175,9 +176,11 @@ out meta;
 <li>Find your area on <a href="https://www.openstreetmap.org/" target="_blank">OpenStreetMap</a>. The address bar ends with the zoom, latitude and longitude, for example <code>#map=17/48.7500/-122.4780</code>.</li>
 <li>In the notebook, set <code>OPTION = "C"</code>.</li>
 <li>Put the latitude and longitude in <code>AREA_CENTER</code>, for example <code>(48.7500, -122.4780)</code>.</li>
-<li>Run the cell. It saves <code>sidewalks.osm</code> and <code>crossings.osm</code>, tells you how many lines are in each, and downloads a copy of both to your computer. If your browser asks whether to allow several downloads, select <strong>Allow</strong>.</li>
+<li>Run the cell. It saves <code>sidewalks.osm</code> and <code>crossings.osm</code>, and tells you how many lines are in each.</li>
+<li>If Colab asks to connect to Google Drive, select <strong>Connect to Google Drive</strong> and allow access. The cell saves both files in a <strong>TDEI Workshop</strong> folder there, and Module 2 finds them.</li>
+<li>If your browser asks whether to allow several downloads, select <strong>Allow</strong>. These are spare copies.</li>
 </ol>
-<p>You need both files in Module 2, so check that they&#39;re in your <strong>Downloads</strong> folder.</p>
+<p>The workshop code only uses the <strong>TDEI Workshop</strong> folder, but Google&#39;s permission covers your whole Drive. If you&#39;d rather not allow it, select <strong>No thanks</strong> and use the copies in your <strong>Downloads</strong> folder.</p>
 <h2 is-upgraded>Or download it from Overpass Turbo</h2>
 <p>If the notebook download doesn&#39;t work, get the two files yourself:</p>
 <ol type="1">
@@ -208,7 +211,7 @@ out meta;
       <google-codelab-step label="You&#39;re done" duration="1">
         <p><strong>You picked your data.</strong> You now have two datasets, <code>sidewalks.osm</code> and <code>crossings.osm</code>, or your own two files.</p>
 <h2 is-upgraded>Close your Colab session</h2>
-<p>Each notebook uses its own session, and free Colab only lets you have a few at once. Before you open the next notebook, run the last code cell, <strong>Close this session</strong>, and type <code>yes</code>. It deletes the files in the session, so first check that <code>sidewalks.osm</code> and <code>crossings.osm</code> are in your <strong>Downloads</strong> folder.</p>
+<p>Each notebook uses its own session, and free Colab only lets you have a few at once. Before you open the next notebook, run the last code cell, <strong>Close this session</strong>, and type <code>yes</code>. It deletes the files in the session, so first check that you saw <code>Saved to Google Drive</code>, or that both files are in your <strong>Downloads</strong> folder.</p>
 <p>If Colab still says you have too many sessions, select <strong>Runtime</strong>, then <strong>Manage sessions</strong>, and end the ones you&#39;ve finished with.</p>
 <p>Next, in <strong>Module 2: Prepare</strong>, you&#39;ll convert both datasets to OSW and check that they&#39;re valid.</p>
 
