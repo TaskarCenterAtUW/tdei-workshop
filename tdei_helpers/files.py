@@ -24,3 +24,19 @@ def save_to_computer(*names):
         return
     for name in names:
         files.download(name)
+
+
+def close_session():
+    """Close this notebook's Colab session, so the next notebook can start. Asks first: it deletes the files."""
+    try:
+        from google.colab import runtime
+    except ImportError:
+        print("You aren't using Colab, so there is no session to close.")
+        return
+    print("This closes the session and deletes the files in it. The copies on your computer stay.")
+    answer = input("Are the files you need in your Downloads folder? Type yes to close: ")
+    if answer.strip().lower() not in ("yes", "y"):
+        print("Nothing was closed. Run this cell again when you're ready.")
+        return
+    print("Closing. You can now open the next notebook.")
+    runtime.unassign()

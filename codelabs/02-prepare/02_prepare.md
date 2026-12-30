@@ -243,4 +243,10 @@ Duration: 1:00
 
 **Your sidewalks are in TDEI.** You converted and validated both datasets and uploaded the first one, which is the same path real data providers follow. Keep `sidewalks_osw.zip` and `crossings_osw.zip` for Module 4.
 
+### Close your Colab session
+
+Each notebook uses its own session, and free Colab only lets you have a few at once. Before you open the next notebook, run the last code cell, **Close this session**, and type `yes`. It deletes the files in the session, so first check that `sidewalks_osw.zip` and `crossings_osw.zip` are in your **Downloads** folder.
+
+If Colab still says you have too many sessions, select **Runtime**, then **Manage sessions**, and end the ones you've finished with.
+
 Next, in **Module 3: Retrieve**, you'll search TDEI's data and decide which datasets to use.

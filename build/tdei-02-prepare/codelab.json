@@ -3,13 +3,13 @@
   "format": "html",
   "prefix": "https://storage.googleapis.com",
   "mainga": "UA-49880327-14",
-  "updated": "2026-12-30T17:01:04+05:30",
+  "updated": "2026-12-30T18:36:16+05:30",
   "id": "tdei-02-prepare",
   "duration": 43,
   "title": "TDEI Workshop 2: Prepare",
   "authors": "TDEI Workshop Team",
   "summary": "Convert your sidewalks and crossings to OpenSidewalks, check both with the validator, and upload data to TDEI.",
-  "source": "/var/folders/vg/pwn81ycj2j5gt3p0d1mxjk480000gn/T/tmpdxo5k2uy/02_prepare.md",
+  "source": "/var/folders/vg/pwn81ycj2j5gt3p0d1mxjk480000gn/T/tmpaeil1pl_/02_prepare.md",
   "theme": "",
   "status": [
     "draft"

@@ -102,4 +102,10 @@ Duration: 1:00
 
 **You found the right data.** You can now search TDEI and judge which dataset to trust.
 
+### Close your Colab session
+
+Each notebook uses its own session, and free Colab only lets you have a few at once. Before you open the next notebook, run the last code cell, **Close this session**, and type `yes`.
+
+If Colab still says you have too many sessions, select **Runtime**, then **Manage sessions**, and end the ones you've finished with.
+
 Next, in **Module 4: Apply**, you'll use your sidewalks and crossings datasets, and join them into one network you can route on.

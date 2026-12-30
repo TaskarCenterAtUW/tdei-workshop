@@ -10,11 +10,11 @@ Typical use in a notebook:
 """
 from .auth import load_login
 from .config import load_config
-from .files import check_files, save_to_computer
+from .files import check_files, close_session, save_to_computer
 from .osw import label_pieces, read_osw
 from .session import TDEIError, connect, save_job_result, wait_for_job
 from .ui import milestone
 
 __all__ = ["connect", "wait_for_job", "save_job_result", "TDEIError", "load_login", "load_config", "milestone",
-           "check_files", "save_to_computer", "label_pieces", "read_osw"]
-__version__ = "0.6.0"
+           "check_files", "save_to_computer", "close_session", "label_pieces", "read_osw"]
+__version__ = "0.7.0"

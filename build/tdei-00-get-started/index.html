@@ -43,9 +43,10 @@
 <h2 is-upgraded>What you need</h2>
 <ul>
 <li>A web browser. TDEI ecosystem works best with Microsoft Edge, Chrome, Firefox browsers</li>
-<li>A Google account, to use Google Colab. No Google account? Tell a workshop helper.</li>
+<li>A Google account, to use Google Colab. No Google account? Tell a workshop helper. We&#39;re also considering <a href="https://www.kaggle.com/code" target="_blank"><strong>Kaggle</strong></a>, a similar free service that doesn&#39;t need a Google account. The notebooks haven&#39;t been tested there yet, so please use Colab for now.</li>
 <li>An email address for your TDEI account</li>
 </ul>
+<p><strong>TODO (workshop team):</strong> test every notebook (Modules 0 to 4) on Kaggle. Check installing the helpers, saving your login, adding and downloading files, and showing the maps. Then decide whether to offer it.</p>
 <h2 is-upgraded>The modules in this workshop</h2>
 <table>
 <tr><td colspan="1" rowspan="1"><p>Module</p>
@@ -255,6 +256,9 @@
 <p>Every call the library can make is in the <a href="https://api-doc.tdei.us/" target="_blank">data services API docs</a>.</p>
 <p>An access token doesn&#39;t last long. The sign-in call also returns a <strong>refresh token</strong>, which the helper uses to get a new access token without sending your password again. After a longer break the refresh token runs out too, and the helper signs in again.</p>
 <p>When everything works, you&#39;ll see a short table of datasets and a milestone message.</p>
+<h2 is-upgraded>Close your Colab session</h2>
+<p>Each notebook uses its own session, and free Colab only lets you have a few at once. Before you open the next notebook, run the last code cell, <strong>Close this session</strong>, and type <code>yes</code>.</p>
+<p>If Colab still says you have too many sessions, select <strong>Runtime</strong>, then <strong>Manage sessions</strong>, and end the ones you&#39;ve finished with.</p>
 
 
       </google-codelab-step>

@@ -38,4 +38,10 @@ Duration: 5:00
 ## You're done
 Duration: 1:00
 
+### Close your Colab session
+
+Each notebook uses its own session, and free Colab only lets you have a few at once. Before you open the next notebook, run the last code cell, **Close this session**, and type `yes`.
+
+If Colab still says you have too many sessions, select **Runtime**, then **Manage sessions**, and end the ones you've finished with.
+
 Next: **Module N+1: <name>**.

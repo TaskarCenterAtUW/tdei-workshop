@@ -167,4 +167,10 @@ Duration: 1:00
 
 **You picked your data.** You now have two datasets, `sidewalks.osm` and `crossings.osm`, or your own two files.
 
+### Close your Colab session
+
+Each notebook uses its own session, and free Colab only lets you have a few at once. Before you open the next notebook, run the last code cell, **Close this session**, and type `yes`. It deletes the files in the session, so first check that `sidewalks.osm` and `crossings.osm` are in your **Downloads** folder.
+
+If Colab still says you have too many sessions, select **Runtime**, then **Manage sessions**, and end the ones you've finished with.
+
 Next, in **Module 2: Prepare**, you'll convert both datasets to OSW and check that they're valid.

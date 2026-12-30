@@ -159,4 +159,10 @@ Duration: 1:00
 
 **You built a routable network.** Sidewalks and crossings that couldn't be routed on are now one network that can.
 
+### Close your Colab session
+
+Each notebook uses its own session, and free Colab only lets you have a few at once. Before you open the next notebook, run the last code cell, **Close this session**, and type `yes`. It deletes the files in the session, so first check that `combined_osw.zip` is in your **Downloads** folder.
+
+If Colab still says you have too many sessions, select **Runtime**, then **Manage sessions**, and end the ones you've finished with.
+
 Some gaps can't be closed automatically. Next, in **Module 5: Workspaces**, you'll learn how to fix them by hand.
