@@ -3,13 +3,13 @@
   "format": "html",
   "prefix": "https://storage.googleapis.com",
   "mainga": "UA-49880327-14",
-  "updated": "2026-12-29T17:24:57+05:30",
+  "updated": "2026-12-30T15:57:11+05:30",
   "id": "tdei-05-workspaces",
-  "duration": 29,
+  "duration": 34,
   "title": "TDEI Workshop 5: Workspaces",
   "authors": "TDEI Workshop Team",
-  "summary": "Get to know TDEI Workspaces and make mapping changes to a dataset in the browser.",
-  "source": "/var/folders/vg/pwn81ycj2j5gt3p0d1mxjk480000gn/T/tmpr2l7lnr6/05_workspaces.md",
+  "summary": "Fix your combined network by hand in TDEI Workspaces, and send it back to TDEI as a new dataset.",
+  "source": "/var/folders/vg/pwn81ycj2j5gt3p0d1mxjk480000gn/T/tmplsbdl0q2/05_workspaces.md",
   "theme": "",
   "status": [
     "draft"

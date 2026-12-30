@@ -34,9 +34,9 @@
 <h2 is-upgraded>What you&#39;ll do</h2>
 <ul>
 <li>Learn what a workspace is</li>
-<li>Create a workspace from a dataset</li>
-<li>Make a mapping change with the Rapid editor</li>
-<li>Save your changes</li>
+<li>Create a workspace from your combined network</li>
+<li>Fix a gap, or add a detail, in the Rapid editor</li>
+<li>Send your changes back to TDEI as a new dataset</li>
 </ul>
 <h2 is-upgraded>New words in this module</h2>
 <table>
@@ -49,76 +49,152 @@
 <tr><td colspan="1" rowspan="1"><p><a href="https://taskarcenteratuw.github.io/tcat-wiki/rapid/" target="_blank"><strong>Rapid</strong></a></p>
 </td><td colspan="1" rowspan="1"><p>The map editor inside TDEI Workspaces</p>
 </td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>Gap</strong></p>
+</td><td colspan="1" rowspan="1"><p>A place where two paths should meet but their lines aren&#39;t joined. A route can&#39;t continue across it</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><a href="https://taskarcenteratuw.github.io/tcat-wiki/workspaces/user-manual/review/#understand-the-review-list" target="_blank"><strong>Changeset</strong></a></p>
+</td><td colspan="1" rowspan="1"><p>A group of edits you save together, with a short comment that says what you changed</p>
+</td></tr>
 <tr><td colspan="1" rowspan="1"><p><a href="https://taskarcenteratuw.github.io/tcat-wiki/workspaces/user-manual/export/" target="_blank"><strong>Export</strong></a></p>
 </td><td colspan="1" rowspan="1"><p>Send your edited copy back to TDEI as a new dataset, or save it as a file</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><a href="https://taskarcenteratuw.github.io/tcat-wiki/tdei/portal/user-manual/project-groups/#overview" target="_blank"><strong>Project group</strong></a></p>
+</td><td colspan="1" rowspan="1"><p>Your team&#39;s own space in TDEI, from Module 0</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><a href="https://taskarcenteratuw.github.io/tcat-wiki/tdei/portal/user-manual/services/#overview" target="_blank"><strong>Service</strong></a></p>
+</td><td colspan="1" rowspan="1"><p>A section of a project group for one kind of data, such as sidewalks</p>
 </td></tr>
 </table>
 <h2 is-upgraded>What you need</h2>
 <ul>
 <li>A TDEI account (Module 0)</li>
-<li>A dataset to edit, for example the combined network from Module 4</li>
+<li><code>combined_osw.zip</code>, the file you made in Module 4</li>
+<li>The location of a gap, from the last part of Module 4</li>
 </ul>
+<p>If you didn&#39;t finish Module 4, use <code>sidewalks_osw.zip</code> from Module 2 instead.</p>
 <p>This module happens in the browser. There is no notebook.</p>
 
 
       </google-codelab-step>
     
       <google-codelab-step label="What is a workspace" duration="3">
-        <p>A <strong>workspace</strong> is a copy of a dataset you can edit in the browser. Your changes stay in the workspace until you save them back, so you can&#39;t break the original dataset.</p>
-<p>Workspaces use <strong>Rapid</strong>, an open source map editor.</p>
+        <p>A <strong>workspace</strong> is a copy of a dataset that you can edit in the browser. Creating one doesn&#39;t change the original, so you can&#39;t break anything.</p>
+<ol type="1">
+<li><strong>Create:</strong> you make a workspace from a file or from a dataset in TDEI.</li>
+<li><strong>Edit:</strong> you change the map in <strong>Rapid</strong>. Your changes are saved in the workspace.</li>
+<li><strong>Export:</strong> you send the result to TDEI. It becomes a new dataset, and the original stays as it was.</li>
+</ol>
+<p>People in your project group can open the workspace too, so a team can work on the same map.</p>
 <p>More about both: <a href="https://taskarcenteratuw.github.io/tcat-wiki/workspaces/" target="_blank">Workspaces</a> on the TCAT Wiki.</p>
-<p><strong>TODO (workshop team):</strong> add a short explanation of how workspaces fit with TDEI datasets, with a diagram or screenshot.</p>
 
 
       </google-codelab-step>
     
-      <google-codelab-step label="Open TDEI Workspaces" duration="3">
-        <ol type="1">
-<li>Open TDEI Workspaces.</li>
-<li>Sign in with your TDEI account.</li>
+      <google-codelab-step label="Open TDEI Workspaces" duration="2">
+        <p><a href="https://workspaces.sidewalks.washington.edu/" target="_blank"><paper-button class="colored" raised>Open TDEI Workspaces</paper-button></a></p>
+<ol type="1">
+<li>Select <strong>TDEI Login</strong>.</li>
+<li>Sign in with your TDEI account. If you&#39;re already signed in to the TDEI Portal, you may not be asked again.</li>
+<li>Select <strong>Go to Dashboard</strong>. The dashboard lists the workspaces in your project group.</li>
 </ol>
-<p>The link and sign-in steps: <a href="https://taskarcenteratuw.github.io/tcat-wiki/workspaces/user-manual/getting-started/#open-workspaces" target="_blank">Open Workspaces</a> on the TCAT Wiki.</p>
-<p><strong>TODO (workshop team):</strong></p>
-<ul>
-<li>Add the Workspaces link</li>
-<li>Add a screenshot of the Workspaces home page</li>
-</ul>
+<p>Help with signing in: <a href="https://taskarcenteratuw.github.io/tcat-wiki/workspaces/user-manual/getting-started/#open-workspaces" target="_blank">Getting started</a> on the TCAT Wiki.</p>
+<p><strong>TODO (workshop team):</strong> add a screenshot of the Workspaces home page.</p>
 
 
       </google-codelab-step>
     
       <google-codelab-step label="Create a workspace" duration="5">
         <ol type="1">
-<li>Create a new workspace.</li>
-<li>Choose the dataset to work on.</li>
-<li>Open the workspace in the editor.</li>
+<li>Select <strong>Create Workspace</strong> at the top of the page.</li>
+<li>Under <strong>From File</strong>, select <strong>Create From File</strong>.</li>
+<li>Fill in the form:</li>
 </ol>
-<p>Every step: <a href="https://taskarcenteratuw.github.io/tcat-wiki/workspaces/user-manual/create/#create-a-workspace-from-tdei" target="_blank">Create a workspace from TDEI</a> on the TCAT Wiki.</p>
-<p><strong>TODO (workshop team):</strong> write the exact steps and add screenshots.</p>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Field</p>
+</td><td colspan="1" rowspan="1"><p>What to enter</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>Workspace Title</strong></p>
+</td><td colspan="1" rowspan="1"><p>A name you&#39;ll recognize, for example <code>Workshop network</code> and your initials. Everyone in your project group sees it</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>Project Group</strong></p>
+</td><td colspan="1" rowspan="1"><p>The same project group you used in the other modules</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>Dataset Type</strong></p>
+</td><td colspan="1" rowspan="1"><p><strong>OpenSidewalks</strong>, the format your file is in. It&#39;s called OSW for short</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>Dataset File</strong></p>
+</td><td colspan="1" rowspan="1"><p>Select <strong>Browse...</strong> and choose <code>combined_osw.zip</code></p>
+</td></tr>
+</table>
+<ol type="1" start="4">
+<li>Select <strong>Create Workspace</strong>. When you see <strong>Workspace creation initiated</strong>, select <strong>Go to Dashboard</strong>.</li>
+<li>Your workspace shows <strong>Setting up...</strong> while its data loads. Select <strong>Refresh workspace status</strong> until it shows <strong>Ready</strong>. This takes from a few seconds to several minutes.</li>
+</ol>
+<p>If it shows <strong>Setup failed</strong>, select the status to see why.</p>
+<p>You can also start from a dataset that is already in TDEI. Every way to do it: <a href="https://taskarcenteratuw.github.io/tcat-wiki/workspaces/user-manual/create/" target="_blank">Create a workspace</a> on the TCAT Wiki.</p>
+<p><strong>TODO (workshop team):</strong> add screenshots of the form and of a workspace that is ready.</p>
 
 
       </google-codelab-step>
     
-      <google-codelab-step label="Make a mapping change" duration="10">
-        <p>Fix a gap where a crossing should join a sidewalk:</p>
+      <google-codelab-step label="Fix a gap" duration="8">
+        <p>At a gap, a route planner thinks the path ends, even if the lines look close on the map. Joining them lets people be routed across.</p>
+<p>If Module 4 found no gaps, go to the next step, <strong>Add a detail</strong>.</p>
 <ol type="1">
-<li>Go to the gap. <strong>TODO (workshop team):</strong> give the location of a known gap.</li>
-<li>Select the end of the line that stops short.</li>
-<li>Drag it onto the line it should join, until they connect.</li>
+<li>On the dashboard, select your workspace, then <strong>Rapid Editor</strong>. The map opens with your data.</li>
+<li>Find your gap: paste the location from Module 4 into the search box, and select the result.</li>
+<li>Look at the aerial photo. Is there really a path between the two lines? If there isn&#39;t, the gap is correct. Leave it and try another location.</li>
+<li>Select the line that stops short. Its points appear as small circles.</li>
+<li>Drag the last point onto the line it should join, until the two snap together.</li>
 </ol>
-<p>Other changes you can try:</p>
-<ul>
-<li>Add a missing crossing</li>
-<li>Add details, such as a sidewalk&#39;s surface or width</li>
-</ul>
-<p><strong>TODO (workshop team):</strong> check these steps in Rapid and add screenshots.</p>
+<p>If your gap is <code>0.0 m</code>, the lines touch but aren&#39;t joined. Drag the point away a little, then drop it back on the line.</p>
+<p>A larger white circle at the end of a line means it isn&#39;t connected to anything. After you join it, the circle turns small and gray.</p>
+<p>Made a mistake? Select <strong>Undo</strong> at the top.</p>
+<p><strong>TODO (workshop team):</strong> run these steps in Workspaces with the workshop data, and add screenshots.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Add a detail" duration="4">
+        <p>Details help people choose a route they can use. A wheelchair user, for example, needs to know what a sidewalk is made of.</p>
+<ol type="1">
+<li>In Rapid, select a sidewalk line. The panel next to the map shows what is known about it.</li>
+<li>Find <strong>Surface</strong>, or add it if it isn&#39;t there.</li>
+<li>Choose what the sidewalk is made of, for example <strong>concrete</strong>.</li>
+</ol>
+<p>Only add what you can see in the photo or know from being there. If you&#39;re not sure, leave it empty. Wrong details can send someone to a path they can&#39;t use.</p>
+<p>What else can be recorded about a sidewalk: <a href="https://taskarcenteratuw.github.io/tcat-wiki/opensidewalks/schema/core-edges-in-osw/" target="_blank">Core Edges in OSW</a> on the TCAT Wiki.</p>
 
 
       </google-codelab-step>
     
       <google-codelab-step label="Save your changes" duration="3">
-        <p>When you&#39;re done editing, you can <strong>export</strong> the workspace: upload it to TDEI as a new dataset, or download it as a file. The steps: <a href="https://taskarcenteratuw.github.io/tcat-wiki/workspaces/user-manual/export/" target="_blank">Export a workspace</a> on the TCAT Wiki.</p>
-<p><strong>TODO (workshop team):</strong> explain how to save the changes and how they get back into TDEI as a new version of the dataset.</p>
+        <ol type="1">
+<li>In Rapid, select <strong>Save</strong>.</li>
+<li>Write a short comment that says what you changed, for example <code>Connected a crossing to the sidewalk</code>.</li>
+<li>Select <strong>Upload</strong>.</li>
+</ol>
+<p>This saves your edits to your workspace as a <strong>changeset</strong>.</p>
+<p>The editor was made for OpenStreetMap, so it may say your changes go there. In Workspaces they don&#39;t: they stay in your workspace.</p>
+<p>To see your change, go back to the dashboard, open <strong>More workspace actions</strong> and select <strong>Review</strong>. More about this page: <a href="https://taskarcenteratuw.github.io/tcat-wiki/workspaces/user-manual/review/" target="_blank">Workspace review</a> on the TCAT Wiki.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Send your changes to TDEI" duration="4">
+        <p>Your edits are only in the workspace so far. <strong>Export</strong> sends them to TDEI as a new dataset. The datasets you uploaded before don&#39;t change.</p>
+<ol type="1">
+<li>On the dashboard, select your workspace.</li>
+<li>Open <strong>More workspace actions</strong> and select <strong>Export</strong>.</li>
+<li>Under <strong>Upload to TDEI</strong>, select <strong>Start</strong>.</li>
+<li>Check the <strong>Dataset Name</strong> and <strong>Project Group</strong>, and choose the workshop&#39;s <strong>Service</strong> for sidewalk data. It&#39;s the one you used in Module 2.</li>
+<li>In <strong>Dataset Version</strong>, enter a number, for example <code>1.0</code>.</li>
+<li>Leave the other options off, and select <strong>Upload</strong>. Keep the page open until it finishes.</li>
+<li>In the <a href="https://portal.tdei.us" target="_blank">TDEI Portal</a>, open <strong>Jobs</strong> to follow the upload. When it&#39;s done, your new dataset appears under <strong>Datasets</strong>.</li>
+</ol>
+<p>If it says you don&#39;t have permission, your account needs the data generator <a href="https://taskarcenteratuw.github.io/tcat-wiki/tdei/#roles" target="_blank">role</a>, which lets you upload data. Ask a workshop helper.</p>
+<p>Only want a copy for yourself? Under <strong>Download</strong>, select <strong>Start Preparing File for Download</strong>, then <strong>Save</strong>.</p>
+<p>More about both: <a href="https://taskarcenteratuw.github.io/tcat-wiki/workspaces/user-manual/export/" target="_blank">Export a workspace</a> on the TCAT Wiki.</p>
 
 
       </google-codelab-step>
@@ -131,7 +207,7 @@
 <li>Prepared, validated and uploaded OSW data</li>
 <li>Found datasets and checked their quality</li>
 <li>Combined sidewalks and crossings into one routable network</li>
-<li>Made mapping changes in a workspace</li>
+<li>Improved the network by hand in a workspace, and sent it back to TDEI</li>
 </ul>
 <h2 is-upgraded>Your certificate</h2>
 <p>The workshop team checks who finished and sends each person a certificate of completion. Tell a workshop helper how you want your name to appear on it.</p>

@@ -144,6 +144,16 @@ A map shows the change. Numbers prove it. The last table compares sidewalks alon
 
 If you used Option C in Module 1, both datasets come from OpenStreetMap, so most crossings end exactly where a sidewalk does. Data from two different sources rarely fits that well: lines are a little off, and some gaps are too wide to join automatically. You can change the distances and rules in `UNION_CONFIG` for that.
 
+## Find gaps to fix by hand
+Duration: 2:00
+
+Run the cell. It does two things:
+
+- **Lists gaps:** places where a separate line ends within 20 meters of the main network. Copy one location, for example `48.750000, -122.478000`. You fix it in Module 5.
+- **Saves `combined_osw.zip`** to your computer. Check that it's in your **Downloads** folder.
+
+If it says there are no small gaps left, that's fine. Module 5 has another change you can make.
+
 ## You're done
 Duration: 1:00
 
