@@ -36,7 +36,8 @@ Thanks for helping build the TDEI workshop. This guide keeps the modules consist
 ## Values that change
 
 - TDEI URLs and links live only in `tdei_helpers/config.yaml`.
-- Notebooks show the full API request the first time they use a call. After that, they can use the helper.
+- Notebooks call the TDEI API with the generated library, `tdei_client`. Above each call, a table names the function and the API address it uses.
+- Never edit `tdei_client/` by hand. When the TDEI API changes, run `python scripts/generate_client.py` to create it again from TDEI's Swagger file. GitHub also checks every Monday and opens a pull request if something changed ([`update-client.yml`](.github/workflows/update-client.yml)).
 - In codelab text, use tokens: `{{WIKI_URL}}`, `{{PORTAL_URL}}`, `{{USER_API_DOCS_URL}}`, `{{DATA_API_DOCS_URL}}`, `{{COLAB_BASE}}`.
 - To change the GitHub org or freeze a release, run `scripts/release.py` (see [MAINTAINING.md](MAINTAINING.md)).
 

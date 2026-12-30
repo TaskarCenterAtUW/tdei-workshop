@@ -2,18 +2,19 @@
 
 Typical use in a notebook:
 
+    from tdei_client import CommonAPIsApi
     from tdei_helpers import connect, milestone
     tdei = connect()                 # signs in with the login from Colab Secrets
-    datasets = tdei.list_datasets()
+    datasets = CommonAPIsApi(tdei).list_dataset_files()
     milestone("You found your first datasets!")
 """
 from .auth import load_login
-from .client import TDEIClient, TDEIError, connect
-from .config import api_url, load_config
+from .config import load_config
 from .files import check_files, save_to_computer
 from .osw import label_pieces, read_osw
+from .session import TDEIError, connect, save_job_result, wait_for_job
 from .ui import milestone
 
-__all__ = ["connect", "TDEIClient", "TDEIError", "load_login", "api_url", "load_config", "milestone",
+__all__ = ["connect", "wait_for_job", "save_job_result", "TDEIError", "load_login", "load_config", "milestone",
            "check_files", "save_to_computer", "label_pieces", "read_osw"]
-__version__ = "0.5.0"
+__version__ = "0.6.0"

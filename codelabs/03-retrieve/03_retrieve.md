@@ -55,7 +55,9 @@ You can search in the portal too: see [Filtering datasets]({{WIKI_URL}}/tdei/por
 
 API: `GET /datasets` ([data services API docs]({{DATA_API_DOCS_URL}}))
 
-**TODO (workshop team):** confirm the `bbox` format and add a bounding box for the workshop city.
+To search an area, set `CITY_BBOX` to its west, south, east and north edges, in that order. For example, `[-122.52, 48.71, -122.44, 48.78]` covers Bellingham.
+
+**TODO (workshop team):** add a bounding box for the workshop city.
 
 ## Pick the right version
 Duration: 3:00

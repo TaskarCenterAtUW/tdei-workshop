@@ -18,8 +18,3 @@ def environment(name=None):
     if name not in cfg["environments"]:
         raise ValueError(f"Unknown TDEI environment '{name}'. Choose from: {', '.join(cfg['environments'])}")
     return name, cfg["environments"][name]
-
-
-def api_url(env=None):
-    """Return the base address of the TDEI API, for example to use with requests."""
-    return environment(env)[1]["api_base_url"].rstrip("/")

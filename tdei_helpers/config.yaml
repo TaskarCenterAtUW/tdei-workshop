@@ -15,10 +15,7 @@ tdei_env: production
 environments:
   production:
     portal_url: https://portal.tdei.us
-    api_base_url: https://api.tdei.us/api/v1
-
-api:
-  datasets_path: /datasets
+    api_base_url: https://api.tdei.us
 
 links:
   wiki_url: https://taskarcenteratuw.github.io/tcat-wiki   # TCAT Wiki, no trailing slash

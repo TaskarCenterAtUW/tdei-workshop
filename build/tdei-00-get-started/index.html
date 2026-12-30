@@ -228,27 +228,31 @@
       <google-codelab-step label="Make your first API calls" duration="7">
         <p>In the notebook, run the cells in order (select a cell and press <strong>Shift+Enter</strong>).</p>
 <ol type="1">
-<li><strong>Install the workshop helpers</strong> adds the small Python package the notebooks use.</li>
+<li><strong>Install the workshop helpers</strong> adds the Python code the notebooks use. Most of it is a <strong>client library</strong>: ready-made functions, one for each thing TDEI can do. It&#39;s generated from TDEI&#39;s own API description, so you don&#39;t have to write web requests yourself.</li>
 <li><strong>Sign in to the API</strong> sends your username and password to TDEI. TDEI replies with an <strong>access token</strong>, a temporary pass for your other calls.</li>
 <li><strong>Ask for datasets</strong> sends that token with a second call, and shows what TDEI returns.</li>
-<li><strong>Let the helper do it</strong> does both with one line. The later notebooks use this.</li>
+<li><strong>Let the helper do it</strong> signs in with one line and asks again. The later notebooks use this.</li>
 </ol>
-<p>The two calls look like this:</p>
+<p>Each function makes one call to TDEI:</p>
 <table>
-<tr><td colspan="1" rowspan="1"><p>Call</p>
+<tr><td colspan="1" rowspan="1"><p>Function</p>
+</td><td colspan="1" rowspan="1"><p>Call it makes</p>
 </td><td colspan="1" rowspan="1"><p>You send</p>
 </td><td colspan="1" rowspan="1"><p>You get</p>
 </td></tr>
-<tr><td colspan="1" rowspan="1"><p><code>POST /authenticate</code></p>
+<tr><td colspan="1" rowspan="1"><p><code>authenticate()</code></p>
+</td><td colspan="1" rowspan="1"><p><code>POST /authenticate</code></p>
 </td><td colspan="1" rowspan="1"><p>Your username and password</p>
 </td><td colspan="1" rowspan="1"><p>An access token</p>
 </td></tr>
-<tr><td colspan="1" rowspan="1"><p><code>GET /datasets</code></p>
+<tr><td colspan="1" rowspan="1"><p><code>list_dataset_files()</code></p>
+</td><td colspan="1" rowspan="1"><p><code>GET /datasets</code></p>
 </td><td colspan="1" rowspan="1"><p>The token, in the <code>Authorization</code> header</p>
 </td><td colspan="1" rowspan="1"><p>A list of datasets</p>
 </td></tr>
 </table>
-<p>Each call prints its address and a status code. <code>200</code> means it worked.</p>
+<p>After you use <code>connect()</code>, each call also prints its address and a status code. <code>200</code> means it worked.</p>
+<p>Every call the library can make is in the <a href="https://api-doc.tdei.us/" target="_blank">data services API docs</a>.</p>
 <p>An access token doesn&#39;t last long. The sign-in call also returns a <strong>refresh token</strong>, which the helper uses to get a new access token without sending your password again. After a longer break the refresh token runs out too, and the helper signs in again.</p>
 <p>When everything works, you&#39;ll see a short table of datasets and a milestone message.</p>
 

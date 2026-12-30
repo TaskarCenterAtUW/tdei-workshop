@@ -1,0 +1,95 @@
+name: Check for TDEI API changes
+
+# Creates the TDEI library again from TDEI's Swagger file. If anything changed, it opens a pull request.
+# Nothing reaches the notebooks until someone tests and merges it.
+
+on:
+  schedule:
+    - cron: "17 14 * * 1"   # every Monday at 14:17 UTC
+  workflow_dispatch:        # or start it by hand from the Actions tab
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-client
+
+env:
+  BRANCH: update-tdei-client
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q uv
+
+      - name: Create the library again
+        run: python scripts/generate_client.py
+
+      - name: See if anything changed
+        id: diff
+        run: |
+          git add tdei_client
+          if git diff --cached --quiet; then
+            echo "The TDEI API hasn't changed." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git diff --cached --stat
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check the functions the notebooks use
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          pip install -q .
+          if python scripts/check_client.py > check.txt 2>&1; then
+            echo "Every function the notebooks use is still there." > result.txt
+          else
+            echo "**Don't merge yet: the notebooks need fixing first.** See FAILED below." > result.txt
+          fi
+          cat check.txt
+
+      - name: Open or update the pull request
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch -q origin "$BRANCH" || true
+          if git rev-parse -q --verify "origin/$BRANCH" > /dev/null \
+             && git diff --cached --quiet "origin/$BRANCH" -- tdei_client \
+             && [ -n "$(gh pr list --head "$BRANCH" --state open --json number -q '.[].number')" ]; then
+            echo "The open pull request already has this change." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          {
+            echo "TDEI's Swagger file changed, so the library in \`tdei_client/\` was created again."
+            echo
+            cat result.txt
+            echo
+            echo '```'
+            cat check.txt
+            echo '```'
+            echo
+            echo "**Before merging:** run the notebooks from this branch. In each notebook's first cell, set \`WORKSHOP_REF = \"$BRANCH\"\`."
+          } > body.md
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -q -C "$BRANCH"
+          git commit -q -m "Update the TDEI library to match the API"
+          git push -q --force origin "$BRANCH"
+
+          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number -q '.[].number')" ]; then
+            gh pr edit "$BRANCH" --body-file body.md
+          else
+            gh pr create --base main --head "$BRANCH" --title "Update the TDEI library to match the API" --body-file body.md
+          fi

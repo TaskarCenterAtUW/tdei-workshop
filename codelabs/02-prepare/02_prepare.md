@@ -52,7 +52,7 @@ Converting, validating and uploading can take a while, so TDEI runs them as **jo
 
 The kinds of jobs you can run: [Job types]({{WIKI_URL}}/tdei/portal/user-manual/jobs/#job-types) on the TCAT Wiki.
 
-You can do this in the notebook or in the portal. In the notebook, you make each of these calls yourself for the first job. After that, you still start each new kind of job yourself, and a helper waits for it to finish.
+You can do this in the notebook or in the portal. In the notebook, you make each of these calls yourself for the first job. After that, you still start each new kind of job yourself, and `wait_for_job()` waits for it to finish.
 
 ## Open the notebook in Colab
 Duration: 3:00

@@ -173,19 +173,21 @@ Duration: 7:00
 
 In the notebook, run the cells in order (select a cell and press **Shift+Enter**).
 
-1. **Install the workshop helpers** adds the small Python package the notebooks use.
+1. **Install the workshop helpers** adds the Python code the notebooks use. Most of it is a **client library**: ready-made functions, one for each thing TDEI can do. It's generated from TDEI's own API description, so you don't have to write web requests yourself.
 2. **Sign in to the API** sends your username and password to TDEI. TDEI replies with an **access token**, a temporary pass for your other calls.
 3. **Ask for datasets** sends that token with a second call, and shows what TDEI returns.
-4. **Let the helper do it** does both with one line. The later notebooks use this.
+4. **Let the helper do it** signs in with one line and asks again. The later notebooks use this.
 
-The two calls look like this:
+Each function makes one call to TDEI:
 
-| Call | You send | You get |
-| --- | --- | --- |
-| `POST /authenticate` | Your username and password | An access token |
-| `GET /datasets` | The token, in the `Authorization` header | A list of datasets |
+| Function | Call it makes | You send | You get |
+| --- | --- | --- | --- |
+| `authenticate()` | `POST /authenticate` | Your username and password | An access token |
+| `list_dataset_files()` | `GET /datasets` | The token, in the `Authorization` header | A list of datasets |
 
-Each call prints its address and a status code. `200` means it worked.
+After you use `connect()`, each call also prints its address and a status code. `200` means it worked.
+
+Every call the library can make is in the [data services API docs]({{DATA_API_DOCS_URL}}).
 
 An access token doesn't last long. The sign-in call also returns a **refresh token**, which the helper uses to get a new access token without sending your password again. After a longer break the refresh token runs out too, and the helper signs in again.
 
